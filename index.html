@@ -287,6 +287,30 @@
       border-radius: 999px;
       border: 1px solid var(--border);
     }
+    .subtab-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(214, 115, 48, 0.25);
+    }
     .filter-bar {
       display: flex;
       align-items: center;
@@ -300,7 +324,7 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 999px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -344,7 +368,7 @@
       background: var(--surface);
       border: 2px solid transparent;
       border-radius: var(--radius);
-      padding: 18px 12px;
+      padding: 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -363,7 +387,13 @@
       box-shadow: 0 8px 20px rgba(214, 115, 48, 0.16);
     }
     .card-emoji { font-size: 40px; line-height: 1; }
-    .card-title { font-size: 16px; font-weight: 800; line-height: 1.3; color: var(--text); }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+      text-wrap: balance;
+    }
     .playing-bars {
       position: absolute;
       top: 10px;
@@ -387,39 +417,50 @@
     }
     .word-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 13px;
     }
     .word-card {
       border: 2px solid rgba(54, 48, 41, 0.05);
       border-radius: 24px;
-      padding: 18px 12px 16px;
+      padding: 16px 10px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: var(--shadow);
       cursor: pointer;
       text-align: center;
       transition: transform 0.14s, box-shadow 0.18s;
     }
     .word-card:active { transform: scale(0.95); }
-    .word-card.cat-animals { background: #FDF2E9; }
-    .word-card.cat-fruits { background: #FCEEF0; }
-    .word-card.cat-vehicles { background: #ECF4FB; }
-    .word-card.cat-daily { background: #EEF7F0; }
-    .word-card.cat-colors { background: #FFFDF8; border-color: #EBE2D4; }
-    .word-emoji { font-size: 48px; line-height: 1.05; }
+    .word-card.cat-vehicles, .word-spot-card.cat-vehicles { background: #ECF4FB; }
+    .word-card.cat-routine, .word-spot-card.cat-routine { background: #EEF7F0; }
+    .word-card.cat-food, .word-spot-card.cat-food { background: #FCEEF0; }
+    .word-card.cat-animals, .word-spot-card.cat-animals { background: #FDF2E9; }
+    .word-card.cat-toys, .word-spot-card.cat-toys { background: #F5EFFB; }
+    .word-card.cat-body, .word-spot-card.cat-body { background: #FDF5E6; }
+    .word-card.cat-colors, .word-spot-card.cat-colors { background: #FFFDF8; border-color: #EBE2D4; }
+    .word-card.cat-nature, .word-spot-card.cat-nature { background: #EDF6F4; }
+    .word-card.cat-family, .word-spot-card.cat-family { background: #FBF0F4; }
+    .word-emoji { font-size: 46px; line-height: 1.05; }
     .color-swatch {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       box-shadow: 0 5px 14px rgba(54, 48, 41, 0.16), inset 0 3px 6px rgba(255, 255, 255, 0.35);
-      border: 3px solid rgba(255, 255, 255, 0.85);
+      border: 3px solid rgba(255, 255, 255, 0.88);
+    }
+    .shape-box {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .word-zh {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text);
       line-height: 1.2;
@@ -429,6 +470,61 @@
       font-weight: 700;
       color: var(--muted);
       line-height: 1.2;
+    }
+    .sentence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 13px;
+    }
+    .sentence-card {
+      border: 2px solid rgba(54, 48, 41, 0.05);
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s, box-shadow 0.18s;
+    }
+    .sentence-card:active { transform: scale(0.97); }
+    .sentence-card.cat-s_morning, .word-spot-card.cat-s_morning { background: #FDF5E6; }
+    .sentence-card.cat-s_eat, .word-spot-card.cat-s_eat { background: #FCEEF0; }
+    .sentence-card.cat-s_play, .word-spot-card.cat-s_play { background: #F5EFFB; }
+    .sentence-card.cat-s_out, .word-spot-card.cat-s_out { background: #ECF4FB; }
+    .sentence-card.cat-s_polite, .word-spot-card.cat-s_polite { background: #EEF7F0; }
+    .sentence-card.cat-s_bed, .word-spot-card.cat-s_bed { background: #EDF3F9; }
+    .sentence-ico {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(54, 48, 41, 0.06);
+    }
+    .sentence-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sentence-en {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .sentence-zh {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.3;
     }
     .word-spot-mask {
       position: fixed;
@@ -445,7 +541,7 @@
     .word-spot-mask.open { display: flex; }
     .word-spot-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       border-radius: 34px;
       padding: 28px 28px 26px;
       box-shadow: 0 22px 54px rgba(54, 48, 41, 0.22);
@@ -456,11 +552,6 @@
       position: relative;
       border: 3px solid rgba(255, 255, 255, 0.85);
     }
-    .word-spot-card.cat-animals { background: #FDF2E9; }
-    .word-spot-card.cat-fruits { background: #FCEEF0; }
-    .word-spot-card.cat-vehicles { background: #ECF4FB; }
-    .word-spot-card.cat-daily { background: #EEF7F0; }
-    .word-spot-card.cat-colors { background: #FFFDF8; }
     .word-spot-close {
       position: absolute;
       top: 18px;
@@ -485,10 +576,10 @@
       background: rgba(255, 255, 255, 0.72);
       padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .word-spot-visual {
-      min-height: 132px;
+      min-height: 124px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -500,36 +591,55 @@
     }
     @keyframes popBounce {
       0% { transform: scale(1); }
-      35% { transform: scale(1.16); }
+      35% { transform: scale(1.14); }
       65% { transform: scale(0.95); }
       100% { transform: scale(1); }
     }
-    .word-spot-emoji { font-size: 112px; line-height: 1; }
+    .word-spot-emoji { font-size: 104px; line-height: 1; }
     .word-spot-swatch {
-      width: 124px;
-      height: 124px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
       box-shadow: 0 10px 26px rgba(54, 48, 41, 0.18), inset 0 6px 12px rgba(255, 255, 255, 0.35);
       border: 6px solid rgba(255, 255, 255, 0.92);
     }
     .word-spot-zh {
-      font-size: 46px;
+      font-size: 42px;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.15;
-      letter-spacing: 2px;
+      line-height: 1.2;
+      letter-spacing: 1px;
       cursor: pointer;
+      text-wrap: balance;
     }
     .word-spot-en {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       color: #5E564C;
-      margin-top: 6px;
-      line-height: 1.2;
+      margin-top: 8px;
+      line-height: 1.24;
       cursor: pointer;
+      text-wrap: balance;
     }
+    .word-spot-card.is-sentence .word-spot-en {
+      order: 3;
+      font-size: 34px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .word-spot-card.is-sentence .word-spot-zh {
+      order: 4;
+      font-size: 22px;
+      color: #6B6156;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+    .word-spot-card.is-sentence .word-spot-cat { order: 1; }
+    .word-spot-card.is-sentence .word-spot-visual { order: 2; }
+    .word-spot-card.is-sentence .word-spot-hint { order: 5; }
+    .word-spot-card.is-sentence .word-spot-actions { order: 6; }
     .word-spot-hint {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--muted);
       margin-top: 10px;
@@ -541,12 +651,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin-top: 24px;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
     }
     .spot-nav-btn {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       border: 1px solid rgba(54, 48, 41, 0.12);
       background: rgba(255, 255, 255, 0.9);
@@ -557,20 +668,25 @@
       justify-content: center;
       box-shadow: 0 5px 14px rgba(54, 48, 41, 0.08);
     }
+    .spot-nav-btn svg { display: block; }
     .spot-nav-btn:active { transform: scale(0.92); }
     .spot-speak-btn {
       border: none;
       background: linear-gradient(135deg, #E28543, #C66628);
       color: #FFFFFF;
       border-radius: 999px;
-      padding: 15px 28px;
-      font-size: 18px;
+      padding: 14px 22px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 8px 20px rgba(198, 102, 40, 0.28);
+    }
+    .spot-speak-btn.slow {
+      background: linear-gradient(135deg, #5293CC, #356EA3);
+      box-shadow: 0 8px 20px rgba(53, 110, 163, 0.26);
     }
     .spot-speak-btn:active { transform: scale(0.95); }
     .timer-stage {
@@ -817,6 +933,7 @@
       height: 78px;
       border-radius: 50%;
       border: none;
+      padding: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -825,6 +942,7 @@
       -webkit-backdrop-filter: blur(14px);
       transition: transform 0.14s, box-shadow 0.18s;
     }
+    .action-orb svg { display: block; }
     .timer-stage.fullscreen .action-orb {
       width: 92px;
       height: 92px;
@@ -1094,6 +1212,7 @@
       color: var(--text);
       width: 44px;
       height: 44px;
+      padding: 0;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
@@ -1101,6 +1220,7 @@
       justify-content: center;
       transition: transform 0.12s, background 0.15s;
     }
+    .ctrl-btn svg { display: block; }
     .ctrl-btn:active { transform: scale(0.92); }
     .ctrl-btn.play {
       border: none;
@@ -1249,8 +1369,11 @@
       .timer-stage.fullscreen .action-orb { width: 72px; height: 72px; }
       .bar-hint-badge { display: none; }
       .word-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
-      .word-spot-zh { font-size: 38px; }
+      .sentence-grid { grid-template-columns: 1fr; }
+      .word-spot-zh { font-size: 34px; }
       .word-spot-en { font-size: 24px; }
+      .word-spot-card.is-sentence .word-spot-en { font-size: 26px; }
+      .word-spot-card.is-sentence .word-spot-zh { font-size: 19px; }
     }
   </style>
 </head>
@@ -1281,7 +1404,7 @@
           </button>
           <button class="nav-btn" data-tab="words">
             <span class="nav-ico">📘</span>
-            <span>学单词</span>
+            <span>学英语</span>
           </button>
           <button class="nav-btn" data-tab="countdown">
             <span class="nav-ico">⏱️</span>
@@ -1299,7 +1422,7 @@
             </span>
             <span class="voice-wave"><span></span><span></span><span></span><span></span><span></span></span>
             <span id="voiceBtnText">语音点播</span>
-            <span class="v-sub" id="voiceBtnSub">儿歌 · 古诗 · 单词 · 计时</span>
+            <span class="v-sub" id="voiceBtnSub">儿歌 · 古诗 · 英语 · 计时</span>
           </button>
           <div class="voice-status" id="voiceStatus">准备就绪</div>
         </div>
@@ -1322,11 +1445,11 @@
         </div>
         <div class="controls">
           <button class="ctrl-btn" id="prevBtn" aria-label="上一首">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.6" height="14" rx="1.3"/><path d="M18.2 6.2a1.4 1.4 0 0 0-2.1-1.2l-7.8 4.8a1.4 1.4 0 0 0 0 2.4l7.8 4.8a1.4 1.4 0 0 0 2.1-1.2V6.2Z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5.6" width="2.6" height="12.8" rx="1.3"/><path d="M19.00 7.40 Q19.00 5.60 17.49 6.58 L10.71 11.02 Q9.20 12.00 10.71 12.98 L17.49 17.42 Q19.00 18.40 19.00 16.60 L19.00 7.40 Z"/></svg>
           </button>
           <button class="ctrl-btn play" id="playBtn" aria-label="播放/暂停"></button>
           <button class="ctrl-btn" id="nextBtn" aria-label="下一首">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="16.4" y="5" width="2.6" height="14" rx="1.3"/><path d="M5.8 6.2a1.4 1.4 0 0 1 2.1-1.2l7.8 4.8a1.4 1.4 0 0 1 0 2.4l-7.8 4.8a1.4 1.4 0 0 1-2.1-1.2V6.2Z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.00 7.40 Q5.00 5.60 6.51 6.58 L13.29 11.02 Q14.80 12.00 13.29 12.98 L6.51 17.42 Q5.00 18.40 5.00 16.60 L5.00 7.40 Z"/><rect x="16.4" y="5.6" width="2.6" height="12.8" rx="1.3"/></svg>
           </button>
           <button class="ctrl-btn" id="modeBtn" aria-label="切换模式"></button>
         </div>
@@ -1337,7 +1460,7 @@
   <div class="word-spot-mask" id="wordSpotModal">
     <div class="word-spot-card cat-animals" id="wordSpotCard">
       <button class="word-spot-close" id="closeWordSpotX" aria-label="关闭">✕</button>
-      <div class="word-spot-cat" id="wordSpotCat">动物</div>
+      <div class="word-spot-cat" id="wordSpotCat">动物世界</div>
       <div class="word-spot-visual" id="wordSpotVisual"></div>
       <div class="word-spot-zh" id="wordSpotZh">小狗</div>
       <div class="word-spot-en" id="wordSpotEn">Dog</div>
@@ -1347,8 +1470,11 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
         <button class="spot-speak-btn" id="wordSpeakBtn">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <span>再读一遍</span>
+        </button>
+        <button class="spot-speak-btn slow" id="wordSlowBtn">
+          <span>🐢 慢速读</span>
         </button>
         <button class="spot-nav-btn" id="wordNextBtn" aria-label="下一个">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -1435,27 +1561,90 @@
   <script>
     (function () {
       const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-      const SVG_PLAY = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px"><path d="M6.8 4.9a1.8 1.8 0 0 1 2.7-1.5l10.2 6.1a1.8 1.8 0 0 1 0 3.1L9.5 18.7a1.8 1.8 0 0 1-2.7-1.5V4.9Z"/></svg>';
+      const PLAY_PATH = 'M7.65 6.40 Q7.65 4.20 9.54 5.33 L18.76 10.87 Q20.65 12.00 18.76 13.13 L9.54 18.67 Q7.65 19.80 7.65 17.60 L7.65 6.40 Z';
+      const SVG_PLAY = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="${PLAY_PATH}"/></svg>`;
       const SVG_PAUSE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="2.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="2.2"/></svg>';
-      const SVG_PLAY_LG = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="margin-left:4px"><path d="M6.8 4.9a1.8 1.8 0 0 1 2.7-1.5l10.2 6.1a1.8 1.8 0 0 1 0 3.1L9.5 18.7a1.8 1.8 0 0 1-2.7-1.5V4.9Z"/></svg>';
-      const SVG_PAUSE_LG = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="2.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="2.2"/></svg>';
+      const SVG_PLAY_LG = `<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="${PLAY_PATH}"/></svg>`;
+      const SVG_PAUSE_LG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="2.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="2.2"/></svg>';
       const SVG_LOOP = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
       const SVG_SHUFFLE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>';
       const SVG_RESET = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
       const WORD_GROUPS = [
-        { id: 'all', name: '全部', emoji: '✨', triggers: ['单词', '学单词', '读单词', '英语', '英文'] },
-        { id: 'animals', name: '动物', emoji: '🐾', triggers: ['动物', '认动物', '动物单词'] },
-        { id: 'fruits', name: '水果', emoji: '🍎', triggers: ['水果', '认水果', '水果单词'] },
-        { id: 'vehicles', name: '交通', emoji: '🚗', triggers: ['交通', '车车', '汽车单词'] },
-        { id: 'colors', name: '颜色', emoji: '🎨', triggers: ['颜色', '认颜色', '颜色单词'] },
-        { id: 'daily', name: '日常', emoji: '🏠', triggers: ['日常', '生活', '用品'] }
+        { id: 'all', name: '全部场景', emoji: '✨', triggers: ['单词', '学单词', '读单词', '英语', '学英语', '英文'] },
+        { id: 'vehicles', name: '出行交通', emoji: '🚗', triggers: ['出行', '交通', '车车', '工程车', '汽车单词'] },
+        { id: 'routine', name: '起床洗漱', emoji: '🏠', triggers: ['起床', '洗漱', '生活用品', '穿衣'] },
+        { id: 'food', name: '吃饭美食', emoji: '🍽️', triggers: ['吃饭', '美食', '水果', '食物', '蔬菜'] },
+        { id: 'animals', name: '动物世界', emoji: '🐾', triggers: ['动物', '认动物', '动物单词', '动物园'] },
+        { id: 'toys', name: '玩具玩耍', emoji: '🧸', triggers: ['玩具', '玩耍', '游乐场'] },
+        { id: 'body', name: '身体部位', emoji: '👶', triggers: ['身体', '部位', '五官'] },
+        { id: 'colors', name: '颜色形状', emoji: '🎨', triggers: ['颜色', '认颜色', '形状', '图形'] },
+        { id: 'nature', name: '天气自然', emoji: '🌤️', triggers: ['天气', '自然', '大自然'] },
+        { id: 'family', name: '家人称呼', emoji: '👨‍👩‍👧', triggers: ['家人', '家庭', '称呼'] }
+      ];
+
+      const SENTENCE_GROUPS = [
+        { id: 'all', name: '全部场景', emoji: '💬', triggers: ['句子', '英语句子', '学句子', '日常句子', '日常英语', '英语对话'] },
+        { id: 's_morning', name: '早上起床', emoji: '☀️', triggers: ['早上句子', '起床句子', '早晨英语'] },
+        { id: 's_eat', name: '吃饭喝水', emoji: '🥣', triggers: ['吃饭句子', '喝水句子', '餐桌英语'] },
+        { id: 's_play', name: '玩耍互动', emoji: '🧸', triggers: ['玩耍句子', '玩具句子', '分享英语'] },
+        { id: 's_out', name: '出门逛街', emoji: '🚗', triggers: ['出门句子', '外出英语', '过马路'] },
+        { id: 's_polite', name: '礼貌情绪', emoji: '❤️', triggers: ['礼貌', '情绪', '礼貌用语'] },
+        { id: 's_bed', name: '洗澡睡觉', emoji: '🌙', triggers: ['洗澡句子', '睡觉句子', '晚安英语'] }
       ];
 
       const DEFAULT_WORDS = [
+        { id: 'w_ambulance', cat: 'vehicles', zh: '救护车', en: 'Ambulance', emoji: '🚑', hint: '白衣小帮手', keywords: ['救护车', 'ambulance'] },
+        { id: 'w_firetruck', cat: 'vehicles', zh: '消防车', en: 'Fire Truck', emoji: '🚒', hint: '呜哇救火去', keywords: ['消防车', 'fire truck'] },
+        { id: 'w_police', cat: 'vehicles', zh: '警车', en: 'Police Car', emoji: '🚓', hint: '巡逻帮大家', keywords: ['警车', 'police car', 'police'] },
+        { id: 'w_excavator', cat: 'vehicles', zh: '挖掘机', en: 'Excavator', emoji: '🚜', hint: '大铲子挖呀挖', keywords: ['挖掘机', '挖土机', 'excavator'] },
+        { id: 'w_garbage', cat: 'vehicles', zh: '垃圾车', en: 'Garbage Truck', emoji: '🚛', hint: '收走垃圾真干净', keywords: ['垃圾车', '大卡车', 'garbage truck', 'truck'] },
+        { id: 'w_car', cat: 'vehicles', zh: '小汽车', en: 'Car', emoji: '🚗', hint: '嘀嘀开过来', keywords: ['小汽车', '汽车', '车车', 'car'] },
+        { id: 'w_bus', cat: 'vehicles', zh: '公交车', en: 'Bus', emoji: '🚌', hint: '大大的巴士', keywords: ['公交车', '巴士', 'bus'] },
+        { id: 'w_taxi', cat: 'vehicles', zh: '出租车', en: 'Taxi', emoji: '🚕', hint: '招招手停下来', keywords: ['出租车', '的士', 'taxi'] },
+        { id: 'w_train', cat: 'vehicles', zh: '火车', en: 'Train', emoji: '🚄', hint: '呜呜开得快', keywords: ['火车', '高铁', 'train'] },
+        { id: 'w_subway', cat: 'vehicles', zh: '地铁', en: 'Subway', emoji: '🚇', hint: '在地下跑得快', keywords: ['地铁', 'subway'] },
+        { id: 'w_plane', cat: 'vehicles', zh: '飞机', en: 'Airplane', emoji: '✈️', hint: '飞上蓝天', keywords: ['飞机', 'airplane', 'plane'] },
+        { id: 'w_helicopter', cat: 'vehicles', zh: '直升机', en: 'Helicopter', emoji: '🚁', hint: '头顶转转飞起来', keywords: ['直升机', 'helicopter'] },
+        { id: 'w_ship', cat: 'vehicles', zh: '轮船', en: 'Ship', emoji: '🚢', hint: '大海上航行', keywords: ['轮船', '大船', 'ship'] },
+        { id: 'w_bike', cat: 'vehicles', zh: '自行车', en: 'Bicycle', emoji: '🚲', hint: '踩着踏板骑呀骑', keywords: ['自行车', '单车', 'bicycle', 'bike'] },
+        { id: 'w_traffic', cat: 'vehicles', zh: '红绿灯', en: 'Traffic Light', emoji: '🚦', hint: '红灯停绿灯行', keywords: ['红绿灯', '信号灯', 'traffic light'] },
+
+        { id: 'w_bed', cat: 'routine', zh: '小床', en: 'Bed', emoji: '🛏️', hint: '乖乖睡觉啦', keywords: ['小床', '床', 'bed'] },
+        { id: 'w_pillow', cat: 'routine', zh: '枕头', en: 'Pillow', emoji: '🛋️', hint: '软软靠着睡', keywords: ['枕头', 'pillow'] },
+        { id: 'w_toothbrush', cat: 'routine', zh: '牙刷', en: 'Toothbrush', emoji: '🪥', hint: '早晚刷刷牙', keywords: ['牙刷', '刷牙', 'toothbrush'] },
+        { id: 'w_toothpaste', cat: 'routine', zh: '牙膏', en: 'Toothpaste', emoji: '🧴', hint: '挤一点香香的', keywords: ['牙膏', 'toothpaste'] },
+        { id: 'w_soap', cat: 'routine', zh: '香皂', en: 'Soap', emoji: '🧼', hint: '泡泡洗洗手', keywords: ['香皂', '肥皂', 'soap'] },
+        { id: 'w_towel', cat: 'routine', zh: '毛巾', en: 'Towel', emoji: '🧺', hint: '擦擦小脸蛋', keywords: ['毛巾', 'towel'] },
+        { id: 'w_mirror', cat: 'routine', zh: '镜子', en: 'Mirror', emoji: '🪞', hint: '照照可爱宝宝', keywords: ['镜子', 'mirror'] },
+        { id: 'w_comb', cat: 'routine', zh: '梳子', en: 'Comb', emoji: '🪮', hint: '梳梳小头发', keywords: ['梳子', 'comb'] },
+        { id: 'w_toilet', cat: 'routine', zh: '马桶', en: 'Toilet', emoji: '🚽', hint: '自己上厕所真棒', keywords: ['马桶', '厕所', 'toilet'] },
+        { id: 'w_shoes', cat: 'routine', zh: '鞋子', en: 'Shoes', emoji: '👟', hint: '出门穿好鞋', keywords: ['鞋子', '小鞋', 'shoes'] },
+        { id: 'w_socks', cat: 'routine', zh: '袜子', en: 'Socks', emoji: '🧦', hint: '保护小脚丫', keywords: ['袜子', 'socks'] },
+        { id: 'w_jacket', cat: 'routine', zh: '外套', en: 'Jacket', emoji: '🧥', hint: '暖暖不着凉', keywords: ['外套', '衣服', 'jacket', 'coat'] },
+
+        { id: 'w_milk', cat: 'food', zh: '牛奶', en: 'Milk', emoji: '🥛', hint: '白白有营养', keywords: ['牛奶', '奶', 'milk'] },
+        { id: 'w_water', cat: 'food', zh: '水', en: 'Water', emoji: '💧', hint: '咕嘟咕嘟多喝水', keywords: ['喝水', '水', 'water'] },
+        { id: 'w_rice', cat: 'food', zh: '米饭', en: 'Rice', emoji: '🍚', hint: '香喷喷吃饭', keywords: ['米饭', '饭', 'rice'] },
+        { id: 'w_noodles', cat: 'food', zh: '面条', en: 'Noodles', emoji: '🍜', hint: '长长吸溜吸溜', keywords: ['面条', '面', 'noodles'] },
+        { id: 'w_egg', cat: 'food', zh: '鸡蛋', en: 'Egg', emoji: '🥚', hint: '圆圆有营养', keywords: ['鸡蛋', '蛋', 'egg'] },
+        { id: 'w_bread', cat: 'food', zh: '面包', en: 'Bread', emoji: '🍞', hint: '松松软软', keywords: ['面包', 'bread'] },
+        { id: 'w_spoon', cat: 'food', zh: '勺子', en: 'Spoon', emoji: '🥄', hint: '自己舀饭吃', keywords: ['勺子', '小勺', 'spoon'] },
+        { id: 'w_bowl', cat: 'food', zh: '碗', en: 'Bowl', emoji: '🥣', hint: '盛饭的小碗', keywords: ['小碗', '碗', 'bowl'] },
+        { id: 'w_cup', cat: 'food', zh: '杯子', en: 'Cup', emoji: '🥤', hint: '双手端稳喝水', keywords: ['杯子', '水杯', 'cup'] },
+        { id: 'w_apple', cat: 'food', zh: '苹果', en: 'Apple', emoji: '🍎', hint: '红红甜甜', keywords: ['苹果', 'apple'] },
+        { id: 'w_banana', cat: 'food', zh: '香蕉', en: 'Banana', emoji: '🍌', hint: '弯弯像月亮', keywords: ['香蕉', 'banana'] },
+        { id: 'w_strawberry', cat: 'food', zh: '草莓', en: 'Strawberry', emoji: '🍓', hint: '酸酸甜甜', keywords: ['草莓', 'strawberry'] },
+        { id: 'w_watermelon', cat: 'food', zh: '西瓜', en: 'Watermelon', emoji: '🍉', hint: '绿皮红瓤', keywords: ['西瓜', 'watermelon'] },
+        { id: 'w_grape', cat: 'food', zh: '葡萄', en: 'Grape', emoji: '🍇', hint: '一串紫宝石', keywords: ['葡萄', 'grape'] },
+        { id: 'w_orange', cat: 'food', zh: '橙子', en: 'Orange', emoji: '🍊', hint: '圆圆香喷喷', keywords: ['橙子', '橘子', 'orange'] },
+        { id: 'w_peach', cat: 'food', zh: '桃子', en: 'Peach', emoji: '🍑', hint: '粉嘟嘟', keywords: ['桃子', '水蜜桃', 'peach'] },
+        { id: 'w_carrot', cat: 'food', zh: '胡萝卜', en: 'Carrot', emoji: '🥕', hint: '小兔子最爱吃', keywords: ['胡萝卜', '萝卜', 'carrot'] },
+        { id: 'w_broccoli', cat: 'food', zh: '西兰花', en: 'Broccoli', emoji: '🥦', hint: '像绿色小树', keywords: ['西兰花', '花椰菜', 'broccoli'] },
+
         { id: 'w_dog', cat: 'animals', zh: '小狗', en: 'Dog', emoji: '🐶', hint: '汪汪叫', keywords: ['小狗', '狗狗', '狗', 'dog'] },
         { id: 'w_cat', cat: 'animals', zh: '小猫', en: 'Cat', emoji: '🐱', hint: '喵喵叫', keywords: ['小猫', '猫咪', '猫', 'cat'] },
-        { id: 'w_rabbit', cat: 'animals', zh: '小兔子', en: 'Rabbit', emoji: '🐰', hint: '长耳朵蹦蹦跳', keywords: ['小兔子', '兔子', '小白兔', 'rabbit', 'bunny'] },
+        { id: 'w_rabbit', cat: 'animals', zh: '小兔子', en: 'Rabbit', emoji: '🐰', hint: '长耳朵蹦蹦跳', keywords: ['小兔子', '兔子', 'rabbit', 'bunny'] },
         { id: 'w_duck', cat: 'animals', zh: '小鸭子', en: 'Duck', emoji: '🦆', hint: '嘎嘎游水', keywords: ['小鸭子', '鸭子', 'duck'] },
         { id: 'w_tiger', cat: 'animals', zh: '老虎', en: 'Tiger', emoji: '🐯', hint: '嗷呜大老虎', keywords: ['老虎', '大老虎', 'tiger'] },
         { id: 'w_bear', cat: 'animals', zh: '小熊', en: 'Bear', emoji: '🐻', hint: '毛茸茸的熊', keywords: ['小熊', '熊', 'bear'] },
@@ -1465,22 +1654,39 @@
         { id: 'w_monkey', cat: 'animals', zh: '小猴子', en: 'Monkey', emoji: '🐒', hint: '爱爬树', keywords: ['小猴子', '猴子', 'monkey'] },
         { id: 'w_frog', cat: 'animals', zh: '青蛙', en: 'Frog', emoji: '🐸', hint: '呱呱跳', keywords: ['青蛙', '小青蛙', 'frog'] },
         { id: 'w_fish', cat: 'animals', zh: '小鱼', en: 'Fish', emoji: '🐟', hint: '在水里游', keywords: ['小鱼', '鱼', 'fish'] },
-        { id: 'w_apple', cat: 'fruits', zh: '苹果', en: 'Apple', emoji: '🍎', hint: '红红甜甜', keywords: ['苹果', 'apple'] },
-        { id: 'w_banana', cat: 'fruits', zh: '香蕉', en: 'Banana', emoji: '🍌', hint: '弯弯像月亮', keywords: ['香蕉', 'banana'] },
-        { id: 'w_strawberry', cat: 'fruits', zh: '草莓', en: 'Strawberry', emoji: '🍓', hint: '酸酸甜甜', keywords: ['草莓', 'strawberry'] },
-        { id: 'w_watermelon', cat: 'fruits', zh: '西瓜', en: 'Watermelon', emoji: '🍉', hint: '绿皮红瓤', keywords: ['西瓜', 'watermelon'] },
-        { id: 'w_grape', cat: 'fruits', zh: '葡萄', en: 'Grape', emoji: '🍇', hint: '一串紫宝石', keywords: ['葡萄', 'grape'] },
-        { id: 'w_orange', cat: 'fruits', zh: '橙子', en: 'Orange', emoji: '🍊', hint: '圆圆香喷喷', keywords: ['橙子', '橘子', 'orange'] },
-        { id: 'w_peach', cat: 'fruits', zh: '桃子', en: 'Peach', emoji: '🍑', hint: '粉嘟嘟', keywords: ['桃子', '水蜜桃', 'peach'] },
-        { id: 'w_pear', cat: 'fruits', zh: '梨子', en: 'Pear', emoji: '🍐', hint: '清脆多汁', keywords: ['梨子', '梨', 'pear'] },
-        { id: 'w_car', cat: 'vehicles', zh: '小汽车', en: 'Car', emoji: '🚗', hint: '嘀嘀开过来', keywords: ['小汽车', '汽车', '车车', 'car'] },
-        { id: 'w_bus', cat: 'vehicles', zh: '公交车', en: 'Bus', emoji: '🚌', hint: '大大的巴士', keywords: ['公交车', '巴士', 'bus'] },
-        { id: 'w_firetruck', cat: 'vehicles', zh: '消防车', en: 'Fire Truck', emoji: '🚒', hint: '呜哇救火去', keywords: ['消防车', 'fire truck'] },
-        { id: 'w_police', cat: 'vehicles', zh: '警车', en: 'Police Car', emoji: '🚓', hint: '巡逻帮大家', keywords: ['警车', 'police car', 'police'] },
-        { id: 'w_ambulance', cat: 'vehicles', zh: '救护车', en: 'Ambulance', emoji: '🚑', hint: '白衣小帮手', keywords: ['救护车', 'ambulance'] },
-        { id: 'w_train', cat: 'vehicles', zh: '火车', en: 'Train', emoji: '🚄', hint: '呜呜开得快', keywords: ['火车', '高铁', 'train'] },
-        { id: 'w_plane', cat: 'vehicles', zh: '飞机', en: 'Plane', emoji: '✈️', hint: '飞上蓝天', keywords: ['飞机', 'plane', 'airplane'] },
-        { id: 'w_ship', cat: 'vehicles', zh: '轮船', en: 'Ship', emoji: '🚢', hint: '大海上航行', keywords: ['轮船', '船', 'ship', 'boat'] },
+        { id: 'w_giraffe', cat: 'animals', zh: '长颈鹿', en: 'Giraffe', emoji: '🦒', hint: '高高长脖子', keywords: ['长颈鹿', 'giraffe'] },
+        { id: 'w_zebra', cat: 'animals', zh: '斑马', en: 'Zebra', emoji: '🦓', hint: '黑白条纹衣服', keywords: ['斑马', 'zebra'] },
+        { id: 'w_dino', cat: 'animals', zh: '恐龙', en: 'Dinosaur', emoji: '🦕', hint: '大大的恐龙', keywords: ['恐龙', '小恐龙', 'dinosaur'] },
+        { id: 'w_penguin', cat: 'animals', zh: '企鹅', en: 'Penguin', emoji: '🐧', hint: '摇摇摆摆走路', keywords: ['企鹅', 'penguin'] },
+        { id: 'w_butterfly', cat: 'animals', zh: '蝴蝶', en: 'Butterfly', emoji: '🦋', hint: '花丛里翩翩飞', keywords: ['蝴蝶', 'butterfly'] },
+        { id: 'w_bird', cat: 'animals', zh: '小鸟', en: 'Bird', emoji: '🐦', hint: '叽叽喳喳唱歌', keywords: ['小鸟', '鸟', 'bird'] },
+
+        { id: 'w_blocks', cat: 'toys', zh: '积木', en: 'Blocks', emoji: '🧱', hint: '搭高高盖房子', keywords: ['积木', '搭积木', 'blocks'] },
+        { id: 'w_ball', cat: 'toys', zh: '皮球', en: 'Ball', emoji: '⚽', hint: '踢一踢滚呀滚', keywords: ['皮球', '球', 'ball'] },
+        { id: 'w_book', cat: 'toys', zh: '绘本', en: 'Book', emoji: '📚', hint: '一起看书书', keywords: ['绘本', '书本', '书', 'book'] },
+        { id: 'w_crayon', cat: 'toys', zh: '画笔', en: 'Crayon', emoji: '🖍️', hint: '涂涂画画真好玩', keywords: ['画笔', '蜡笔', 'crayon'] },
+        { id: 'w_puzzle', cat: 'toys', zh: '拼图', en: 'Puzzle', emoji: '🧩', hint: '找找配对拼起来', keywords: ['拼图', 'puzzle'] },
+        { id: 'w_slide', cat: 'toys', zh: '滑梯', en: 'Slide', emoji: '🛝', hint: '嗖一下滑下来', keywords: ['滑梯', '滑滑梯', 'slide'] },
+        { id: 'w_swing', cat: 'toys', zh: '秋千', en: 'Swing', emoji: '🎡', hint: '荡高高飞起来', keywords: ['秋千', '荡秋千', 'swing'] },
+        { id: 'w_bubbles', cat: 'toys', zh: '泡泡', en: 'Bubbles', emoji: '🫧', hint: '吹出闪亮泡泡', keywords: ['泡泡', 'bubbles'] },
+        { id: 'w_balloon', cat: 'toys', zh: '气球', en: 'Balloon', emoji: '🎈', hint: '飘在空中圆鼓鼓', keywords: ['气球', 'balloon'] },
+        { id: 'w_robot', cat: 'toys', zh: '机器人', en: 'Robot', emoji: '🤖', hint: '咔嚓咔嚓走路', keywords: ['机器人', 'robot'] },
+        { id: 'w_teddy', cat: 'toys', zh: '泰迪熊', en: 'Teddy Bear', emoji: '🧸', hint: '睡前好伙伴', keywords: ['泰迪熊', '熊玩偶', 'teddy bear'] },
+        { id: 'w_scooter', cat: 'toys', zh: '滑板车', en: 'Scooter', emoji: '🛴', hint: '蹬一蹬滑得快', keywords: ['滑板车', 'scooter'] },
+
+        { id: 'w_head', cat: 'body', zh: '头', en: 'Head', emoji: '🧒', hint: '点点小脑袋', keywords: ['脑袋', '头', 'head'] },
+        { id: 'w_eyes', cat: 'body', zh: '眼睛', en: 'Eyes', emoji: '👀', hint: '眨呀眨看世界', keywords: ['眼睛', 'eyes', 'eye'] },
+        { id: 'w_ears', cat: 'body', zh: '耳朵', en: 'Ears', emoji: '👂', hint: '仔细听声音', keywords: ['耳朵', 'ears', 'ear'] },
+        { id: 'w_nose', cat: 'body', zh: '鼻子', en: 'Nose', emoji: '👃', hint: '闻闻香不香', keywords: ['鼻子', 'nose'] },
+        { id: 'w_mouth', cat: 'body', zh: '嘴巴', en: 'Mouth', emoji: '👄', hint: '说话又吃饭', keywords: ['嘴巴', '嘴', 'mouth'] },
+        { id: 'w_teeth', cat: 'body', zh: '牙齿', en: 'Teeth', emoji: '🦷', hint: '白白亮晶晶', keywords: ['牙齿', '牙', 'teeth'] },
+        { id: 'w_hands', cat: 'body', zh: '小手', en: 'Hands', emoji: '🙌', hint: '拍拍小手掌', keywords: ['小手', '手', 'hands', 'hand'] },
+        { id: 'w_fingers', cat: 'body', zh: '手指', en: 'Fingers', emoji: '🖐️', hint: '一二三四五', keywords: ['手指', '手指头', 'fingers'] },
+        { id: 'w_tummy', cat: 'body', zh: '肚子', en: 'Tummy', emoji: '🤗', hint: '吃饱饱圆滚滚', keywords: ['肚子', '肚肚', 'tummy', 'belly'] },
+        { id: 'w_legs', cat: 'body', zh: '腿', en: 'Legs', emoji: '🦵', hint: '跑得快跳得高', keywords: ['小腿', '腿', 'legs'] },
+        { id: 'w_feet', cat: 'body', zh: '小脚', en: 'Feet', emoji: '🦶', hint: '踏踏踏走呀走', keywords: ['小脚', '脚丫', '脚', 'feet', 'foot'] },
+        { id: 'w_hair', cat: 'body', zh: '头发', en: 'Hair', emoji: '💇', hint: '洗得香喷喷', keywords: ['头发', 'hair'] },
+
         { id: 'w_red', cat: 'colors', zh: '红色', en: 'Red', swatch: '#E26A6A', hint: '苹果的颜色', keywords: ['红色', '红', 'red'] },
         { id: 'w_orange_c', cat: 'colors', zh: '橙色', en: 'Orange', swatch: '#F09A56', hint: '橙子的颜色', keywords: ['橙色', '橘色'] },
         { id: 'w_yellow', cat: 'colors', zh: '黄色', en: 'Yellow', swatch: '#F2CE63', hint: '小鸭子的颜色', keywords: ['黄色', '黄', 'yellow'] },
@@ -1489,14 +1695,96 @@
         { id: 'w_purple', cat: 'colors', zh: '紫色', en: 'Purple', swatch: '#9C84C9', hint: '葡萄的颜色', keywords: ['紫色', '紫', 'purple'] },
         { id: 'w_pink', cat: 'colors', zh: '粉色', en: 'Pink', swatch: '#EE96B2', hint: '桃子的颜色', keywords: ['粉色', '粉红', 'pink'] },
         { id: 'w_brown', cat: 'colors', zh: '棕色', en: 'Brown', swatch: '#9E7559', hint: '小熊的颜色', keywords: ['棕色', '咖啡色', 'brown'] },
-        { id: 'w_milk', cat: 'daily', zh: '牛奶', en: 'Milk', emoji: '🥛', hint: '白白有营养', keywords: ['牛奶', '奶', 'milk'] },
-        { id: 'w_rice', cat: 'daily', zh: '米饭', en: 'Rice', emoji: '🍚', hint: '香喷喷吃饭', keywords: ['米饭', '饭', 'rice'] },
-        { id: 'w_bread', cat: 'daily', zh: '面包', en: 'Bread', emoji: '🍞', hint: '松松软软', keywords: ['面包', 'bread'] },
-        { id: 'w_toothbrush', cat: 'daily', zh: '牙刷', en: 'Toothbrush', emoji: '🪥', hint: '早晚刷刷牙', keywords: ['牙刷', '刷牙', 'toothbrush'] },
-        { id: 'w_soap', cat: 'daily', zh: '香皂', en: 'Soap', emoji: '🧼', hint: '泡泡洗洗手', keywords: ['香皂', '肥皂', 'soap'] },
-        { id: 'w_bed', cat: 'daily', zh: '小床', en: 'Bed', emoji: '🛏️', hint: '乖乖睡觉啦', keywords: ['小床', '床', 'bed'] },
-        { id: 'w_book', cat: 'daily', zh: '绘本', en: 'Book', emoji: '📚', hint: '一起看书书', keywords: ['绘本', '书本', '书', 'book'] },
-        { id: 'w_ball', cat: 'daily', zh: '皮球', en: 'Ball', emoji: '⚽', hint: '踢一踢滚呀滚', keywords: ['皮球', '球', 'ball'] }
+        { id: 'w_black', cat: 'colors', zh: '黑色', en: 'Black', swatch: '#3C3936', hint: '熊猫耳朵的颜色', keywords: ['黑色', '黑', 'black'] },
+        { id: 'w_white', cat: 'colors', zh: '白色', en: 'White', swatch: '#F8F6F2', hint: '云朵和牛奶的颜色', keywords: ['白色', '白', 'white'] },
+        { id: 'w_circle', cat: 'colors', zh: '圆形', en: 'Circle', shape: 'circle', shapeColor: '#609FD6', hint: '圆圆像皮球', keywords: ['圆形', '圆', 'circle'] },
+        { id: 'w_square', cat: 'colors', zh: '正方形', en: 'Square', shape: 'square', shapeColor: '#6BB87B', hint: '四条边一样长', keywords: ['正方形', '方形', 'square'] },
+        { id: 'w_triangle', cat: 'colors', zh: '三角形', en: 'Triangle', shape: 'triangle', shapeColor: '#F09A56', hint: '三个尖尖角', keywords: ['三角形', 'triangle'] },
+        { id: 'w_star_s', cat: 'colors', zh: '五角星', en: 'Star', shape: 'star', shapeColor: '#F2C14E', hint: '亮晶晶小星星', keywords: ['五角星', '星形', 'star'] },
+        { id: 'w_heart', cat: 'colors', zh: '爱心', en: 'Heart', shape: 'heart', shapeColor: '#E87A90', hint: '满满都是爱', keywords: ['爱心', '心形', 'heart'] },
+
+        { id: 'w_sun', cat: 'nature', zh: '太阳', en: 'Sun', emoji: '☀️', hint: '暖洋洋照大地', keywords: ['太阳', '太阳公公', 'sun'] },
+        { id: 'w_moon', cat: 'nature', zh: '月亮', en: 'Moon', emoji: '🌙', hint: '晚上挂天上', keywords: ['月亮', 'moon'] },
+        { id: 'w_stars', cat: 'nature', zh: '星星', en: 'Stars', emoji: '⭐', hint: '一闪一闪亮晶晶', keywords: ['星星', 'stars'] },
+        { id: 'w_cloud', cat: 'nature', zh: '云朵', en: 'Cloud', emoji: '☁️', hint: '白白像棉花糖', keywords: ['云朵', '白云', 'cloud'] },
+        { id: 'w_rain', cat: 'nature', zh: '下雨', en: 'Rain', emoji: '🌧️', hint: '嘀嗒嘀嗒撑小伞', keywords: ['下雨', '雨', 'rain'] },
+        { id: 'w_snow', cat: 'nature', zh: '下雪', en: 'Snow', emoji: '❄️', hint: '白白凉凉堆雪人', keywords: ['下雪', '雪花', 'snow'] },
+        { id: 'w_rainbow', cat: 'nature', zh: '彩虹', en: 'Rainbow', emoji: '🌈', hint: '雨后七色桥', keywords: ['彩虹', 'rainbow'] },
+        { id: 'w_tree', cat: 'nature', zh: '大树', en: 'Tree', emoji: '🌳', hint: '绿绿大伞遮阴凉', keywords: ['大树', '树', 'tree'] },
+        { id: 'w_flower', cat: 'nature', zh: '花朵', en: 'Flower', emoji: '🌸', hint: '真香真好看', keywords: ['花朵', '小花', 'flower'] },
+        { id: 'w_ocean', cat: 'nature', zh: '大海', en: 'Ocean', emoji: '🌊', hint: '蓝蓝浪花拍沙滩', keywords: ['大海', '海', 'ocean', 'sea'] },
+        { id: 'w_park', cat: 'nature', zh: '公园', en: 'Park', emoji: '🏞️', hint: '一起去玩真开心', keywords: ['公园', 'park'] },
+        { id: 'w_grass', cat: 'nature', zh: '草地', en: 'Grass', emoji: '🌿', hint: '绿油油软绵绵', keywords: ['草地', '小草', 'grass'] },
+
+        { id: 'w_daddy', cat: 'family', zh: '爸爸', en: 'Daddy', emoji: '👨', hint: '力气大陪我玩', keywords: ['爸爸', 'daddy', 'dad'] },
+        { id: 'w_mommy', cat: 'family', zh: '妈妈', en: 'Mommy', emoji: '👩', hint: '温柔抱抱我', keywords: ['妈妈', 'mommy', 'mom'] },
+        { id: 'w_grandpa', cat: 'family', zh: '爷爷', en: 'Grandpa', emoji: '👴', hint: '慈祥的爷爷', keywords: ['爷爷', '外公', 'grandpa'] },
+        { id: 'w_grandma', cat: 'family', zh: '奶奶', en: 'Grandma', emoji: '👵', hint: '亲切的奶奶', keywords: ['奶奶', '外婆', 'grandma'] },
+        { id: 'w_baby', cat: 'family', zh: '宝宝', en: 'Baby', emoji: '👶', hint: '可爱小宝贝', keywords: ['宝宝', '宝贝', 'baby'] },
+        { id: 'w_brother', cat: 'family', zh: '哥哥弟弟', en: 'Brother', emoji: '👦', hint: '一起玩耍的好伙伴', keywords: ['哥哥', '弟弟', 'brother'] },
+        { id: 'w_sister', cat: 'family', zh: '姐姐妹妹', en: 'Sister', emoji: '👧', hint: '一起玩耍的好伙伴', keywords: ['姐姐', '妹妹', 'sister'] },
+        { id: 'w_friend', cat: 'family', zh: '好朋友', en: 'Friend', emoji: '🤝', hint: '手拉手一起玩', keywords: ['好朋友', '朋友', 'friend'] }
+      ];
+
+      const DEFAULT_SENTENCES = [
+        { id: 'sen_gm', cat: 's_morning', en: 'Good morning!', zh: '早上好！', emoji: '☀️', keywords: ['good morning', '早上好'] },
+        { id: 'sen_getup', cat: 's_morning', en: 'Time to get up!', zh: '该起床啦！', emoji: '⏰', keywords: ['get up', '该起床啦'] },
+        { id: 'sen_brush', cat: 's_morning', en: 'Brush your teeth.', zh: '刷刷牙。', emoji: '🪥', keywords: ['brush your teeth', '刷刷牙'] },
+        { id: 'sen_face', cat: 's_morning', en: 'Wash your face.', zh: '洗洗脸。', emoji: '🫧', keywords: ['wash your face', '洗洗脸'] },
+        { id: 'sen_clothes', cat: 's_morning', en: 'Put on your clothes.', zh: '穿上衣服。', emoji: '👕', keywords: ['put on your clothes', '穿上衣服'] },
+        { id: 'sen_shoes', cat: 's_morning', en: 'Put on your shoes.', zh: '穿上鞋子。', emoji: '👟', keywords: ['put on your shoes', '穿上鞋子'] },
+        { id: 'sen_comb', cat: 's_morning', en: 'Comb your hair.', zh: '梳梳头发。', emoji: '🪮', keywords: ['comb your hair', '梳梳头发'] },
+        { id: 'sen_letsgo', cat: 's_morning', en: "Let's go!", zh: '我们出发吧！', emoji: '🚀', keywords: ['lets go', "let's go", '出发吧'] },
+
+        { id: 'sen_hands', cat: 's_eat', en: 'Wash your hands.', zh: '洗洗手。', emoji: '🧼', keywords: ['wash your hands', '洗洗手'] },
+        { id: 'sen_hungry', cat: 's_eat', en: "I'm hungry.", zh: '我饿了。', emoji: '🍚', keywords: ['hungry', '我饿了'] },
+        { id: 'sen_thirsty', cat: 's_eat', en: "I'm thirsty.", zh: '我口渴了。', emoji: '🥤', keywords: ['thirsty', '口渴了'] },
+        { id: 'sen_water', cat: 's_eat', en: 'Drink some water.', zh: '喝点水吧。', emoji: '💧', keywords: ['drink some water', '喝点水'] },
+        { id: 'sen_yummy', cat: 's_eat', en: "It's yummy!", zh: '真好吃！', emoji: '😋', keywords: ['yummy', '真好吃'] },
+        { id: 'sen_more', cat: 's_eat', en: 'More, please.', zh: '请再给我一点。', emoji: '🍓', keywords: ['more please', '再给我一点'] },
+        { id: 'sen_nomore', cat: 's_eat', en: 'No more, thank you.', zh: '不要啦，谢谢。', emoji: '🙅', keywords: ['no more', '不要啦'] },
+        { id: 'sen_alldone', cat: 's_eat', en: 'All done!', zh: '吃光光啦！', emoji: '🌟', keywords: ['all done', '吃光光'] },
+        { id: 'sen_wipe', cat: 's_eat', en: 'Wipe your mouth.', zh: '擦擦嘴巴。', emoji: '🧻', keywords: ['wipe your mouth', '擦擦嘴巴'] },
+
+        { id: 'sen_letsplay', cat: 's_play', en: "Let's play!", zh: '我们一起玩吧！', emoji: '🧸', keywords: ['lets play', "let's play", '一起玩'] },
+        { id: 'sen_look', cat: 's_play', en: 'Look at this!', zh: '快看这个！', emoji: '👀', keywords: ['look at this', '快看这个'] },
+        { id: 'sen_what', cat: 's_play', en: 'What is this?', zh: '这是什么？', emoji: '❓', keywords: ['what is this', '这是什么'] },
+        { id: 'sen_myturn', cat: 's_play', en: 'My turn!', zh: '轮到我啦！', emoji: '🙋', keywords: ['my turn', '轮到我'] },
+        { id: 'sen_yourturn', cat: 's_play', en: 'Your turn!', zh: '轮到你啦！', emoji: '👉', keywords: ['your turn', '轮到你'] },
+        { id: 'sen_share', cat: 's_play', en: "Let's share!", zh: '我们一起分享吧！', emoji: '🤝', keywords: ['share', '一起分享'] },
+        { id: 'sen_cleanup', cat: 's_play', en: 'Clean up the toys.', zh: '收拾玩具啦。', emoji: '🧺', keywords: ['clean up', '收拾玩具'] },
+        { id: 'sen_putback', cat: 's_play', en: 'Put it back.', zh: '把它放回去。', emoji: '📦', keywords: ['put it back', '放回去'] },
+        { id: 'sen_goodjob', cat: 's_play', en: 'Good job!', zh: '做得真棒！', emoji: '👏', keywords: ['good job', '真棒'] },
+
+        { id: 'sen_outside', cat: 's_out', en: "Let's go outside!", zh: '我们出去玩吧！', emoji: '🏞️', keywords: ['go outside', '出去玩'] },
+        { id: 'sen_holdhand', cat: 's_out', en: 'Hold my hand.', zh: '牵好我的手。', emoji: '🤝', keywords: ['hold my hand', '牵手'] },
+        { id: 'sen_amb', cat: 's_out', en: 'Look, an ambulance!', zh: '快看，一辆救护车！', emoji: '🚑', keywords: ['look an ambulance', '一辆救护车'] },
+        { id: 'sen_fire', cat: 's_out', en: 'Look, a fire truck!', zh: '快看，一辆消防车！', emoji: '🚒', keywords: ['look a fire truck', '一辆消防车'] },
+        { id: 'sen_redlight', cat: 's_out', en: 'Red light, stop!', zh: '红灯停！', emoji: '🛑', keywords: ['red light', '红灯停'] },
+        { id: 'sen_greenlight', cat: 's_out', en: 'Green light, go!', zh: '绿灯行！', emoji: '🟢', keywords: ['green light', '绿灯行'] },
+        { id: 'sen_careful', cat: 's_out', en: 'Be careful!', zh: '小心一点！', emoji: '⚠️', keywords: ['be careful', '小心一点'] },
+        { id: 'sen_wait', cat: 's_out', en: 'Wait a minute.', zh: '等一下哦。', emoji: '✋', keywords: ['wait a minute', '等一下'] },
+        { id: 'sen_gohome', cat: 's_out', en: 'Time to go home.', zh: '该回家啦。', emoji: '🏠', keywords: ['go home', '回家啦'] },
+
+        { id: 'sen_thanks', cat: 's_polite', en: 'Thank you!', zh: '谢谢你！', emoji: '🙏', keywords: ['thank you', '谢谢'] },
+        { id: 'sen_welcome', cat: 's_polite', en: "You're welcome!", zh: '不客气！', emoji: '😊', keywords: ['welcome', '不客气'] },
+        { id: 'sen_please', cat: 's_polite', en: 'Please!', zh: '请（拜托啦）！', emoji: '✨', keywords: ['please'] },
+        { id: 'sen_sorry', cat: 's_polite', en: "I'm sorry.", zh: '对不起。', emoji: '🥺', keywords: ['sorry', '对不起'] },
+        { id: 'sen_okay', cat: 's_polite', en: "It's okay.", zh: '没关系。', emoji: '💛', keywords: ['its okay', "it's okay", '没关系'] },
+        { id: 'sen_love', cat: 's_polite', en: 'I love you!', zh: '我爱你！', emoji: '❤️', keywords: ['i love you', '我爱你'] },
+        { id: 'sen_hug', cat: 's_polite', en: 'Give me a hug!', zh: '抱抱我！', emoji: '🤗', keywords: ['hug', '抱抱我'] },
+        { id: 'sen_happy', cat: 's_polite', en: "I'm happy!", zh: '我好开心！', emoji: '😄', keywords: ['happy', '好开心'] },
+        { id: 'sen_help', cat: 's_polite', en: 'Help me, please.', zh: '请帮帮我。', emoji: '🙋', keywords: ['help me', '帮帮我'] },
+        { id: 'sen_bye', cat: 's_polite', en: 'Bye-bye!', zh: '拜拜！', emoji: '👋', keywords: ['bye', '拜拜'] },
+
+        { id: 'sen_bath', cat: 's_bed', en: 'Time for a bath!', zh: '该洗澡啦！', emoji: '🛁', keywords: ['bath', '洗澡啦'] },
+        { id: 'sen_takeoff', cat: 's_bed', en: 'Take off your clothes.', zh: '脱掉衣服。', emoji: '👚', keywords: ['take off', '脱掉衣服'] },
+        { id: 'sen_pajamas', cat: 's_bed', en: 'Put on your pajamas.', zh: '穿上睡衣。', emoji: '🩳', keywords: ['pajamas', '穿睡衣'] },
+        { id: 'sen_readbook', cat: 's_bed', en: "Let's read a book.", zh: '我们一起看绘本吧。', emoji: '📚', keywords: ['read a book', '看绘本'] },
+        { id: 'sen_lightoff', cat: 's_bed', en: 'Turn off the light.', zh: '关灯啦。', emoji: '💡', keywords: ['turn off the light', '关灯'] },
+        { id: 'sen_bedtime', cat: 's_bed', en: 'Time for bed.', zh: '该睡觉啦。', emoji: '🛏️', keywords: ['time for bed', '该睡觉啦'] },
+        { id: 'sen_gn', cat: 's_bed', en: 'Good night!', zh: '晚安！', emoji: '🌙', keywords: ['good night', '晚安'] },
+        { id: 'sen_dreams', cat: 's_bed', en: 'Sweet dreams!', zh: '做个好梦！', emoji: '⭐', keywords: ['sweet dreams', '好梦'] }
       ];
 
       const STORAGE_KEY = 'kid_hub_user_config_v1';
@@ -1515,10 +1803,13 @@
       let primingAudio = false;
       let speechToken = 0;
 
+      let wordSubTab = prefs.wordSubTab || 'words';
       let activeWordGroup = 'all';
+      let activeSentenceGroup = 'all';
       let wordLangMode = prefs.wordLangMode || 'both';
-      let spotWordList = [];
-      let spotWordIndex = -1;
+      let spotList = [];
+      let spotIndex = -1;
+      let spotIsSentence = false;
 
       let countdownTotalMs = 0;
       let countdownRemainingMs = 0;
@@ -1568,10 +1859,11 @@
           return {
             countdownStyle: p.countdownStyle === 'ring' ? 'ring' : 'bar',
             countdownTheme: p.countdownTheme === 'night' ? 'night' : 'day',
-            wordLangMode: ['both', 'zh', 'en'].includes(p.wordLangMode) ? p.wordLangMode : 'both'
+            wordLangMode: ['both', 'zh', 'en'].includes(p.wordLangMode) ? p.wordLangMode : 'both',
+            wordSubTab: p.wordSubTab === 'sentences' ? 'sentences' : 'words'
           };
         } catch (e) {
-          return { countdownStyle: 'bar', countdownTheme: 'day', wordLangMode: 'both' };
+          return { countdownStyle: 'bar', countdownTheme: 'day', wordLangMode: 'both', wordSubTab: 'words' };
         }
       }
 
@@ -1579,7 +1871,8 @@
         localStorage.setItem(PREF_KEY, JSON.stringify({
           countdownStyle,
           countdownTheme,
-          wordLangMode
+          wordLangMode,
+          wordSubTab
         }));
       }
 
@@ -1587,15 +1880,50 @@
         return Array.isArray(config.words) && config.words.length ? config.words : DEFAULT_WORDS;
       }
 
+      function getSentences() {
+        return Array.isArray(config.sentences) && config.sentences.length ? config.sentences : DEFAULT_SENTENCES;
+      }
+
       function getWordGroupName(id) {
         const g = WORD_GROUPS.find((x) => x.id === id);
         return g ? g.name : '单词';
+      }
+
+      function getSentenceGroupName(id) {
+        const g = SENTENCE_GROUPS.find((x) => x.id === id);
+        return g ? g.name : '日常句子';
       }
 
       function getFilteredWords(groupId) {
         const all = getWords();
         if (!groupId || groupId === 'all') return all;
         return all.filter((w) => w.cat === groupId);
+      }
+
+      function getFilteredSentences(groupId) {
+        const all = getSentences();
+        if (!groupId || groupId === 'all') return all;
+        return all.filter((s) => s.cat === groupId);
+      }
+
+      function renderShapeSVG(shape, color, size) {
+        const c = color || '#609FD6';
+        if (shape === 'circle') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="${c}"/></svg>`;
+        }
+        if (shape === 'square') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="9" fill="${c}"/></svg>`;
+        }
+        if (shape === 'triangle') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M32 9 L55 51 Q56.5 54 53 54 L11 54 Q7.5 54 9 51 Z" fill="${c}"/></svg>`;
+        }
+        if (shape === 'star') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M32 7 L39.2 22.4 L56 24.5 L43.6 36.1 L46.8 53 L32 44.7 L17.2 53 L20.4 36.1 L8 24.5 L24.8 22.4 Z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+        }
+        if (shape === 'heart') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M32 54 C18 44 8 34 8 22 C8 14 14 9 21 9 C26 9 30 12 32 16 C34 12 38 9 43 9 C50 9 56 14 56 22 C56 34 46 44 32 54 Z" fill="${c}"/></svg>`;
+        }
+        return '';
       }
 
       function unlockAudio() {
@@ -1740,8 +2068,8 @@
         window.speechSynthesis.speak(u);
       }
 
-      function speakWord(word) {
-        if (!('speechSynthesis' in window) || !word) return;
+      function speakCardItem(item, isSentence, slowMode) {
+        if (!('speechSynthesis' in window) || !item) return;
         const token = ++speechToken;
         window.speechSynthesis.cancel();
         if (!audio.paused) {
@@ -1749,10 +2077,20 @@
           isPlaying = false;
           playBtn.innerHTML = SVG_PLAY;
         }
-        const rateZh = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
         const pitch = Number(config.speechPitch) || 1.08;
+        const rateZh = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
+        const rateEn = slowMode ? 0.62 : (isSentence ? 0.8 : 0.84);
+
+        if (slowMode) {
+          const ue = new SpeechSynthesisUtterance(item.en);
+          ue.lang = 'en-US';
+          ue.rate = rateEn;
+          ue.pitch = pitch;
+          window.speechSynthesis.speak(ue);
+          return;
+        }
         if (wordLangMode === 'zh') {
-          const uz = new SpeechSynthesisUtterance(word.zh);
+          const uz = new SpeechSynthesisUtterance(item.zh);
           uz.lang = 'zh-CN';
           uz.rate = rateZh;
           uz.pitch = pitch;
@@ -1760,14 +2098,33 @@
           return;
         }
         if (wordLangMode === 'en') {
-          const ue = new SpeechSynthesisUtterance(word.en);
+          const ue = new SpeechSynthesisUtterance(item.en);
           ue.lang = 'en-US';
-          ue.rate = 0.84;
+          ue.rate = rateEn;
           ue.pitch = pitch;
           window.speechSynthesis.speak(ue);
           return;
         }
-        const uz = new SpeechSynthesisUtterance(word.zh);
+        if (isSentence) {
+          const ue = new SpeechSynthesisUtterance(item.en);
+          ue.lang = 'en-US';
+          ue.rate = rateEn;
+          ue.pitch = pitch;
+          ue.onend = () => {
+            if (token !== speechToken) return;
+            setTimeout(() => {
+              if (token !== speechToken) return;
+              const uz = new SpeechSynthesisUtterance(item.zh);
+              uz.lang = 'zh-CN';
+              uz.rate = rateZh;
+              uz.pitch = pitch;
+              window.speechSynthesis.speak(uz);
+            }, 260);
+          };
+          window.speechSynthesis.speak(ue);
+          return;
+        }
+        const uz = new SpeechSynthesisUtterance(item.zh);
         uz.lang = 'zh-CN';
         uz.rate = rateZh;
         uz.pitch = pitch;
@@ -1775,9 +2132,9 @@
           if (token !== speechToken) return;
           setTimeout(() => {
             if (token !== speechToken) return;
-            const ue = new SpeechSynthesisUtterance(word.en);
+            const ue = new SpeechSynthesisUtterance(item.en);
             ue.lang = 'en-US';
-            ue.rate = 0.84;
+            ue.rate = rateEn;
             ue.pitch = pitch;
             window.speechSynthesis.speak(ue);
           }, 240);
@@ -1791,27 +2148,30 @@
         wordSpotVisual.classList.add('bounce');
       }
 
-      function openWordSpotlight(list, index) {
+      function openSpotlight(list, index, isSentence) {
         if (!list || !list.length) return;
-        spotWordList = list;
-        spotWordIndex = ((index % list.length) + list.length) % list.length;
-        const w = spotWordList[spotWordIndex];
-        wordSpotCard.className = `word-spot-card cat-${w.cat}`;
-        wordSpotCat.textContent = getWordGroupName(w.cat);
-        if (w.swatch) {
-          wordSpotVisual.innerHTML = `<div class="word-spot-swatch" style="background:${w.swatch}"></div>`;
+        spotList = list;
+        spotIndex = ((index % list.length) + list.length) % list.length;
+        spotIsSentence = !!isSentence;
+        const item = spotList[spotIndex];
+        wordSpotCard.className = `word-spot-card cat-${item.cat}${spotIsSentence ? ' is-sentence' : ''}`;
+        wordSpotCat.textContent = spotIsSentence ? getSentenceGroupName(item.cat) : getWordGroupName(item.cat);
+        if (item.swatch) {
+          wordSpotVisual.innerHTML = `<div class="word-spot-swatch" style="background:${item.swatch}"></div>`;
+        } else if (item.shape) {
+          wordSpotVisual.innerHTML = renderShapeSVG(item.shape, item.shapeColor, 118);
         } else {
-          wordSpotVisual.innerHTML = `<div class="word-spot-emoji">${w.emoji || '📘'}</div>`;
+          wordSpotVisual.innerHTML = `<div class="word-spot-emoji">${item.emoji || '📘'}</div>`;
         }
-        wordSpotZh.textContent = w.zh;
-        wordSpotEn.textContent = w.en;
+        wordSpotZh.textContent = item.zh;
+        wordSpotEn.textContent = item.en;
         wordSpotZh.style.display = wordLangMode === 'en' ? 'none' : '';
         wordSpotEn.style.display = wordLangMode === 'zh' ? 'none' : '';
-        wordSpotHint.textContent = w.hint || '';
-        wordSpotHint.style.display = w.hint ? '' : 'none';
+        wordSpotHint.textContent = item.hint || '';
+        wordSpotHint.style.display = item.hint ? '' : 'none';
         wordSpotModal.classList.add('open');
         bounceWordVisual();
-        speakWord(w);
+        speakCardItem(item, spotIsSentence, false);
       }
 
       function closeWordSpotlight() {
@@ -1823,30 +2183,36 @@
         if (e.target === wordSpotModal) closeWordSpotlight();
       });
       document.getElementById('wordPrevBtn').addEventListener('click', () => {
-        openWordSpotlight(spotWordList, spotWordIndex - 1);
+        openSpotlight(spotList, spotIndex - 1, spotIsSentence);
       });
       document.getElementById('wordNextBtn').addEventListener('click', () => {
-        openWordSpotlight(spotWordList, spotWordIndex + 1);
+        openSpotlight(spotList, spotIndex + 1, spotIsSentence);
       });
       document.getElementById('wordSpeakBtn').addEventListener('click', () => {
-        const w = spotWordList[spotWordIndex];
-        if (!w) return;
+        const item = spotList[spotIndex];
+        if (!item) return;
         bounceWordVisual();
-        speakWord(w);
+        speakCardItem(item, spotIsSentence, false);
+      });
+      document.getElementById('wordSlowBtn').addEventListener('click', () => {
+        const item = spotList[spotIndex];
+        if (!item) return;
+        bounceWordVisual();
+        speakCardItem(item, spotIsSentence, true);
       });
       wordSpotVisual.addEventListener('click', () => {
-        const w = spotWordList[spotWordIndex];
-        if (!w) return;
+        const item = spotList[spotIndex];
+        if (!item) return;
         bounceWordVisual();
-        speakWord(w);
+        speakCardItem(item, spotIsSentence, false);
       });
       wordSpotZh.addEventListener('click', () => {
-        const w = spotWordList[spotWordIndex];
-        if (w) { bounceWordVisual(); speakWord(w); }
+        const item = spotList[spotIndex];
+        if (item) { bounceWordVisual(); speakCardItem(item, spotIsSentence, false); }
       });
       wordSpotEn.addEventListener('click', () => {
-        const w = spotWordList[spotWordIndex];
-        if (w) { bounceWordVisual(); speakWord(w); }
+        const item = spotList[spotIndex];
+        if (item) { bounceWordVisual(); speakCardItem(item, spotIsSentence, false); }
       });
 
       function getCategory(id) {
@@ -2170,7 +2536,7 @@
         isListening = listening;
         voiceBtn.classList.toggle('listening', listening);
         voiceBtnText.textContent = listening ? '正在听 (点此停止)' : '语音点播';
-        voiceBtnSub.textContent = listening ? '说完自动停止识别' : '儿歌 · 古诗 · 单词 · 计时';
+        voiceBtnSub.textContent = listening ? '说完自动停止识别' : '儿歌 · 古诗 · 英语 · 计时';
         if (listening) voiceStatus.textContent = '请说话...';
       }
 
@@ -2186,6 +2552,25 @@
             const kl = k.toLowerCase();
             if (text.includes(kl) && kl.length > bestLen) {
               best = { word: w, index: i, matchLen: kl.length };
+              bestLen = kl.length;
+            }
+          }
+        }
+        return best;
+      }
+
+      function findSentenceMatch(text) {
+        const list = getSentences();
+        let best = null;
+        let bestLen = 0;
+        for (let i = 0; i < list.length; i++) {
+          const s = list[i];
+          const keys = [s.en, s.zh, ...(s.keywords || [])];
+          for (const k of keys) {
+            if (!k) continue;
+            const kl = k.toLowerCase().replace(/[!?.,。！？，]/g, '');
+            if (kl && text.replace(/[!?.,。！？，]/g, '').includes(kl) && kl.length > bestLen) {
+              best = { sentence: s, index: i, matchLen: kl.length };
               bestLen = kl.length;
             }
           }
@@ -2256,14 +2641,33 @@
           playNext();
           return;
         }
+
         const mediaHit = findMediaMatch(text);
         const wordHit = findWordMatch(text);
-        if (activeTab === 'words' && wordHit && !/歌|唱|诗/.test(text) && (!mediaHit || wordHit.matchLen >= mediaHit.matchLen)) {
+        const sentHit = findSentenceMatch(text);
+
+        if (sentHit && (!mediaHit || sentHit.matchLen > mediaHit.matchLen) && (!wordHit || sentHit.matchLen > wordHit.matchLen)) {
+          countdownFullscreen = false;
+          activeTab = 'words';
+          wordSubTab = 'sentences';
+          activeSentenceGroup = sentHit.sentence.cat;
+          savePrefs();
+          updateNav();
+          renderContent();
+          const filtered = getFilteredSentences(activeSentenceGroup);
+          const idx = filtered.findIndex((x) => x.id === sentHit.sentence.id);
+          openSpotlight(filtered, idx >= 0 ? idx : 0, true);
+          showToast(`句子：${sentHit.sentence.en}`);
+          return;
+        }
+
+        if (activeTab === 'words' && wordSubTab === 'words' && wordHit && !/歌|唱|诗/.test(text) && (!mediaHit || wordHit.matchLen >= mediaHit.matchLen)) {
           const allWords = getWords();
-          openWordSpotlight(allWords, wordHit.index);
+          openSpotlight(allWords, wordHit.index, false);
           showToast(`单词：${wordHit.word.zh} ${wordHit.word.en}`);
           return;
         }
+
         if (mediaHit && (!wordHit || mediaHit.matchLen >= wordHit.matchLen || /歌|唱|诗/.test(text))) {
           closeWordSpotlight();
           countdownFullscreen = false;
@@ -2273,29 +2677,50 @@
           showToast(`播放：${mediaHit.item.title}`);
           return;
         }
+
         if (wordHit) {
           countdownFullscreen = false;
           activeTab = 'words';
+          wordSubTab = 'words';
           activeWordGroup = wordHit.word.cat;
+          savePrefs();
           updateNav();
           renderContent();
           const filtered = getFilteredWords(activeWordGroup);
           const idx = filtered.findIndex((x) => x.id === wordHit.word.id);
-          openWordSpotlight(filtered, idx >= 0 ? idx : 0);
+          openSpotlight(filtered, idx >= 0 ? idx : 0, false);
           showToast(`单词：${wordHit.word.zh} ${wordHit.word.en}`);
           return;
         }
+
+        for (const sg of SENTENCE_GROUPS) {
+          if (sg.triggers.some((t) => text.includes(t))) {
+            countdownFullscreen = false;
+            activeTab = 'words';
+            wordSubTab = 'sentences';
+            activeSentenceGroup = sg.id;
+            savePrefs();
+            updateNav();
+            renderContent();
+            showToast(`日常句子：${sg.name}`);
+            return;
+          }
+        }
+
         for (const g of WORD_GROUPS) {
           if (g.triggers.some((t) => text.includes(t))) {
             countdownFullscreen = false;
             activeTab = 'words';
+            wordSubTab = 'words';
             activeWordGroup = g.id;
+            savePrefs();
             updateNav();
             renderContent();
-            showToast(`进入启蒙单词：${g.name}`);
+            showToast(`场景单词：${g.name}`);
             return;
           }
         }
+
         for (const cat of config.categories || []) {
           if ((cat.triggers || []).some((t) => text.includes(t))) {
             if (cat.items.length) {
@@ -2421,37 +2846,68 @@
             el.addEventListener('click', () => playItem(activeTab, Number(el.dataset.idx)));
           });
         } else if (activeTab === 'words') {
-          const words = getFilteredWords(activeWordGroup);
+          const isSent = wordSubTab === 'sentences';
+          const items = isSent ? getFilteredSentences(activeSentenceGroup) : getFilteredWords(activeWordGroup);
+          const groups = isSent ? SENTENCE_GROUPS : WORD_GROUPS;
+          const activeGrp = isSent ? activeSentenceGroup : activeWordGroup;
+
           contentEl.innerHTML = `
             <div class="section-head">
-              <h2 class="section-title">📘 启蒙单词</h2>
+              <div class="subtab-group">
+                <button class="subtab-btn ${!isSent ? 'active' : ''}" data-subtab="words">📖 场景单词 (${getWords().length})</button>
+                <button class="subtab-btn ${isSent ? 'active' : ''}" data-subtab="sentences">💬 日常句子 (${getSentences().length})</button>
+              </div>
               <div class="section-tools">
                 <div class="lang-group">
                   <button class="lang-btn ${wordLangMode === 'both' ? 'active' : ''}" data-lang="both">中+英</button>
                   <button class="lang-btn ${wordLangMode === 'zh' ? 'active' : ''}" data-lang="zh">中文</button>
                   <button class="lang-btn ${wordLangMode === 'en' ? 'active' : ''}" data-lang="en">English</button>
                 </div>
-                <span class="section-badge">${words.length} 个</span>
+                <span class="section-badge">${items.length} ${isSent ? '句' : '个'}</span>
               </div>
             </div>
             <div class="filter-bar">
-              ${WORD_GROUPS.map((g) => `
-                <button class="filter-pill ${activeWordGroup === g.id ? 'active' : ''}" data-wgroup="${g.id}">${g.emoji} ${g.name}</button>
+              ${groups.map((g) => `
+                <button class="filter-pill ${activeGrp === g.id ? 'active' : ''}" data-wgroup="${g.id}">${g.emoji} ${g.name}</button>
               `).join('')}
             </div>
-            <div class="word-grid">
-              ${words.map((w, idx) => `
-                <div class="word-card cat-${w.cat}" data-widx="${idx}">
-                  ${w.swatch
-                    ? `<div class="color-swatch" style="background:${w.swatch}"></div>`
-                    : `<div class="word-emoji">${w.emoji || '📘'}</div>`
-                  }
-                  ${wordLangMode !== 'en' ? `<div class="word-zh">${w.zh}</div>` : ''}
-                  ${wordLangMode !== 'zh' ? `<div class="word-en">${w.en}</div>` : ''}
-                </div>
-              `).join('')}
-            </div>
+            ${isSent ? `
+              <div class="sentence-grid">
+                ${items.map((s, idx) => `
+                  <div class="sentence-card cat-${s.cat}" data-sidx="${idx}">
+                    <div class="sentence-ico">${s.emoji || '💬'}</div>
+                    <div class="sentence-body">
+                      ${wordLangMode !== 'zh' ? `<div class="sentence-en">${s.en}</div>` : ''}
+                      ${wordLangMode !== 'en' ? `<div class="sentence-zh">${s.zh}</div>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="word-grid">
+                ${items.map((w, idx) => `
+                  <div class="word-card cat-${w.cat}" data-widx="${idx}">
+                    ${w.swatch
+                      ? `<div class="color-swatch" style="background:${w.swatch}"></div>`
+                      : (w.shape
+                        ? `<div class="shape-box">${renderShapeSVG(w.shape, w.shapeColor, 50)}</div>`
+                        : `<div class="word-emoji">${w.emoji || '📘'}</div>`)
+                    }
+                    ${wordLangMode !== 'en' ? `<div class="word-zh">${w.zh}</div>` : ''}
+                    ${wordLangMode !== 'zh' ? `<div class="word-en">${w.en}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            `}
           `;
+
+          contentEl.querySelectorAll('[data-subtab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              wordSubTab = btn.dataset.subtab;
+              savePrefs();
+              renderContent();
+            });
+          });
           contentEl.querySelectorAll('[data-lang]').forEach((btn) => {
             btn.addEventListener('click', () => {
               wordLangMode = btn.dataset.lang;
@@ -2461,15 +2917,24 @@
           });
           contentEl.querySelectorAll('[data-wgroup]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              activeWordGroup = btn.dataset.wgroup;
+              if (isSent) activeSentenceGroup = btn.dataset.wgroup;
+              else activeWordGroup = btn.dataset.wgroup;
               renderContent();
             });
           });
-          contentEl.querySelectorAll('[data-widx]').forEach((el) => {
-            el.addEventListener('click', () => {
-              openWordSpotlight(words, Number(el.dataset.widx));
+          if (isSent) {
+            contentEl.querySelectorAll('[data-sidx]').forEach((el) => {
+              el.addEventListener('click', () => {
+                openSpotlight(items, Number(el.dataset.sidx), true);
+              });
             });
-          });
+          } else {
+            contentEl.querySelectorAll('[data-widx]').forEach((el) => {
+              el.addEventListener('click', () => {
+                openSpotlight(items, Number(el.dataset.widx), false);
+              });
+            });
+          }
         } else if (activeTab === 'countdown') {
           const presets = config.countdownMinutes || [1, 3, 5, 10, 15];
           const themeClass = countdownTheme === 'night' ? 'theme-night' : 'theme-day';
