@@ -19,15 +19,14 @@
       --primary-dark: #E07B00;
       --primary-soft: #FFF4E5;
       --accent: #007AFF;
-      --accent-soft: #EAF3FF;
       --success: #34C759;
       --danger: #FF3B30;
       --text: #1C1C1E;
       --muted: #8E8E93;
       --border: #E8E4DC;
-      --radius: 24px;
-      --shadow: 0 8px 28px rgba(28, 28, 30, 0.06);
-      --shadow-lg: 0 18px 48px rgba(28, 28, 30, 0.14);
+      --radius: 22px;
+      --shadow: 0 6px 22px rgba(28, 28, 30, 0.06);
+      --shadow-lg: 0 16px 42px rgba(28, 28, 30, 0.14);
     }
     * {
       box-sizing: border-box;
@@ -54,58 +53,57 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 24px;
-      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      gap: 16px;
+      gap: 14px;
       flex-shrink: 0;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 22px;
+      gap: 10px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.3px;
     }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #FFB340, #FF9500);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 4px 12px rgba(255, 149, 0, 0.28);
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(255, 149, 0, 0.25);
     }
     .clock {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--text);
-      letter-spacing: 0.5px;
     }
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 16px;
-      padding: 10px 18px;
-      font-size: 16px;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      transition: transform 0.12s, background 0.15s;
     }
     .icon-btn:active { transform: scale(0.96); }
     .icon-btn.active {
@@ -120,52 +118,53 @@
       overflow: hidden;
     }
     .sidebar {
-      width: 268px;
+      width: 236px;
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 20px 16px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       flex-shrink: 0;
+      overflow-y: auto;
     }
     .nav-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
     .nav-btn {
       border: 2px solid transparent;
       background: var(--surface-soft);
       color: var(--text);
-      border-radius: 20px;
-      padding: 18px 18px;
-      font-size: 19px;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 17px;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 14px;
-      transition: transform 0.12s, background 0.18s, box-shadow 0.18s, border-color 0.18s;
+      gap: 12px;
+      transition: transform 0.12s, background 0.18s, box-shadow 0.18s;
     }
     .nav-btn:active { transform: scale(0.97); }
     .nav-btn .nav-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      font-size: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       flex-shrink: 0;
     }
     .nav-btn.active {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 8px 22px rgba(255, 149, 0, 0.34);
+      box-shadow: 0 6px 16px rgba(255, 149, 0, 0.3);
     }
     .nav-btn.active .nav-ico {
       background: rgba(255, 255, 255, 0.22);
@@ -175,33 +174,39 @@
       margin-top: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-top: 12px;
+      gap: 6px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
     }
     .voice-btn {
       border: none;
       background: linear-gradient(135deg, #2F9BFF, #007AFF);
       color: #fff;
-      border-radius: 24px;
-      padding: 24px 16px;
-      font-size: 20px;
+      border-radius: 20px;
+      padding: 16px 12px;
+      font-size: 18px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 122, 255, 0.32);
-      transition: transform 0.14s, background 0.2s, box-shadow 0.2s;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.28);
+      transition: transform 0.14s, background 0.2s;
     }
     .voice-btn:active { transform: scale(0.96); }
-    .voice-btn .v-icon { font-size: 36px; line-height: 1; }
-    .voice-btn .v-sub { font-size: 13px; font-weight: 600; opacity: 0.9; }
+    .voice-btn .v-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+    }
+    .voice-btn .v-sub { font-size: 12px; font-weight: 600; opacity: 0.9; }
     .voice-btn.listening {
       background: linear-gradient(135deg, #FF5E57, #FF3B30);
-      box-shadow: 0 10px 28px rgba(255, 59, 48, 0.42);
+      box-shadow: 0 8px 24px rgba(255, 59, 48, 0.38);
       animation: voicePulse 1.4s ease-in-out infinite;
     }
     @keyframes voicePulse {
@@ -213,7 +218,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      height: 24px;
+      height: 36px;
     }
     .voice-btn.listening .voice-wave { display: flex; }
     .voice-btn.listening .v-icon { display: none; }
@@ -230,76 +235,79 @@
     .voice-wave span:nth-child(5) { animation-delay: 0.48s; }
     @keyframes waveBar {
       0%, 100% { height: 8px; opacity: 0.7; }
-      50% { height: 24px; opacity: 1; }
+      50% { height: 26px; opacity: 1; }
     }
     .voice-status {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       text-align: center;
-      min-height: 18px;
+      min-height: 16px;
       line-height: 1.3;
     }
     .content {
       flex: 1;
-      padding: 22px 24px;
+      padding: 18px 20px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
     }
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 12px;
+      flex-shrink: 0;
     }
     .section-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       margin: 0;
     }
     .section-badge {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       background: var(--surface);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 14px;
     }
     .card {
       background: var(--surface);
       border: 2px solid transparent;
       border-radius: var(--radius);
-      padding: 22px 14px;
+      padding: 18px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow);
       cursor: pointer;
       text-align: center;
       position: relative;
-      transition: transform 0.12s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      transition: transform 0.12s, border-color 0.18s, background 0.18s;
     }
     .card:active { transform: scale(0.96); }
     .card.playing {
       border-color: var(--primary);
       background: var(--primary-soft);
-      box-shadow: 0 10px 24px rgba(255, 149, 0, 0.18);
+      box-shadow: 0 8px 20px rgba(255, 149, 0, 0.18);
     }
-    .card-emoji { font-size: 44px; line-height: 1; }
-    .card-title { font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--text); }
+    .card-emoji { font-size: 40px; line-height: 1; }
+    .card-title { font-size: 16px; font-weight: 800; line-height: 1.3; color: var(--text); }
     .playing-bars {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       display: flex;
       align-items: flex-end;
       gap: 3px;
@@ -318,43 +326,65 @@
       50% { height: 14px; }
     }
     .standby-wrap {
-      background: radial-gradient(circle at 50% 35%, #231A10 0%, #0B0B0D 72%);
+      background: #000000;
       color: #FFFFFF;
-      border-radius: 32px;
-      padding: 32px 28px;
+      border-radius: 28px;
+      padding: 20px 26px;
       box-shadow: var(--shadow-lg);
-      max-width: 780px;
-      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 24px;
+      justify-content: space-between;
       position: relative;
       overflow: hidden;
+    }
+    .standby-wrap.mode-ring {
+      background: radial-gradient(circle at 30% 45%, #261B0E 0%, #0A0A0C 74%);
     }
     .standby-wrap.fullscreen {
       position: fixed;
       inset: 0;
-      max-width: none;
       border-radius: 0;
       z-index: 950;
-      justify-content: center;
-      padding: 40px;
+      padding: 32px 44px;
+    }
+    .bar-fill-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(180deg, #FFD000 0%, #FFB800 100%);
+      z-index: 0;
+      transition: width 0.1s linear;
+      pointer-events: none;
     }
     .standby-top {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+    .standby-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
     }
     .standby-tag {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #FFB340;
-      letter-spacing: 0.5px;
     }
     .standby-dot {
       width: 10px;
@@ -371,26 +401,124 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
     .standby-fs-btn {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 22, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #fff;
-      border-radius: 14px;
-      padding: 8px 14px;
+      border-radius: 12px;
+      padding: 7px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-    .standby-ring-box {
+    .bar-presets {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bar-pill {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 22, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .bar-pill:active { transform: scale(0.95); background: rgba(255, 184, 0, 0.45); }
+    .bar-bottom {
       position: relative;
-      width: 280px;
-      height: 280px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      padding-bottom: 6px;
+    }
+    .bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .bar-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #FFFFFF;
+      transition: transform 0.12s;
+    }
+    .standby-wrap.fullscreen .bar-btn {
+      width: 92px;
+      height: 92px;
+    }
+    .bar-btn:active { transform: scale(0.93); }
+    .bar-btn-toggle {
+      background: radial-gradient(circle at 30% 30%, #FFCC33 0%, #D98200 65%, #8A5000 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .bar-btn-cancel {
+      background: rgba(58, 58, 60, 0.92);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .bar-readout {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+    .bar-label {
+      font-size: 28px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.52);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .bar-digits {
+      font-size: 118px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 0.92;
+      letter-spacing: -3px;
+      color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+    }
+    .standby-wrap.fullscreen .bar-label { font-size: 36px; }
+    .standby-wrap.fullscreen .bar-digits { font-size: 168px; }
+    .standby-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 24px;
+      min-height: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .standby-ring-box {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .standby-wrap.fullscreen .standby-ring-box {
-      width: 360px;
-      height: 360px;
+      width: 340px;
+      height: 340px;
     }
     .standby-svg {
       position: absolute;
@@ -412,50 +540,71 @@
       filter: drop-shadow(0 0 10px rgba(255, 159, 10, 0.65));
       transition: stroke-dashoffset 0.12s linear;
     }
-    .standby-digits {
-      font-size: 74px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -1px;
-      color: #FFF5E6;
-      text-shadow: 0 0 28px rgba(255, 159, 10, 0.35);
-      line-height: 1;
-    }
-    .standby-wrap.fullscreen .standby-digits {
-      font-size: 98px;
-    }
-    .standby-sub {
-      font-size: 15px;
-      font-weight: 600;
-      color: rgba(255, 245, 230, 0.65);
-      margin-top: 8px;
-      text-align: center;
-    }
     .standby-center {
       display: flex;
       flex-direction: column;
       align-items: center;
       z-index: 1;
     }
+    .standby-digits {
+      font-size: 62px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -1px;
+      color: #FFF5E6;
+      text-shadow: 0 0 26px rgba(255, 159, 10, 0.35);
+      line-height: 1;
+    }
+    .standby-wrap.fullscreen .standby-digits { font-size: 92px; }
+    .standby-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 245, 230, 0.65);
+      margin-top: 6px;
+      text-align: center;
+    }
+    .standby-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 320px;
+    }
+    .sb-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .sb-pill {
+      border: 1px solid rgba(255, 159, 10, 0.38);
+      background: rgba(255, 159, 10, 0.14);
+      color: #FFD18C;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .sb-pill:active { transform: scale(0.95); background: rgba(255, 159, 10, 0.32); }
     .standby-controls {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
     .sb-circle-btn {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       border: none;
-      font-size: 26px;
-      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s, opacity 0.15s;
+      transition: transform 0.12s;
     }
-    .sb-circle-btn:active { transform: scale(0.94); }
+    .sb-circle-btn:active { transform: scale(0.93); }
     .sb-cancel {
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
@@ -463,58 +612,41 @@
     .sb-toggle {
       background: #FF9F0A;
       color: #1C1C1E;
-      box-shadow: 0 8px 24px rgba(255, 159, 10, 0.4);
+      box-shadow: 0 8px 22px rgba(255, 159, 10, 0.4);
     }
-    .sb-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
-    .sb-pill {
-      border: 1px solid rgba(255, 159, 10, 0.35);
-      background: rgba(255, 159, 10, 0.12);
-      color: #FFD18C;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.15s;
-    }
-    .sb-pill:active { transform: scale(0.95); background: rgba(255, 159, 10, 0.28); }
     .panel {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
       box-shadow: var(--shadow);
+      width: 100%;
       max-width: 760px;
       margin: 0 auto;
     }
     .reminder-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .reminder-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 20px;
+      padding: 16px 18px;
       background: var(--surface-soft);
-      border-radius: 18px;
+      border-radius: 16px;
       gap: 14px;
       border: 1px solid var(--border);
     }
     .reminder-time {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--primary-dark);
       font-variant-numeric: tabular-nums;
     }
     .reminder-text {
       flex: 1;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
     }
     .pill-btn {
@@ -522,8 +654,8 @@
       background: var(--surface-soft);
       color: var(--text);
       border-radius: 14px;
-      padding: 12px 20px;
-      font-size: 16px;
+      padding: 11px 18px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -534,10 +666,10 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      padding: 12px 24px 14px;
+      padding: 10px 20px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .progress-row {
@@ -571,7 +703,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .now-playing {
       display: flex;
@@ -581,18 +713,18 @@
       flex: 1;
     }
     .np-emoji {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: var(--primary-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 24px;
       flex-shrink: 0;
     }
     .np-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -607,24 +739,22 @@
       border: none;
       background: var(--surface-soft);
       color: var(--text);
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      font-size: 20px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.1s;
+      transition: transform 0.1s, background 0.15s;
     }
     .ctrl-btn:active { transform: scale(0.92); }
     .ctrl-btn.play {
       background: var(--primary);
       color: #fff;
-      width: 56px;
-      height: 56px;
-      font-size: 24px;
-      box-shadow: 0 6px 18px rgba(255, 149, 0, 0.34);
+      width: 54px;
+      height: 54px;
+      box-shadow: 0 6px 16px rgba(255, 149, 0, 0.34);
     }
     .modal-mask {
       position: fixed;
@@ -641,52 +771,51 @@
     .modal-mask.open { display: flex; }
     .modal {
       background: var(--surface);
-      border-radius: 26px;
+      border-radius: 24px;
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       max-height: 86vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-lg);
     }
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .modal-header h2 {
       margin: 0;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
     }
     .modal-close {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: none;
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .modal-close:active { transform: scale(0.92); }
     .field {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .field label { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .field label { font-size: 13px; font-weight: 700; color: var(--muted); }
     .field input {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 16px;
+      border-radius: 12px;
+      font-size: 15px;
       font-family: inherit;
       background: var(--surface-soft);
     }
@@ -698,20 +827,19 @@
     }
     .toast {
       position: fixed;
-      top: 84px;
+      top: 76px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(28, 28, 30, 0.92);
       color: #fff;
-      padding: 12px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
       z-index: 1000;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
     }
     .toast.show { opacity: 1; }
     @media (max-width: 768px) {
@@ -720,8 +848,8 @@
         width: 100%;
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: 12px;
-        gap: 10px;
+        padding: 10px;
+        gap: 8px;
       }
       .nav-grid {
         display: grid;
@@ -732,11 +860,11 @@
         flex-direction: column;
         justify-content: center;
         text-align: center;
-        padding: 12px 6px;
+        padding: 10px 4px;
         font-size: 13px;
-        gap: 6px;
+        gap: 4px;
       }
-      .nav-btn .nav-ico { width: 34px; height: 34px; font-size: 18px; }
+      .nav-btn .nav-ico { width: 32px; height: 32px; font-size: 17px; }
       .voice-box {
         margin-top: 0;
         padding-top: 0;
@@ -744,18 +872,18 @@
       }
       .voice-btn {
         flex-direction: row;
-        padding: 14px 16px;
-        font-size: 17px;
+        padding: 12px 16px;
+        font-size: 16px;
       }
-      .voice-btn .v-icon { font-size: 24px; }
+      .voice-btn .v-icon { width: 24px; height: 24px; }
       .voice-btn .v-sub { display: none; }
       .voice-status { display: none; }
-      .grid { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 12px; }
-      .card { padding: 16px 10px; }
-      .card-emoji { font-size: 34px; }
-      .card-title { font-size: 15px; }
-      .standby-ring-box { width: 230px; height: 230px; }
-      .standby-digits { font-size: 58px; }
+      .standby-body { flex-direction: column; gap: 16px; }
+      .standby-ring-box { width: 200px; height: 200px; }
+      .standby-digits { font-size: 52px; }
+      .bar-digits { font-size: 76px; }
+      .bar-label { font-size: 20px; }
+      .bar-btn { width: 62px; height: 62px; }
     }
   </style>
 </head>
@@ -795,7 +923,9 @@
         </div>
         <div class="voice-box">
           <button class="voice-btn" id="voiceBtn">
-            <span class="v-icon">🎤</span>
+            <span class="v-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </span>
             <span class="voice-wave"><span></span><span></span><span></span><span></span><span></span></span>
             <span id="voiceBtnText">语音点播</span>
             <span class="v-sub" id="voiceBtnSub">点一下说出歌名或歌词</span>
@@ -820,10 +950,14 @@
           <span class="np-title" id="npTitle">选一首歌开始听吧</span>
         </div>
         <div class="controls">
-          <button class="ctrl-btn" id="prevBtn">⏮️</button>
-          <button class="ctrl-btn play" id="playBtn">▶️</button>
-          <button class="ctrl-btn" id="nextBtn">⏭️</button>
-          <button class="ctrl-btn" id="modeBtn" title="切换随机/顺序">🔁</button>
+          <button class="ctrl-btn" id="prevBtn" aria-label="上一首">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button class="ctrl-btn play" id="playBtn" aria-label="播放/暂停"></button>
+          <button class="ctrl-btn" id="nextBtn" aria-label="下一首">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="modeBtn" aria-label="切换模式"></button>
         </div>
       </div>
     </footer>
@@ -893,7 +1027,7 @@
           <input type="file" id="importFile" accept=".json" style="display:none" />
         </div>
       </div>
-      <div class="row" style="margin-top:18px">
+      <div class="row" style="margin-top:16px">
         <button class="pill-btn primary" id="saveParentBtn">保存并关闭</button>
         <button class="pill-btn" id="closeParentBtn">退出</button>
       </div>
@@ -901,11 +1035,19 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <audio id="audio" crossorigin="anonymous" preload="auto"></audio>
+  <audio id="audio" preload="auto" playsinline></audio>
 
   <script src="./config.js"></script>
   <script>
     (function () {
+      const SVG_PLAY = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      const SVG_PAUSE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+      const SVG_PLAY_LG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      const SVG_PAUSE_LG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+      const SVG_LOOP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+      const SVG_SHUFFLE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>';
+      const SVG_RESET = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
       const STORAGE_KEY = 'kid_hub_user_config_v1';
       let config = loadConfig();
       let activeTab = 'songs';
@@ -915,12 +1057,15 @@
       let isPlaying = false;
       let isListening = false;
       let wakeLock = null;
+      let playRequestId = 0;
+      let audioUnlocked = false;
 
       let countdownTotalMs = 0;
       let countdownRemainingMs = 0;
       let countdownEndAt = 0;
       let countdownRunning = false;
       let countdownFullscreen = false;
+      let countdownStyle = 'bar';
       let countdownRaf = null;
 
       let lastTriggeredMinute = '';
@@ -944,6 +1089,25 @@
       const durTimeEl = document.getElementById('durTime');
       const progressFill = document.getElementById('progressFill');
       const progressTrack = document.getElementById('progressTrack');
+
+      playBtn.innerHTML = SVG_PLAY;
+      modeBtn.innerHTML = SVG_LOOP;
+
+      function unlockAudio() {
+        if (audioUnlocked) return;
+        audioUnlocked = true;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            const ctx = new Ctx();
+            if (ctx.state === 'suspended') ctx.resume();
+            ctx.close && ctx.close();
+          }
+        } catch (e) {}
+      }
+
+      document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+      document.addEventListener('click', unlockAudio, { once: true });
 
       function loadConfig() {
         const base = JSON.parse(JSON.stringify(window.APP_CONFIG || {}));
@@ -1053,27 +1217,63 @@
         return `${m}:${s}`;
       }
 
+      function formatStandbyTime(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        const m = Math.floor(sec / 60);
+        const s = String(Math.floor(sec % 60)).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function attemptAudioPlay(url, reqId, retried) {
+        audio.pause();
+        audio.src = url;
+        audio.load();
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (reqId !== playRequestId) return;
+            isPlaying = true;
+            playBtn.innerHTML = SVG_PAUSE;
+          }).catch((err) => {
+            if (reqId !== playRequestId) return;
+            if (err && err.name === 'AbortError') return;
+            if (err && err.name === 'NotAllowedError') {
+              isPlaying = false;
+              playBtn.innerHTML = SVG_PLAY;
+              showToast('请点一下底部播放键开始');
+              return;
+            }
+            if (!retried) {
+              setTimeout(() => {
+                if (reqId === playRequestId) {
+                  attemptAudioPlay(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), reqId, true);
+                }
+              }, 350);
+              return;
+            }
+            isPlaying = false;
+            playBtn.innerHTML = SVG_PLAY;
+            showToast('音频加载失败，请检查网络');
+          });
+        }
+      }
+
       function playItem(catId, index) {
         const cat = getCategory(catId);
         const item = cat.items[index];
         if (!item) return;
+        const reqId = ++playRequestId;
         currentCategory = catId;
         currentIndex = index;
         npEmojiEl.textContent = item.emoji || '🎵';
         npTitleEl.textContent = item.title;
         if (item.src) {
           window.speechSynthesis && window.speechSynthesis.cancel();
-          audio.src = encodeURI(item.src);
-          audio.play().then(() => {
-            isPlaying = true;
-            playBtn.textContent = '⏸️';
-          }).catch(() => {
-            showToast('音频加载失败，请检查网络');
-          });
+          attemptAudioPlay(encodeURI(item.src), reqId, false);
         } else if (item.text) {
           audio.pause();
           isPlaying = false;
-          playBtn.textContent = '▶️';
+          playBtn.innerHTML = SVG_PLAY;
           speak(item.text);
         }
         renderContent();
@@ -1096,6 +1296,14 @@
       }
 
       audio.addEventListener('ended', playNext);
+      audio.addEventListener('playing', () => {
+        isPlaying = true;
+        playBtn.innerHTML = SVG_PAUSE;
+      });
+      audio.addEventListener('pause', () => {
+        isPlaying = false;
+        playBtn.innerHTML = SVG_PLAY;
+      });
       audio.addEventListener('timeupdate', () => {
         curTimeEl.textContent = formatMMSS(audio.currentTime);
         durTimeEl.textContent = formatMMSS(audio.duration);
@@ -1117,13 +1325,14 @@
           return;
         }
         if (audio.paused) {
-          audio.play();
-          isPlaying = true;
-          playBtn.textContent = '⏸️';
+          audio.play().then(() => {
+            isPlaying = true;
+            playBtn.innerHTML = SVG_PAUSE;
+          }).catch(() => {});
         } else {
           audio.pause();
           isPlaying = false;
-          playBtn.textContent = '▶️';
+          playBtn.innerHTML = SVG_PLAY;
         }
       });
 
@@ -1131,31 +1340,47 @@
       document.getElementById('prevBtn').addEventListener('click', playPrev);
       modeBtn.addEventListener('click', () => {
         isRandom = !isRandom;
-        modeBtn.textContent = isRandom ? '🔀' : '🔁';
+        modeBtn.innerHTML = isRandom ? SVG_SHUFFLE : SVG_LOOP;
         showToast(isRandom ? '随机播放' : '顺序循环');
       });
 
       function updateStandbyDOM() {
+        const sec = Math.ceil(countdownRemainingMs / 1000);
+        const ratio = countdownTotalMs > 0 ? Math.max(0, Math.min(1, countdownRemainingMs / countdownTotalMs)) : 0;
+        const wrapEl = document.getElementById('sbWrap');
+        if (wrapEl) wrapEl.classList.toggle('running', countdownRunning);
+
+        if (countdownStyle === 'bar') {
+          const fillEl = document.getElementById('barFillBg');
+          const digitsEl = document.getElementById('barDigits');
+          const labelEl = document.getElementById('barLabel');
+          const toggleEl = document.getElementById('barToggle');
+          if (fillEl) fillEl.style.width = `${(ratio * 100).toFixed(2)}%`;
+          if (digitsEl) digitsEl.textContent = formatStandbyTime(sec);
+          if (toggleEl) toggleEl.innerHTML = countdownRunning ? SVG_PAUSE_LG : SVG_PLAY_LG;
+          if (labelEl) {
+            if (countdownRemainingMs <= 0) labelEl.textContent = '计时器';
+            else if (countdownRunning) labelEl.textContent = '计时器';
+            else labelEl.textContent = '已暂停';
+          }
+          return;
+        }
+
         const digitsEl = document.getElementById('sbDigits');
         const ringEl = document.getElementById('sbRing');
         const subEl = document.getElementById('sbSub');
-        const wrapEl = document.getElementById('sbWrap');
         const toggleEl = document.getElementById('sbToggle');
         if (!digitsEl || !ringEl) return;
 
-        const sec = Math.ceil(countdownRemainingMs / 1000);
         digitsEl.textContent = formatMMSS(sec);
-
         const r = 122;
         const circumference = 2 * Math.PI * r;
-        const ratio = countdownTotalMs > 0 ? Math.max(0, Math.min(1, countdownRemainingMs / countdownTotalMs)) : 0;
         ringEl.style.strokeDasharray = `${circumference}`;
         ringEl.style.strokeDashoffset = `${circumference * (1 - ratio)}`;
 
-        if (wrapEl) wrapEl.classList.toggle('running', countdownRunning);
-        if (toggleEl) toggleEl.textContent = countdownRunning ? '⏸️' : '▶️';
+        if (toggleEl) toggleEl.innerHTML = countdownRunning ? SVG_PAUSE : SVG_PLAY;
         if (subEl) {
-          if (countdownRemainingMs <= 0) subEl.textContent = '选择下方时间开始倒计时';
+          if (countdownRemainingMs <= 0) subEl.textContent = '点右侧时间开始';
           else if (countdownRunning) subEl.textContent = '倒计时进行中';
           else subEl.textContent = '已暂停';
         }
@@ -1171,7 +1396,7 @@
           cancelAnimationFrame(countdownRaf);
           audio.pause();
           isPlaying = false;
-          playBtn.textContent = '▶️';
+          playBtn.innerHTML = SVG_PLAY;
           if (activeTab === 'countdown') updateStandbyDOM();
           playChime().then(() => speak(`${config.childName}，倒计时结束啦`));
           showToast('⏱️ 倒计时结束啦');
@@ -1218,7 +1443,7 @@
       function setVoiceUI(listening) {
         isListening = listening;
         voiceBtn.classList.toggle('listening', listening);
-        voiceBtnText.textContent = listening ? '正在听... (点此停止)' : '语音点播';
+        voiceBtnText.textContent = listening ? '正在听 (点此停止)' : '语音点播';
         voiceBtnSub.textContent = listening ? '点击即可暂停识别' : '点一下说出歌名或歌词';
         if (listening) voiceStatus.textContent = '请说话...';
       }
@@ -1230,14 +1455,12 @@
           audio.pause();
           window.speechSynthesis && window.speechSynthesis.cancel();
           isPlaying = false;
-          playBtn.textContent = '▶️';
+          playBtn.innerHTML = SVG_PLAY;
           showToast('已暂停');
           return;
         }
         if (/继续|播放/.test(text) && text.length <= 4) {
-          audio.play();
-          isPlaying = true;
-          playBtn.textContent = '⏸️';
+          audio.play().catch(() => {});
           return;
         }
         if (/下一首|换一首/.test(text)) {
@@ -1298,6 +1521,7 @@
       }
 
       voiceBtn.addEventListener('click', () => {
+        unlockAudio();
         if (!recognition) {
           showToast('当前浏览器不支持语音识别');
           return;
@@ -1379,39 +1603,83 @@
           });
         } else if (activeTab === 'countdown') {
           const presets = config.countdownMinutes || [1, 3, 5, 10, 15];
-          contentEl.innerHTML = `
-            <div class="standby-wrap ${countdownFullscreen ? 'fullscreen' : ''} ${countdownRunning ? 'running' : ''}" id="sbWrap">
-              <div class="standby-top">
-                <div class="standby-tag">
-                  <span class="standby-dot"></span>
-                  <span>待机倒计时</span>
+          if (countdownStyle === 'bar') {
+            contentEl.innerHTML = `
+              <div class="standby-wrap mode-bar ${countdownFullscreen ? 'fullscreen' : ''} ${countdownRunning ? 'running' : ''}" id="sbWrap">
+                <div class="bar-fill-bg" id="barFillBg"></div>
+                <div class="standby-top">
+                  <div class="bar-presets">
+                    ${presets.map((m) => `<button class="bar-pill" data-min="${m}">${m}分钟</button>`).join('')}
+                  </div>
+                  <div class="standby-top-actions">
+                    <button class="standby-fs-btn" id="sbStyleBtn">🔄 圆环样式</button>
+                    <button class="standby-fs-btn" id="sbFsBtn">${countdownFullscreen ? '退出全屏' : '⛶ 全屏'}</button>
+                  </div>
                 </div>
-                <button class="standby-fs-btn" id="sbFsBtn">${countdownFullscreen ? '退出全屏' : '⛶ 全屏待机'}</button>
-              </div>
-              <div class="standby-ring-box">
-                <svg class="standby-svg" viewBox="0 0 280 280">
-                  <circle class="ring-track" cx="140" cy="140" r="122"></circle>
-                  <circle class="ring-progress" id="sbRing" cx="140" cy="140" r="122"></circle>
-                </svg>
-                <div class="standby-center">
-                  <div class="standby-digits" id="sbDigits">00:00</div>
-                  <div class="standby-sub" id="sbSub">选择下方时间开始倒计时</div>
+                <div class="bar-bottom">
+                  <div class="bar-controls">
+                    <button class="bar-btn bar-btn-toggle" id="barToggle" aria-label="暂停/继续">${countdownRunning ? SVG_PAUSE_LG : SVG_PLAY_LG}</button>
+                    <button class="bar-btn bar-btn-cancel" id="barCancel" aria-label="重置">${SVG_RESET}</button>
+                  </div>
+                  <div class="bar-readout">
+                    <div class="bar-label" id="barLabel">计时器</div>
+                    <div class="bar-digits" id="barDigits">0:00</div>
+                  </div>
                 </div>
               </div>
-              <div class="standby-controls">
-                <button class="sb-circle-btn sb-cancel" id="sbCancel" title="重置">✕</button>
-                <button class="sb-circle-btn sb-toggle" id="sbToggle" title="暂停/继续">${countdownRunning ? '⏸️' : '▶️'}</button>
+            `;
+            contentEl.querySelectorAll('[data-min]').forEach((btn) => {
+              btn.addEventListener('click', () => startCountdown(Number(btn.dataset.min)));
+            });
+            document.getElementById('barToggle').addEventListener('click', toggleCountdownPause);
+            document.getElementById('barCancel').addEventListener('click', stopCountdown);
+          } else {
+            contentEl.innerHTML = `
+              <div class="standby-wrap mode-ring ${countdownFullscreen ? 'fullscreen' : ''} ${countdownRunning ? 'running' : ''}" id="sbWrap">
+                <div class="standby-top">
+                  <div class="standby-tag">
+                    <span class="standby-dot"></span>
+                    <span>待机倒计时</span>
+                  </div>
+                  <div class="standby-top-actions">
+                    <button class="standby-fs-btn" id="sbStyleBtn">🔄 横条样式</button>
+                    <button class="standby-fs-btn" id="sbFsBtn">${countdownFullscreen ? '退出全屏' : '⛶ 全屏'}</button>
+                  </div>
+                </div>
+                <div class="standby-body">
+                  <div class="standby-ring-box">
+                    <svg class="standby-svg" viewBox="0 0 280 280">
+                      <circle class="ring-track" cx="140" cy="140" r="122"></circle>
+                      <circle class="ring-progress" id="sbRing" cx="140" cy="140" r="122"></circle>
+                    </svg>
+                    <div class="standby-center">
+                      <div class="standby-digits" id="sbDigits">00:00</div>
+                      <div class="standby-sub" id="sbSub">点右侧时间开始</div>
+                    </div>
+                  </div>
+                  <div class="standby-right">
+                    <div class="sb-presets">
+                      ${presets.map((m) => `<button class="sb-pill" data-min="${m}">${m} 分钟</button>`).join('')}
+                    </div>
+                    <div class="standby-controls">
+                      <button class="sb-circle-btn sb-cancel" id="sbCancel" aria-label="重置">${SVG_RESET}</button>
+                      <button class="sb-circle-btn sb-toggle" id="sbToggle" aria-label="暂停/继续">${countdownRunning ? SVG_PAUSE : SVG_PLAY}</button>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="sb-presets">
-                ${presets.map((m) => `<button class="sb-pill" data-min="${m}">${m} 分钟</button>`).join('')}
-              </div>
-            </div>
-          `;
-          contentEl.querySelectorAll('[data-min]').forEach((btn) => {
-            btn.addEventListener('click', () => startCountdown(Number(btn.dataset.min)));
+            `;
+            contentEl.querySelectorAll('[data-min]').forEach((btn) => {
+              btn.addEventListener('click', () => startCountdown(Number(btn.dataset.min)));
+            });
+            document.getElementById('sbToggle').addEventListener('click', toggleCountdownPause);
+            document.getElementById('sbCancel').addEventListener('click', stopCountdown);
+          }
+
+          document.getElementById('sbStyleBtn').addEventListener('click', () => {
+            countdownStyle = countdownStyle === 'bar' ? 'ring' : 'bar';
+            renderContent();
           });
-          document.getElementById('sbToggle').addEventListener('click', toggleCountdownPause);
-          document.getElementById('sbCancel').addEventListener('click', stopCountdown);
           document.getElementById('sbFsBtn').addEventListener('click', () => {
             countdownFullscreen = !countdownFullscreen;
             renderContent();
@@ -1568,7 +1836,7 @@
             lastTriggeredMinute = hm;
             audio.pause();
             isPlaying = false;
-            playBtn.textContent = '▶️';
+            playBtn.innerHTML = SVG_PLAY;
             playChime().then(() => speak(`${config.childName}，${hit.speak}`));
             showToast(`⏰ ${hit.speak}`);
           }
