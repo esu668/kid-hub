@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="啾啾小助手" />
+  <title>啾啾的语音小助手</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #FFF9F0;
+      --surface: #FFFFFF;
+      --primary: #FF9F43;
+      --primary-dark: #EE8828;
+      --accent: #54A0FF;
+      --success: #1DD1A1;
+      --danger: #FF6B6B;
+      --text: #2D3436;
+      --muted: #7F8C8D;
+      --border: #F0E6D8;
+      --radius: 20px;
+      --shadow: 0 6px 20px rgba(45, 52, 54, 0.07);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .clock {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.active {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 200px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 16px 14px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .nav-btn:active { transform: scale(0.97); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 159, 67, 0.35);
+    }
+    .voice-box {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voice-btn {
+      border: none;
+      background: linear-gradient(135deg, #54A0FF, #2E86DE);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 12px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(46, 134, 222, 0.3);
+    }
+    .voice-btn.listening {
+      background: linear-gradient(135deg, #FF6B6B, #EE5253);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .voice-status {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 16px;
+    }
+    .content {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .card:active { transform: scale(0.96); }
+    .card.playing {
+      border-color: var(--primary);
+      background: #FFF4E6;
+    }
+    .card-emoji { font-size: 38px; line-height: 1; }
+    .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .timer-display {
+      font-size: 64px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+      margin: 16px 0 24px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .pill-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.primary { background: var(--primary); color: #fff; }
+    .pill-btn.danger { background: var(--danger); color: #fff; }
+    .reminder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reminder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: var(--bg);
+      border-radius: 16px;
+      gap: 12px;
+    }
+    .reminder-time {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .reminder-text {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .player-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .np-emoji { font-size: 28px; }
+    .np-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ctrl-btn.play {
+      background: var(--primary);
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      font-size: 22px;
+    }
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+    .modal h2 { margin: 0 0 16px; font-size: 20px; }
+    .field {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .field input, .field textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(45, 52, 54, 0.9);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 768px) {
+      .main { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 10px;
+        align-items: center;
+      }
+      .nav-btn {
+        padding: 10px 14px;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .voice-box {
+        margin-top: 0;
+        margin-left: auto;
+        flex-direction: row;
+        align-items: center;
+      }
+      .voice-btn {
+        padding: 10px 14px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .voice-status { display: none; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+      .card { padding: 14px 8px; }
+      .card-emoji { font-size: 30px; }
+      .card-title { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span>🌈</span>
+        <span id="brandTitle">啾啾的小助手</span>
+      </div>
+      <div class="clock" id="clock">00:00</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="wakeBtn">☀️ 常亮</button>
+        <button class="icon-btn" id="parentBtn">⚙️ 家长</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-tab="songs">🎵 听儿歌</button>
+        <button class="nav-btn" data-tab="poems">📜 念古诗</button>
+        <button class="nav-btn" data-tab="countdown">⏱️ 倒计时</button>
+        <button class="nav-btn" data-tab="reminders">⏰ 按时提醒</button>
+        <div class="voice-box">
+          <button class="voice-btn" id="voiceBtn">🎤 语音点播</button>
+          <div class="voice-status" id="voiceStatus">点一下对我说话</div>
+        </div>
+      </aside>
+      <main class="content" id="content"></main>
+    </div>
+
+    <footer class="player-bar">
+      <div class="now-playing">
+        <span class="np-emoji" id="npEmoji">🎵</span>
+        <span class="np-title" id="npTitle">选一首歌开始听吧</span>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn">⏮️</button>
+        <button class="ctrl-btn play" id="playBtn">▶️</button>
+        <button class="ctrl-btn" id="nextBtn">⏭️</button>
+        <button class="ctrl-btn" id="modeBtn" title="切换随机/顺序">🔁</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-mask" id="lockModal">
+    <div class="modal">
+      <h2>🔒 家长验证</h2>
+      <div class="field">
+        <label id="mathQuestion">请计算：</label>
+        <input type="number" id="mathAnswer" inputmode="numeric" placeholder="输入答案" />
+      </div>
+      <div class="row">
+        <button class="pill-btn primary" id="unlockBtn">确认进入</button>
+        <button class="pill-btn" id="cancelLockBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="parentModal">
+    <div class="modal">
+      <h2>⚙️ 家长设置</h2>
+      <div class="field">
+        <label>宝宝昵称</label>
+        <input type="text" id="cfgChildName" />
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1">
+          <label>语速 (0.6 - 1.4)</label>
+          <input type="number" step="0.05" min="0.6" max="1.4" id="cfgRate" />
+        </div>
+        <div class="field" style="flex:1">
+          <label>音调 (0.6 - 1.5)</label>
+          <input type="number" step="0.05" min="0.6" max="1.5" id="cfgPitch" />
+        </div>
+      </div>
+      <div class="field">
+        <label>新增定点提醒</label>
+        <div class="row">
+          <input type="time" id="newRemTime" />
+          <input type="text" id="newRemSpeak" placeholder="提醒内容，如：准备刷牙啦" style="flex:1" />
+          <button class="pill-btn primary" id="addRemBtn">添加</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>已有提醒管理</label>
+        <div id="cfgRemList" class="reminder-list"></div>
+      </div>
+      <div class="field">
+        <label>配置备份与恢复</label>
+        <div class="row">
+          <button class="pill-btn" id="exportBtn">导出配置</button>
+          <button class="pill-btn" id="importBtn">导入配置</button>
+          <button class="pill-btn danger" id="resetBtn">恢复默认</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="pill-btn primary" id="saveParentBtn">保存并关闭</button>
+        <button class="pill-btn" id="closeParentBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <audio id="audio" crossorigin="anonymous" preload="auto"></audio>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kid_hub_user_config_v1';
+      let config = loadConfig();
+      let activeTab = 'songs';
+      let currentCategory = 'songs';
+      let currentIndex = -1;
+      let isRandom = false;
+      let isPlaying = false;
+      let wakeLock = null;
+      let countdownTimer = null;
+      let countdownRemaining = 0;
+      let lastTriggeredMinute = '';
+      let expectedMathAnswer = 0;
+
+      const audio = document.getElementById('audio');
+      const contentEl = document.getElementById('content');
+      const clockEl = document.getElementById('clock');
+      const brandTitleEl = document.getElementById('brandTitle');
+      const npEmojiEl = document.getElementById('npEmoji');
+      const npTitleEl = document.getElementById('npTitle');
+      const playBtn = document.getElementById('playBtn');
+      const modeBtn = document.getElementById('modeBtn');
+      const wakeBtn = document.getElementById('wakeBtn');
+      const voiceBtn = document.getElementById('voiceBtn');
+      const voiceStatus = document.getElementById('voiceStatus');
+      const toastEl = document.getElementById('toast');
+
+      function loadConfig() {
+        const base = JSON.parse(JSON.stringify(window.APP_CONFIG || {}));
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) {
+            base.childName = saved.childName || base.childName;
+            base.speechRate = saved.speechRate || base.speechRate || 0.95;
+            base.speechPitch = saved.speechPitch || base.speechPitch || 1.1;
+            if (Array.isArray(saved.reminders)) base.reminders = saved.reminders;
+          }
+        } catch (e) {}
+        return base;
+      }
+
+      function saveUserOverrides() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          childName: config.childName,
+          speechRate: config.speechRate,
+          speechPitch: config.speechPitch,
+          reminders: config.reminders
+        }));
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function playChime() {
+        return new Promise((resolve) => {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new Ctx();
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = freq;
+              gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+              gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + i * 0.18 + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(ctx.currentTime + i * 0.18);
+              osc.stop(ctx.currentTime + i * 0.18 + 0.36);
+            });
+            setTimeout(resolve, 900);
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = Number(config.speechRate) || 0.95;
+        u.pitch = Number(config.speechPitch) || 1.1;
+        window.speechSynthesis.speak(u);
+      }
+
+      function getCategory(id) {
+        return (config.categories || []).find((c) => c.id === id) || { items: [] };
+      }
+
+      function playItem(catId, index) {
+        const cat = getCategory(catId);
+        const item = cat.items[index];
+        if (!item) return;
+        currentCategory = catId;
+        currentIndex = index;
+        npEmojiEl.textContent = item.emoji || '🎵';
+        npTitleEl.textContent = item.title;
+        if (item.src) {
+          window.speechSynthesis && window.speechSynthesis.cancel();
+          audio.src = encodeURI(item.src);
+          audio.play().then(() => {
+            isPlaying = true;
+            playBtn.textContent = '⏸️';
+          }).catch(() => {
+            showToast('音频加载失败，请检查网络');
+          });
+        } else if (item.text) {
+          audio.pause();
+          isPlaying = false;
+          playBtn.textContent = '▶️';
+          speak(item.text);
+        }
+        renderContent();
+      }
+
+      function playNext() {
+        const cat = getCategory(currentCategory);
+        if (!cat.items.length) return;
+        const nextIdx = isRandom
+          ? Math.floor(Math.random() * cat.items.length)
+          : (currentIndex + 1) % cat.items.length;
+        playItem(currentCategory, nextIdx);
+      }
+
+      function playPrev() {
+        const cat = getCategory(currentCategory);
+        if (!cat.items.length) return;
+        const prevIdx = (currentIndex - 1 + cat.items.length) % cat.items.length;
+        playItem(currentCategory, prevIdx);
+      }
+
+      audio.addEventListener('ended', playNext);
+
+      playBtn.addEventListener('click', () => {
+        if (!audio.src) {
+          playItem('songs', 0);
+          return;
+        }
+        if (audio.paused) {
+          audio.play();
+          isPlaying = true;
+          playBtn.textContent = '⏸️';
+        } else {
+          audio.pause();
+          isPlaying = false;
+          playBtn.textContent = '▶️';
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', playNext);
+      document.getElementById('prevBtn').addEventListener('click', playPrev);
+      modeBtn.addEventListener('click', () => {
+        isRandom = !isRandom;
+        modeBtn.textContent = isRandom ? '🔀' : '🔁';
+        showToast(isRandom ? '随机播放' : '顺序循环');
+      });
+
+      function startCountdown(minutes) {
+        clearInterval(countdownTimer);
+        countdownRemaining = minutes * 60;
+        activeTab = 'countdown';
+        updateNav();
+        renderContent();
+        showToast(`倒计时 ${minutes} 分钟开始`);
+        countdownTimer = setInterval(() => {
+          countdownRemaining--;
+          if (countdownRemaining <= 0) {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+            countdownRemaining = 0;
+            audio.pause();
+            isPlaying = false;
+            playBtn.textContent = '▶️';
+            playChime().then(() => speak(`${config.childName}，倒计时结束啦`));
+          }
+          if (activeTab === 'countdown') renderContent();
+        }, 1000);
+      }
+
+      function stopCountdown() {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        countdownRemaining = 0;
+        renderContent();
+      }
+
+      function formatMMSS(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function handleVoiceCommand(raw) {
+        const text = raw.toLowerCase().trim();
+        voiceStatus.textContent = `听到：${raw}`;
+        if (/暂停|停止|别唱|安静/.test(text)) {
+          audio.pause();
+          window.speechSynthesis && window.speechSynthesis.cancel();
+          isPlaying = false;
+          playBtn.textContent = '▶️';
+          showToast('已暂停');
+          return;
+        }
+        if (/继续|播放/.test(text) && text.length <= 4) {
+          audio.play();
+          isPlaying = true;
+          playBtn.textContent = '⏸️';
+          return;
+        }
+        if (/下一首|换一首/.test(text)) {
+          playNext();
+          return;
+        }
+        const cdMatch = text.match(/(\d+)\s*分钟/);
+        if (cdMatch && /倒计时|定时/.test(text)) {
+          startCountdown(Number(cdMatch[1]));
+          return;
+        }
+        for (const cat of config.categories || []) {
+          for (let i = 0; i < cat.items.length; i++) {
+            const item = cat.items[i];
+            const keys = [item.title, ...(item.keywords || [])];
+            if (keys.some((k) => k && text.includes(k.toLowerCase()))) {
+              activeTab = cat.showInUI ? cat.id : activeTab;
+              updateNav();
+              playItem(cat.id, i);
+              showToast(`播放：${item.title}`);
+              return;
+            }
+          }
+        }
+        for (const cat of config.categories || []) {
+          if ((cat.triggers || []).some((t) => text.includes(t))) {
+            if (cat.items.length) {
+              const idx = Math.floor(Math.random() * cat.items.length);
+              activeTab = cat.showInUI ? cat.id : activeTab;
+              updateNav();
+              playItem(cat.id, idx);
+              showToast(`随机播放${cat.name}：${cat.items[idx].title}`);
+              return;
+            }
+          }
+        }
+        showToast(`没找到“${raw}”`);
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      if (SpeechRec) {
+        recognition = new SpeechRec();
+        recognition.lang = 'zh-CN';
+        recognition.interimResults = false;
+        recognition.onstart = () => {
+          voiceBtn.classList.add('listening');
+          voiceBtn.textContent = '🎙️ 正在听...';
+          voiceStatus.textContent = '请说话...';
+        };
+        recognition.onend = () => {
+          voiceBtn.classList.remove('listening');
+          voiceBtn.textContent = '🎤 语音点播';
+        };
+        recognition.onresult = (e) => {
+          const transcript = e.results[0][0].transcript;
+          handleVoiceCommand(transcript);
+        };
+        recognition.onerror = () => {
+          voiceStatus.textContent = '没听清，再点一次';
+        };
+      }
+
+      voiceBtn.addEventListener('click', () => {
+        if (!recognition) {
+          showToast('当前浏览器不支持语音识别');
+          return;
+        }
+        try {
+          recognition.start();
+        } catch (e) {}
+      });
+
+      async function toggleWakeLock() {
+        if (!('wakeLock' in navigator)) {
+          showToast('当前设备不支持常亮接口');
+          return;
+        }
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+          wakeBtn.classList.remove('active');
+          showToast('已关闭屏幕常亮');
+        } else {
+          try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeBtn.classList.add('active');
+            showToast('屏幕常亮已开启');
+          } catch (e) {
+            showToast('无法开启屏幕常亮');
+          }
+        }
+      }
+      wakeBtn.addEventListener('click', toggleWakeLock);
+
+      function updateNav() {
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === activeTab);
+        });
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          updateNav();
+          renderContent();
+        });
+      });
+
+      function renderContent() {
+        brandTitleEl.textContent = `${config.childName || '宝宝'}的小助手`;
+        if (activeTab === 'songs' || activeTab === 'poems') {
+          const cat = getCategory(activeTab);
+          contentEl.innerHTML = `<div class="grid">${cat.items.map((item, idx) => `
+            <div class="card ${currentCategory === activeTab && currentIndex === idx ? 'playing' : ''}" data-idx="${idx}">
+              <div class="card-emoji">${item.emoji || '🎵'}</div>
+              <div class="card-title">${item.title}</div>
+            </div>
+          `).join('')}</div>`;
+          contentEl.querySelectorAll('.card').forEach((el) => {
+            el.addEventListener('click', () => playItem(activeTab, Number(el.dataset.idx)));
+          });
+        } else if (activeTab === 'countdown') {
+          const presets = config.countdownMinutes || [1, 3, 5, 10, 15];
+          contentEl.innerHTML = `
+            <div class="panel">
+              <div class="timer-display">${formatMMSS(countdownRemaining)}</div>
+              <div class="preset-row">
+                ${presets.map((m) => `<button class="pill-btn primary" data-min="${m}">${m} 分钟</button>`).join('')}
+              </div>
+              <div class="preset-row">
+                <button class="pill-btn danger" id="stopCdBtn">清零停止</button>
+              </div>
+            </div>
+          `;
+          contentEl.querySelectorAll('[data-min]').forEach((btn) => {
+            btn.addEventListener('click', () => startCountdown(Number(btn.dataset.min)));
+          });
+          document.getElementById('stopCdBtn').addEventListener('click', stopCountdown);
+        } else if (activeTab === 'reminders') {
+          const list = config.reminders || [];
+          contentEl.innerHTML = `
+            <div class="panel">
+              <div class="reminder-list">
+                ${list.map((r) => `
+                  <div class="reminder-item">
+                    <div class="reminder-time">${r.time}</div>
+                    <div class="reminder-text">${r.speak}</div>
+                    <div>${r.enabled ? '🟢 开启' : '⚪ 关闭'}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const lockModal = document.getElementById('lockModal');
+      const parentModal = document.getElementById('parentModal');
+
+      document.getElementById('parentBtn').addEventListener('click', () => {
+        const a = Math.floor(Math.random() * 6) + 3;
+        const b = Math.floor(Math.random() * 6) + 3;
+        expectedMathAnswer = a * b;
+        document.getElementById('mathQuestion').textContent = `家长验证：${a} × ${b} = ?`;
+        document.getElementById('mathAnswer').value = '';
+        lockModal.classList.add('open');
+      });
+
+      document.getElementById('cancelLockBtn').addEventListener('click', () => lockModal.classList.remove('open'));
+      document.getElementById('unlockBtn').addEventListener('click', () => {
+        if (Number(document.getElementById('mathAnswer').value) === expectedMathAnswer) {
+          lockModal.classList.remove('open');
+          openParentModal();
+        } else {
+          showToast('答案不对哦');
+        }
+      });
+
+      function renderParentReminders() {
+        const el = document.getElementById('cfgRemList');
+        el.innerHTML = (config.reminders || []).map((r, i) => `
+          <div class="reminder-item">
+            <div class="reminder-time">${r.time}</div>
+            <div class="reminder-text">${r.speak}</div>
+            <button class="icon-btn" data-toggle="${i}">${r.enabled ? '关闭' : '开启'}</button>
+            <button class="icon-btn" data-del="${i}">删除</button>
+          </div>
+        `).join('');
+        el.querySelectorAll('[data-toggle]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = Number(b.dataset.toggle);
+            config.reminders[i].enabled = !config.reminders[i].enabled;
+            renderParentReminders();
+          });
+        });
+        el.querySelectorAll('[data-del]').forEach((b) => {
+          b.addEventListener('click', () => {
+            config.reminders.splice(Number(b.dataset.del), 1);
+            renderParentReminders();
+          });
+        });
+      }
+
+      function openParentModal() {
+        document.getElementById('cfgChildName').value = config.childName || '';
+        document.getElementById('cfgRate').value = config.speechRate || 0.95;
+        document.getElementById('cfgPitch').value = config.speechPitch || 1.1;
+        renderParentReminders();
+        parentModal.classList.add('open');
+      }
+
+      document.getElementById('addRemBtn').addEventListener('click', () => {
+        const t = document.getElementById('newRemTime').value;
+        const s = document.getElementById('newRemSpeak').value.trim();
+        if (!t || !s) return;
+        config.reminders.push({ id: 'r_' + Date.now(), time: t, speak: s, repeat: 'daily', enabled: true, src: '' });
+        document.getElementById('newRemSpeak').value = '';
+        renderParentReminders();
+      });
+
+      document.getElementById('saveParentBtn').addEventListener('click', () => {
+        config.childName = document.getElementById('cfgChildName').value.trim() || '啾啾';
+        config.speechRate = Number(document.getElementById('cfgRate').value) || 0.95;
+        config.speechPitch = Number(document.getElementById('cfgPitch').value) || 1.1;
+        saveUserOverrides();
+        parentModal.classList.remove('open');
+        renderContent();
+        showToast('设置已保存');
+      });
+
+      document.getElementById('closeParentBtn').addEventListener('click', () => parentModal.classList.remove('open'));
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kid-hub-config.json';
+        a.click();
+      });
+
+      document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+      document.getElementById('importFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (imported.childName) config.childName = imported.childName;
+            if (Array.isArray(imported.reminders)) config.reminders = imported.reminders;
+            saveUserOverrides();
+            openParentModal();
+            renderContent();
+            showToast('导入成功');
+          } catch (err) {
+            showToast('配置文件格式错误');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        config = loadConfig();
+        openParentModal();
+        renderContent();
+        showToast('已恢复默认配置');
+      });
+
+      function tick() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const hm = `${hh}:${mm}`;
+        clockEl.textContent = hm;
+        if (hm !== lastTriggeredMinute) {
+          const hit = (config.reminders || []).find((r) => r.enabled && r.time === hm);
+          if (hit) {
+            lastTriggeredMinute = hm;
+            audio.pause();
+            isPlaying = false;
+            playBtn.textContent = '▶️';
+            playChime().then(() => speak(`${config.childName}，${hit.speak}`));
+            showToast(`⏰ ${hit.speak}`);
+          }
+        }
+      }
+
+      setInterval(tick, 1000);
+      tick();
+      renderContent();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
