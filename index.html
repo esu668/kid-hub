@@ -22,6 +22,7 @@
       --accent-dark: #356EA3;
       --success: #3A8F62;
       --danger: #CC564B;
+      --heart: #E25B67;
       --text: #363029;
       --muted: #7B7266;
       --border: #E6DDD0;
@@ -311,6 +312,10 @@
       color: #FFFFFF;
       box-shadow: 0 3px 10px rgba(214, 115, 48, 0.25);
     }
+    .subtab-btn.fav-tab.active {
+      background: var(--heart);
+      box-shadow: 0 3px 10px rgba(226, 91, 103, 0.28);
+    }
     .filter-bar {
       display: flex;
       align-items: center;
@@ -373,7 +378,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       box-shadow: var(--shadow);
       cursor: pointer;
       text-align: center;
@@ -394,6 +399,28 @@
       color: var(--text);
       text-wrap: balance;
     }
+    .card-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: 26px;
+      padding: 46px 24px;
+      text-align: center;
+      max-width: 520px;
+      margin: 28px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty-ico { font-size: 52px; line-height: 1; }
+    .empty-title { font-size: 19px; font-weight: 800; color: var(--text); }
+    .empty-desc { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.5; }
     .playing-bars {
       position: absolute;
       top: 10px;
@@ -684,11 +711,265 @@
       gap: 7px;
       box-shadow: 0 8px 20px rgba(198, 102, 40, 0.28);
     }
-    .spot-speak-btn.slow {
-      background: linear-gradient(135deg, #5293CC, #356EA3);
-      box-shadow: 0 8px 20px rgba(53, 110, 163, 0.26);
+    .spot-speak-btn.alt {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text);
+      border: 1px solid rgba(54, 48, 41, 0.14);
+      box-shadow: 0 4px 12px rgba(54, 48, 41, 0.08);
     }
     .spot-speak-btn:active { transform: scale(0.95); }
+    .poem-card-box {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #FCF8EE 0%, #F5EDE0 100%);
+      border-radius: 34px;
+      padding: 24px 28px 26px;
+      box-shadow: 0 24px 58px rgba(54, 48, 41, 0.24);
+      border: 3px solid rgba(255, 253, 248, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .poem-topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .poem-meta-pill {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.82);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .poem-adult-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+    }
+    .subtle-chip {
+      border: 1px solid rgba(54, 48, 41, 0.14);
+      background: rgba(255, 253, 248, 0.78);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .subtle-chip.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(214, 115, 48, 0.4);
+    }
+    .poem-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(54, 48, 41, 0.08);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .poem-art {
+      font-size: 62px;
+      line-height: 1.05;
+      margin: 4px 0 8px;
+      transition: transform 0.3s ease, font-size 0.3s ease;
+    }
+    .poem-card-box.visual-only .poem-art {
+      font-size: 126px;
+      margin: 26px 0 18px;
+    }
+    .poem-card-box.is-speaking .poem-art {
+      animation: poemBreathe 2.6s ease-in-out infinite;
+    }
+    @keyframes poemBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .poem-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 14px;
+      letter-spacing: 3px;
+    }
+    .poem-card-box.visual-only .poem-title {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+    .poem-lines {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0 18px;
+    }
+    .poem-card-box.visual-only .poem-lines {
+      display: none;
+    }
+    .poem-line {
+      padding: 10px 18px;
+      border-radius: 18px;
+      transition: background 0.24s ease, transform 0.24s ease, color 0.24s ease;
+      cursor: pointer;
+    }
+    .poem-line.active {
+      background: rgba(253, 232, 206, 0.86);
+      transform: scale(1.04);
+      box-shadow: 0 4px 14px rgba(214, 115, 48, 0.14);
+    }
+    .poem-pinyin {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+    .poem-line.active .poem-pinyin {
+      color: var(--primary-dark);
+    }
+    .poem-text {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 3px;
+      line-height: 1.35;
+    }
+    .poem-line.active .poem-text {
+      color: #9E4B15;
+    }
+    .poem-visual-caption {
+      display: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .poem-card-box.visual-only .poem-visual-caption {
+      display: block;
+    }
+    .lyrics-sheet {
+      width: 100%;
+      max-width: 640px;
+      height: min(84vh, 640px);
+      background: linear-gradient(180deg, #FFFDF8 0%, #F7F1E5 100%);
+      border-radius: 30px;
+      padding: 20px 24px 18px;
+      box-shadow: 0 24px 58px rgba(54, 48, 41, 0.26);
+      border: 2px solid rgba(255, 253, 248, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lyrics-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .lyrics-song-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .lyrics-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .lyrics-title-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lyrics-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lyrics-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lyrics-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 6px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lyric-line {
+      font-size: 20px;
+      font-weight: 700;
+      color: #6B6156;
+      line-height: 1.6;
+      padding: 6px 14px;
+      border-radius: 14px;
+      transition: color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .lyric-line.timed { cursor: pointer; }
+    .lyric-line.active {
+      color: #B45619;
+      background: rgba(253, 232, 206, 0.72);
+      font-size: 23px;
+      font-weight: 800;
+      transform: scale(1.03);
+    }
+    .lyric-gap { height: 10px; flex-shrink: 0; }
+    .lyrics-empty {
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.7;
+      max-width: 380px;
+    }
+    .lyrics-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
     .timer-stage {
       border-radius: 28px;
       padding: 18px 24px;
@@ -1174,14 +1455,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
     .now-playing {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
       flex: 1;
+      cursor: pointer;
     }
     .np-emoji {
       width: 42px;
@@ -1194,6 +1476,12 @@
       font-size: 23px;
       flex-shrink: 0;
     }
+    .np-text-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
     .np-title {
       font-size: 16px;
       font-weight: 800;
@@ -1201,24 +1489,29 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .np-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
     .controls {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
     }
     .ctrl-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       padding: 0;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s, background 0.15s;
+      transition: transform 0.12s, background 0.15s, color 0.15s, border-color 0.15s;
     }
     .ctrl-btn svg { display: block; }
     .ctrl-btn:active { transform: scale(0.92); }
@@ -1229,6 +1522,19 @@
       width: 52px;
       height: 52px;
       box-shadow: 0 7px 18px rgba(198, 102, 40, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .ctrl-btn.fav-btn.is-fav {
+      color: var(--heart);
+      background: #FFF0F2;
+      border-color: rgba(226, 91, 103, 0.36);
+    }
+    .ctrl-btn.text-btn {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .ctrl-btn.text-btn.has-item {
+      color: var(--text);
     }
     .modal-mask {
       position: fixed;
@@ -1247,7 +1553,7 @@
       background: var(--surface);
       border-radius: 24px;
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 86vh;
       overflow-y: auto;
       padding: 22px;
@@ -1285,7 +1591,7 @@
       gap: 6px;
     }
     .field label { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .field input {
+    .field input, .field select {
       padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -1293,6 +1599,38 @@
       font-family: inherit;
       background: var(--surface-soft);
       color: var(--text);
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .switch-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .switch-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .switch-desc {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .switch-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
     }
     .row {
       display: flex;
@@ -1374,6 +1712,12 @@
       .word-spot-en { font-size: 24px; }
       .word-spot-card.is-sentence .word-spot-en { font-size: 26px; }
       .word-spot-card.is-sentence .word-spot-zh { font-size: 19px; }
+      .poem-text { font-size: 23px; letter-spacing: 2px; }
+      .poem-title { font-size: 26px; }
+      .controls { gap: 6px; }
+      .ctrl-btn { width: 38px; height: 38px; }
+      .ctrl-btn.play { width: 46px; height: 46px; }
+      .np-hint { display: none; }
     }
   </style>
 </head>
@@ -1439,11 +1783,16 @@
         <span class="time-txt" id="durTime" style="text-align:right">00:00</span>
       </div>
       <div class="player-main">
-        <div class="now-playing">
+        <div class="now-playing" id="nowPlayingBox">
           <span class="np-emoji" id="npEmoji">🎵</span>
-          <span class="np-title" id="npTitle">选一首歌开始听吧</span>
+          <div class="np-text-wrap">
+            <span class="np-title" id="npTitle">选一首歌开始听吧</span>
+            <span class="np-hint" id="npHint">点这里查看歌词或诗文</span>
+          </div>
         </div>
         <div class="controls">
+          <button class="ctrl-btn fav-btn" id="favBtn" aria-label="收藏最爱" title="收藏到宝宝最爱"></button>
+          <button class="ctrl-btn text-btn" id="lyricsBtn" aria-label="查看歌词或诗文" title="查看歌词 / 诗文">词</button>
           <button class="ctrl-btn" id="prevBtn" aria-label="上一首">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5.6" width="2.6" height="12.8" rx="1.3"/><path d="M19.00 7.40 Q19.00 5.60 17.49 6.58 L10.71 11.02 Q9.20 12.00 10.71 12.98 L17.49 17.42 Q19.00 18.40 19.00 16.60 L19.00 7.40 Z"/></svg>
           </button>
@@ -1471,13 +1820,70 @@
         </button>
         <button class="spot-speak-btn" id="wordSpeakBtn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span>再读一遍</span>
+          <span>慢速再读</span>
         </button>
-        <button class="spot-speak-btn slow" id="wordSlowBtn">
-          <span>🐢 慢速读</span>
+        <button class="spot-speak-btn alt" id="wordNormalBtn">
+          <span>⚡ 正常语速</span>
         </button>
         <button class="spot-nav-btn" id="wordNextBtn" aria-label="下一个">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word-spot-mask" id="poemModal">
+    <div class="poem-card-box" id="poemCardBox">
+      <div class="poem-topbar">
+        <span class="poem-meta-pill" id="poemMetaPill">唐 · 李白</span>
+        <div class="poem-adult-tools">
+          <button class="subtle-chip" id="poemViewToggle">🖼️ 纯图模式</button>
+          <button class="subtle-chip" id="poemPinyinToggle">拼 拼音</button>
+          <button class="poem-close-btn" id="closePoemX" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div class="poem-art" id="poemArt">🌙</div>
+      <h3 class="poem-title" id="poemTitle">静夜思</h3>
+      <div class="poem-visual-caption" id="poemVisualCaption">轻点图标重听，大人可点右上角看诗文</div>
+      <div class="poem-lines" id="poemLines"></div>
+      <div class="word-spot-actions">
+        <button class="spot-nav-btn" id="poemPrevBtn" aria-label="上一首古诗">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="spot-speak-btn" id="poemReplayBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="poemReplayText">再念一遍</span>
+        </button>
+        <button class="spot-nav-btn" id="poemNextBtn" aria-label="下一首古诗">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word-spot-mask" id="lyricsModal">
+    <div class="lyrics-sheet">
+      <div class="lyrics-head">
+        <div class="lyrics-song-info">
+          <div class="lyrics-emoji" id="lyricsEmoji">🎵</div>
+          <div class="lyrics-title-wrap">
+            <div class="lyrics-title" id="lyricsTitle">未在播放儿歌</div>
+            <div class="lyrics-sub" id="lyricsSub">陪唱歌词面板（给大人看）</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="ctrl-btn fav-btn" id="lyricsFavBtn" aria-label="收藏"></button>
+          <button class="poem-close-btn" id="closeLyricsX" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div class="lyrics-body" id="lyricsBody"></div>
+      <div class="lyrics-foot">
+        <button class="ctrl-btn" id="lyricsPrevBtn" aria-label="上一首">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5.6" width="2.6" height="12.8" rx="1.3"/><path d="M19.00 7.40 Q19.00 5.60 17.49 6.58 L10.71 11.02 Q9.20 12.00 10.71 12.98 L17.49 17.42 Q19.00 18.40 19.00 16.60 L19.00 7.40 Z"/></svg>
+        </button>
+        <button class="ctrl-btn play" id="lyricsPlayBtn" aria-label="播放/暂停"></button>
+        <button class="ctrl-btn" id="lyricsNextBtn" aria-label="下一首">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.00 7.40 Q5.00 5.60 6.51 6.58 L13.29 11.02 Q14.80 12.00 13.29 12.98 L6.51 17.42 Q5.00 18.40 5.00 16.60 L5.00 7.40 Z"/><rect x="16.4" y="5.6" width="2.6" height="12.8" rx="1.3"/></svg>
         </button>
       </div>
     </div>
@@ -1510,6 +1916,13 @@
         <label>宝宝昵称</label>
         <input type="text" id="cfgChildName" />
       </div>
+      <div class="field">
+        <label>中文朗读音色（用于古诗与提醒）</label>
+        <div class="row">
+          <select id="cfgVoiceSelect" style="flex:1;min-width:200px"></select>
+          <button class="pill-btn" id="testPoemVoiceBtn">📜 试听古诗</button>
+        </div>
+      </div>
       <div class="row">
         <div class="field" style="flex:1">
           <label>语速 (0.6 - 1.4)</label>
@@ -1518,6 +1931,23 @@
         <div class="field" style="flex:1">
           <label>音调 (0.6 - 1.5)</label>
           <input type="number" step="0.05" min="0.6" max="1.5" id="cfgPitch" />
+        </div>
+      </div>
+      <div class="field">
+        <label>云端 R2 真人音频优先（传好 MP3 即可无缝替换系统语音）</label>
+        <div class="switch-row">
+          <div class="switch-meta">
+            <span class="switch-title">古诗优先播 R2 音频</span>
+            <span class="switch-desc">路径：kid.thker.com/poems/诗名.mp3（未传自动改用朗读）</span>
+          </div>
+          <input type="checkbox" id="cfgR2Poems" />
+        </div>
+        <div class="switch-row" style="margin-top:8px">
+          <div class="switch-meta">
+            <span class="switch-title">英语优先播 R2 音频</span>
+            <span class="switch-desc">路径：english/words/编号.mp3 与 english/sentences/编号.mp3</span>
+          </div>
+          <input type="checkbox" id="cfgR2English" />
         </div>
       </div>
       <div class="field">
@@ -1539,7 +1969,7 @@
         <div id="cfgRemList" class="reminder-list"></div>
       </div>
       <div class="field">
-        <label>配置备份与恢复</label>
+        <label>配置备份与恢复（含宝宝最爱歌单）</label>
         <div class="row">
           <button class="pill-btn" id="exportBtn">导出配置</button>
           <button class="pill-btn" id="importBtn">导入配置</button>
@@ -1556,6 +1986,7 @@
 
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="auto" playsinline></audio>
+  <audio id="fxAudio" preload="auto" playsinline></audio>
 
   <script src="./config.js"></script>
   <script>
@@ -1569,6 +2000,8 @@
       const SVG_LOOP = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
       const SVG_SHUFFLE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>';
       const SVG_RESET = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+      const SVG_HEART_OUTLINE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+      const SVG_HEART_FILLED = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
 
       const WORD_GROUPS = [
         { id: 'all', name: '全部场景', emoji: '✨', triggers: ['单词', '学单词', '读单词', '英语', '学英语', '英文'] },
@@ -1789,19 +2222,35 @@
 
       const STORAGE_KEY = 'kid_hub_user_config_v1';
       const PREF_KEY = 'kid_hub_ui_prefs_v1';
+      const FAV_KEY = 'kid_hub_favorites_v1';
+
       let config = loadConfig();
       let prefs = loadPrefs();
+      let favoriteIds = loadFavorites();
+
       let activeTab = 'songs';
+      let songFilter = 'all';
       let currentCategory = 'songs';
       let currentIndex = -1;
       let isRandom = false;
       let isPlaying = false;
+      let isPoemSpeaking = false;
       let isListening = false;
       let wakeLock = null;
       let playRequestId = 0;
       let audioUnlocked = false;
       let primingAudio = false;
       let speechToken = 0;
+      let speechTimer = null;
+      let fxRequestId = 0;
+
+      const missingAudioUrls = new Set();
+      const lrcCache = new Map();
+      let currentParsedLrc = null;
+      let lastActiveLyricIdx = -1;
+      let activePoemIdx = -1;
+      let activePoemLineIdx = -1;
+      let availableVoices = [];
 
       let wordSubTab = prefs.wordSubTab || 'words';
       let activeWordGroup = 'all';
@@ -1825,11 +2274,16 @@
       let expectedMathAnswer = 0;
 
       const audio = document.getElementById('audio');
+      const fxAudio = document.getElementById('fxAudio');
       const contentEl = document.getElementById('content');
       const clockEl = document.getElementById('clock');
       const brandTitleEl = document.getElementById('brandTitle');
       const npEmojiEl = document.getElementById('npEmoji');
       const npTitleEl = document.getElementById('npTitle');
+      const npHintEl = document.getElementById('npHint');
+      const nowPlayingBox = document.getElementById('nowPlayingBox');
+      const favBtn = document.getElementById('favBtn');
+      const lyricsBtn = document.getElementById('lyricsBtn');
       const playBtn = document.getElementById('playBtn');
       const modeBtn = document.getElementById('modeBtn');
       const wakeBtn = document.getElementById('wakeBtn');
@@ -1842,6 +2296,7 @@
       const durTimeEl = document.getElementById('durTime');
       const progressFill = document.getElementById('progressFill');
       const progressTrack = document.getElementById('progressTrack');
+
       const wordSpotModal = document.getElementById('wordSpotModal');
       const wordSpotCard = document.getElementById('wordSpotCard');
       const wordSpotCat = document.getElementById('wordSpotCat');
@@ -1850,8 +2305,33 @@
       const wordSpotEn = document.getElementById('wordSpotEn');
       const wordSpotHint = document.getElementById('wordSpotHint');
 
+      const poemModal = document.getElementById('poemModal');
+      const poemCardBox = document.getElementById('poemCardBox');
+      const poemMetaPill = document.getElementById('poemMetaPill');
+      const poemViewToggle = document.getElementById('poemViewToggle');
+      const poemPinyinToggle = document.getElementById('poemPinyinToggle');
+      const poemArt = document.getElementById('poemArt');
+      const poemTitleEl = document.getElementById('poemTitle');
+      const poemLinesEl = document.getElementById('poemLines');
+      const poemReplayText = document.getElementById('poemReplayText');
+
+      const lyricsModal = document.getElementById('lyricsModal');
+      const lyricsEmojiEl = document.getElementById('lyricsEmoji');
+      const lyricsTitleEl = document.getElementById('lyricsTitle');
+      const lyricsSubEl = document.getElementById('lyricsSub');
+      const lyricsBodyEl = document.getElementById('lyricsBody');
+      const lyricsFavBtn = document.getElementById('lyricsFavBtn');
+      const lyricsPlayBtn = document.getElementById('lyricsPlayBtn');
+
       playBtn.innerHTML = SVG_PLAY;
+      lyricsPlayBtn.innerHTML = SVG_PLAY;
       modeBtn.innerHTML = SVG_LOOP;
+      favBtn.innerHTML = SVG_HEART_OUTLINE;
+      lyricsFavBtn.innerHTML = SVG_HEART_OUTLINE;
+
+      function getR2Base() {
+        return (config.r2BaseUrl || 'https://kid.thker.com').replace(/\/+$/, '');
+      }
 
       function loadPrefs() {
         try {
@@ -1860,10 +2340,25 @@
             countdownStyle: p.countdownStyle === 'ring' ? 'ring' : 'bar',
             countdownTheme: p.countdownTheme === 'night' ? 'night' : 'day',
             wordLangMode: ['both', 'zh', 'en'].includes(p.wordLangMode) ? p.wordLangMode : 'both',
-            wordSubTab: p.wordSubTab === 'sentences' ? 'sentences' : 'words'
+            wordSubTab: p.wordSubTab === 'sentences' ? 'sentences' : 'words',
+            poemViewMode: p.poemViewMode === 'visual' ? 'visual' : 'text',
+            showPinyin: !!p.showPinyin,
+            zhVoiceName: typeof p.zhVoiceName === 'string' ? p.zhVoiceName : '',
+            preferR2Poems: p.preferR2Poems !== false,
+            preferR2English: !!p.preferR2English
           };
         } catch (e) {
-          return { countdownStyle: 'bar', countdownTheme: 'day', wordLangMode: 'both', wordSubTab: 'words' };
+          return {
+            countdownStyle: 'bar',
+            countdownTheme: 'day',
+            wordLangMode: 'both',
+            wordSubTab: 'words',
+            poemViewMode: 'text',
+            showPinyin: false,
+            zhVoiceName: '',
+            preferR2Poems: true,
+            preferR2English: false
+          };
         }
       }
 
@@ -1872,8 +2367,72 @@
           countdownStyle,
           countdownTheme,
           wordLangMode,
-          wordSubTab
+          wordSubTab,
+          poemViewMode: prefs.poemViewMode,
+          showPinyin: prefs.showPinyin,
+          zhVoiceName: prefs.zhVoiceName,
+          preferR2Poems: prefs.preferR2Poems,
+          preferR2English: prefs.preferR2English
         }));
+      }
+
+      function loadFavorites() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveFavorites() {
+        localStorage.setItem(FAV_KEY, JSON.stringify(favoriteIds));
+      }
+
+      function isFavSong(songId) {
+        return !!songId && favoriteIds.includes(songId);
+      }
+
+      function refreshVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const list = window.speechSynthesis.getVoices() || [];
+        if (list.length) availableVoices = list;
+      }
+
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function pickBestVoice(langPrefix, preferredName) {
+        refreshVoices();
+        const voices = availableVoices || [];
+        if (!voices.length) return null;
+        if (preferredName) {
+          const exact = voices.find((v) => v.name === preferredName);
+          if (exact) return exact;
+        }
+        const matched = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(langPrefix.toLowerCase()));
+        if (!matched.length) return null;
+
+        const scoreVoice = (v) => {
+          const n = (v.name || '').toLowerCase();
+          const l = (v.lang || '').toLowerCase();
+          let s = 0;
+          if (langPrefix.toLowerCase() === 'zh') {
+            if (l === 'zh-cn' || l === 'zh_cn') s += 40;
+            if (/premium|enhanced|natural|neural|online/.test(n)) s += 55;
+            if (/tingting|ting-ting|xiaoxiao|xiaoyi|yunxi|yunjian|meijia|mei-jia|siri|google/.test(n)) s += 35;
+            if (/compact|espeak/.test(n)) s -= 30;
+          } else {
+            if (l === 'en-us' || l === 'en_us') s += 35;
+            if (/premium|enhanced|natural|neural|samantha|ava|allison|aria|jenny|siri/.test(n)) s += 45;
+            if (/compact|espeak/.test(n)) s -= 30;
+          }
+          return s;
+        };
+
+        return matched.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
       }
 
       function getWords() {
@@ -1904,6 +2463,15 @@
         const all = getSentences();
         if (!groupId || groupId === 'all') return all;
         return all.filter((s) => s.cat === groupId);
+      }
+
+      function getPoemLines(poem) {
+        if (!poem) return [];
+        if (Array.isArray(poem.lines) && poem.lines.length) {
+          return poem.lines.map((l) => (typeof l === 'string' ? { text: l, pinyin: '' } : l));
+        }
+        const raw = (poem.text || '').split(/[。！？]/).map((s) => s.trim()).filter(Boolean);
+        return raw.slice(1).map((t) => ({ text: t + '。', pinyin: '' }));
       }
 
       function renderShapeSVG(shape, color, size) {
@@ -1939,8 +2507,19 @@
         } catch (e) {}
       }
 
+      function primeTTS() {
+        try {
+          if ('speechSynthesis' in window) {
+            const u = new SpeechSynthesisUtterance('');
+            u.volume = 0;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
       function primeAudioForVoice() {
         unlockAudio();
+        primeTTS();
         primingAudio = true;
         try {
           audio.pause();
@@ -1999,6 +2578,67 @@
         clearTimeout(toastEl._t);
         toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
+
+      function stopAllSpeech() {
+        speechToken++;
+        clearTimeout(speechTimer);
+        isPoemSpeaking = false;
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        try {
+          fxAudio.pause();
+        } catch (e) {}
+        poemCardBox.classList.remove('is-speaking');
+      }
+
+      function syncPlayButtons() {
+        const playingNow = isPlaying || isPoemSpeaking;
+        playBtn.innerHTML = playingNow ? SVG_PAUSE : SVG_PLAY;
+        lyricsPlayBtn.innerHTML = isPlaying ? SVG_PAUSE : SVG_PLAY;
+        poemCardBox.classList.toggle('is-speaking', playingNow && currentCategory === 'poems');
+        poemReplayText.textContent = (playingNow && currentCategory === 'poems') ? '暂停朗读' : '再念一遍';
+      }
+
+      function syncFavButtons() {
+        const cat = getCategory(currentCategory);
+        const item = currentIndex >= 0 ? cat.items[currentIndex] : null;
+        const isSong = currentCategory === 'songs' && !!item;
+        favBtn.style.display = isSong ? 'flex' : 'none';
+        const fav = isSong && isFavSong(item.id);
+        favBtn.classList.toggle('is-fav', fav);
+        favBtn.innerHTML = fav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE;
+        lyricsFavBtn.classList.toggle('is-fav', fav);
+        lyricsFavBtn.innerHTML = fav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE;
+        lyricsBtn.classList.toggle('has-item', !!item);
+        if (currentCategory === 'poems' && item) {
+          npHintEl.textContent = '点这里打开古诗大卡';
+        } else if (isSong) {
+          npHintEl.textContent = '点这里看陪唱歌词';
+        } else {
+          npHintEl.textContent = '点这里查看歌词或诗文';
+        }
+      }
+
+      function toggleCurrentFavorite() {
+        if (currentCategory !== 'songs' || currentIndex < 0) return;
+        const item = getCategory('songs').items[currentIndex];
+        if (!item) return;
+        const idx = favoriteIds.indexOf(item.id);
+        if (idx >= 0) {
+          favoriteIds.splice(idx, 1);
+          showToast(`已移出宝宝最爱：${item.title}`);
+        } else {
+          favoriteIds.push(item.id);
+          showToast(`❤️ 已收藏：${item.title}`);
+        }
+        saveFavorites();
+        syncFavButtons();
+        if (activeTab === 'songs') renderContent();
+      }
+
+      favBtn.addEventListener('click', toggleCurrentFavorite);
+      lyricsFavBtn.addEventListener('click', toggleCurrentFavorite);
 
       function playChime() {
         return new Promise((resolve) => {
@@ -2059,87 +2699,412 @@
 
       function speak(text) {
         if (!('speechSynthesis' in window)) return;
-        speechToken++;
-        window.speechSynthesis.cancel();
+        stopAllSpeech();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'zh-CN';
-        u.rate = Number(config.speechRate) || 0.95;
-        u.pitch = Number(config.speechPitch) || 1.1;
+        const v = pickBestVoice('zh', prefs.zhVoiceName);
+        if (v) u.voice = v;
+        u.rate = Number(config.speechRate) || 0.92;
+        u.pitch = Number(config.speechPitch) || 1.06;
         window.speechSynthesis.speak(u);
       }
 
-      function speakCardItem(item, isSentence, slowMode) {
+      function highlightPoemLine(lineIdx) {
+        activePoemLineIdx = lineIdx;
+        poemLinesEl.querySelectorAll('.poem-line').forEach((el, idx) => {
+          el.classList.toggle('active', idx === lineIdx);
+        });
+      }
+
+      function speakPoemSegmented(poem, startLineIdx) {
+        if (!('speechSynthesis' in window) || !poem) return;
+        stopAllSpeech();
+        const token = ++speechToken;
+        const lines = getPoemLines(poem);
+        const voice = pickBestVoice('zh', prefs.zhVoiceName);
+        const baseRate = Math.max(0.68, Math.min(1.0, (Number(config.speechRate) || 0.92) * 0.9));
+        const basePitch = Math.max(0.85, Math.min(1.25, Number(config.speechPitch) || 1.05));
+
+        const queue = [];
+        if (typeof startLineIdx === 'number' && startLineIdx >= 0) {
+          if (lines[startLineIdx]) {
+            queue.push({ text: lines[startLineIdx].text, lineIdx: startLineIdx, pause: 260, rate: baseRate });
+          }
+        } else {
+          queue.push({ text: poem.title, lineIdx: -1, pause: 380, rate: Math.min(0.95, baseRate + 0.03) });
+          const metaText = [poem.dynasty, poem.author].filter(Boolean).join('，');
+          if (metaText) {
+            queue.push({ text: metaText, lineIdx: -1, pause: 460, rate: Math.min(0.95, baseRate + 0.03) });
+          }
+          lines.forEach((l, idx) => {
+            queue.push({ text: l.text, lineIdx: idx, pause: 360, rate: baseRate });
+          });
+        }
+
+        isPoemSpeaking = true;
+        syncPlayButtons();
+        if (activeTab === 'poems') renderContent();
+
+        function runStep(stepIdx) {
+          if (token !== speechToken) return;
+          if (stepIdx >= queue.length) {
+            isPoemSpeaking = false;
+            highlightPoemLine(-1);
+            syncPlayButtons();
+            if (activeTab === 'poems') renderContent();
+            return;
+          }
+          const seg = queue[stepIdx];
+          highlightPoemLine(seg.lineIdx);
+          const u = new SpeechSynthesisUtterance(seg.text);
+          u.lang = 'zh-CN';
+          if (voice) u.voice = voice;
+          u.rate = seg.rate;
+          u.pitch = basePitch;
+          u.onend = () => {
+            if (token !== speechToken) return;
+            speechTimer = setTimeout(() => runStep(stepIdx + 1), seg.pause);
+          };
+          u.onerror = () => {
+            if (token !== speechToken) return;
+            isPoemSpeaking = false;
+            highlightPoemLine(-1);
+            syncPlayButtons();
+          };
+          window.speechSynthesis.speak(u);
+        }
+
+        runStep(0);
+      }
+
+      function renderPoemModal(poem) {
+        if (!poem) return;
+        const lines = getPoemLines(poem);
+        const meta = [poem.dynasty, poem.author].filter(Boolean).join(' · ') || '经典古诗';
+        poemMetaPill.textContent = meta;
+        poemArt.textContent = poem.emoji || '📜';
+        poemTitleEl.textContent = poem.title;
+        poemCardBox.classList.toggle('visual-only', prefs.poemViewMode === 'visual');
+        poemViewToggle.textContent = prefs.poemViewMode === 'visual' ? '📜 看诗文' : '🖼️ 纯图模式';
+        poemViewToggle.classList.toggle('active', prefs.poemViewMode === 'visual');
+        poemPinyinToggle.classList.toggle('active', !!prefs.showPinyin);
+        poemPinyinToggle.style.display = prefs.poemViewMode === 'visual' ? 'none' : '';
+
+        poemLinesEl.innerHTML = lines.map((l, idx) => `
+          <div class="poem-line ${idx === activePoemLineIdx ? 'active' : ''}" data-pline="${idx}">
+            ${prefs.showPinyin && l.pinyin ? `<div class="poem-pinyin">${l.pinyin}</div>` : ''}
+            <div class="poem-text">${l.text}</div>
+          </div>
+        `).join('');
+
+        poemLinesEl.querySelectorAll('[data-pline]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const idx = Number(el.dataset.pline);
+            if (isPlaying && currentCategory === 'poems' && audio.duration > 0) {
+              const frac = 0.14 + (idx / Math.max(1, lines.length)) * 0.82;
+              audio.currentTime = Math.min(audio.duration - 0.1, frac * audio.duration);
+              highlightPoemLine(idx);
+            } else {
+              speakPoemSegmented(poem, idx);
+            }
+          });
+        });
+
+        syncPlayButtons();
+      }
+
+      function openPoemModal(index) {
+        const poems = getCategory('poems').items;
+        if (!poems.length) return;
+        activePoemIdx = ((index % poems.length) + poems.length) % poems.length;
+        activePoemLineIdx = -1;
+        renderPoemModal(poems[activePoemIdx]);
+        poemModal.classList.add('open');
+      }
+
+      function closePoemModal() {
+        poemModal.classList.remove('open');
+      }
+
+      document.getElementById('closePoemX').addEventListener('click', closePoemModal);
+      poemModal.addEventListener('click', (e) => {
+        if (e.target === poemModal) closePoemModal();
+      });
+      poemViewToggle.addEventListener('click', () => {
+        prefs.poemViewMode = prefs.poemViewMode === 'visual' ? 'text' : 'visual';
+        savePrefs();
+        const poems = getCategory('poems').items;
+        if (poems[activePoemIdx]) renderPoemModal(poems[activePoemIdx]);
+      });
+      poemPinyinToggle.addEventListener('click', () => {
+        prefs.showPinyin = !prefs.showPinyin;
+        savePrefs();
+        const poems = getCategory('poems').items;
+        if (poems[activePoemIdx]) renderPoemModal(poems[activePoemIdx]);
+      });
+      poemArt.addEventListener('click', () => {
+        if (activePoemIdx >= 0) playItem('poems', activePoemIdx, true);
+      });
+      document.getElementById('poemPrevBtn').addEventListener('click', () => {
+        const poems = getCategory('poems').items;
+        if (!poems.length) return;
+        const prev = (activePoemIdx - 1 + poems.length) % poems.length;
+        playItem('poems', prev, true);
+      });
+      document.getElementById('poemNextBtn').addEventListener('click', () => {
+        const poems = getCategory('poems').items;
+        if (!poems.length) return;
+        const next = (activePoemIdx + 1) % poems.length;
+        playItem('poems', next, true);
+      });
+      document.getElementById('poemReplayBtn').addEventListener('click', () => {
+        if (currentCategory === 'poems' && (isPlaying || isPoemSpeaking)) {
+          if (isPlaying) audio.pause();
+          stopAllSpeech();
+          syncPlayButtons();
+          if (activeTab === 'poems') renderContent();
+          return;
+        }
+        if (activePoemIdx >= 0) playItem('poems', activePoemIdx, true);
+      });
+
+      function parseLrc(lrcText) {
+        const lines = [];
+        const rows = (lrcText || '').split(/\r?\n/);
+        const timeReg = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g;
+        for (const row of rows) {
+          const matches = [...row.matchAll(timeReg)];
+          const text = row.replace(timeReg, '').trim();
+          if (!matches.length || !text) continue;
+          for (const m of matches) {
+            const min = Number(m[1]);
+            const sec = Number(m[2]);
+            const msStr = m[3] || '0';
+            const ms = Number(msStr.padEnd(3, '0'));
+            lines.push({ time: min * 60 + sec + ms / 1000, text });
+          }
+        }
+        lines.sort((a, b) => a.time - b.time);
+        return lines;
+      }
+
+      function renderLyricsContent(song, timedLines) {
+        lyricsEmojiEl.textContent = song ? (song.emoji || '🎵') : '🎵';
+        lyricsTitleEl.textContent = song ? song.title : '未在播放儿歌';
+        syncFavButtons();
+        lastActiveLyricIdx = -1;
+
+        if (!song) {
+          lyricsSubEl.textContent = '先选一首儿歌播放吧';
+          lyricsBodyEl.innerHTML = '<div class="lyrics-empty">点选任意儿歌后，这里会显示陪唱歌词。</div>';
+          return;
+        }
+
+        if (timedLines && timedLines.length) {
+          currentParsedLrc = timedLines;
+          lyricsSubEl.textContent = '已同步滚动歌词 · 点击任意一句可跳转';
+          lyricsBodyEl.innerHTML = timedLines.map((l, idx) => `
+            <div class="lyric-line timed" data-lidx="${idx}" data-ltime="${l.time}">${l.text}</div>
+          `).join('');
+          lyricsBodyEl.querySelectorAll('.lyric-line.timed').forEach((el) => {
+            el.addEventListener('click', () => {
+              const t = Number(el.dataset.ltime);
+              if (isFinite(t) && audio.duration > 0) {
+                audio.currentTime = Math.min(audio.duration - 0.1, t);
+              }
+            });
+          });
+          syncTimedLyrics(audio.currentTime || 0, true);
+          return;
+        }
+
+        currentParsedLrc = null;
+        if (song.lyrics && song.lyrics.trim()) {
+          lyricsSubEl.textContent = '陪唱歌词（给大人看）';
+          const rawRows = song.lyrics.split(/\r?\n/);
+          lyricsBodyEl.innerHTML = rawRows.map((line) => (
+            line.trim() ? `<div class="lyric-line">${line.trim()}</div>` : '<div class="lyric-gap"></div>'
+          )).join('');
+          return;
+        }
+
+        lyricsSubEl.textContent = '暂无内置歌词';
+        lyricsBodyEl.innerHTML = `<div class="lyrics-empty">这首歌暂未内置歌词。<br/>后续可以把同名 <b>${song.title}.lrc</b> 传到 R2 的 <b>lyrics/</b> 目录，打开即可自动同步滚动。</div>`;
+      }
+
+      function syncTimedLyrics(curSec, forceScroll) {
+        if (!currentParsedLrc || !currentParsedLrc.length || !lyricsModal.classList.contains('open')) return;
+        let activeIdx = -1;
+        for (let i = 0; i < currentParsedLrc.length; i++) {
+          if (curSec >= currentParsedLrc[i].time - 0.15) activeIdx = i;
+          else break;
+        }
+        if (activeIdx === lastActiveLyricIdx && !forceScroll) return;
+        lastActiveLyricIdx = activeIdx;
+        const els = lyricsBodyEl.querySelectorAll('.lyric-line.timed');
+        els.forEach((el, idx) => el.classList.toggle('active', idx === activeIdx));
+        if (activeIdx >= 0 && els[activeIdx]) {
+          els[activeIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function loadLyricsForCurrentSong() {
+        const song = currentCategory === 'songs' && currentIndex >= 0 ? getCategory('songs').items[currentIndex] : null;
+        if (!song) {
+          renderLyricsContent(null, null);
+          return;
+        }
+        if (lrcCache.has(song.id)) {
+          renderLyricsContent(song, lrcCache.get(song.id));
+          return;
+        }
+        renderLyricsContent(song, null);
+        const lrcUrl = `${getR2Base()}/lyrics/${encodeURIComponent(song.title)}.lrc`;
+        fetch(lrcUrl)
+          .then((res) => (res.ok ? res.text() : ''))
+          .then((txt) => {
+            const parsed = txt ? parseLrc(txt) : null;
+            const result = parsed && parsed.length ? parsed : null;
+            lrcCache.set(song.id, result);
+            const cur = currentCategory === 'songs' && currentIndex >= 0 ? getCategory('songs').items[currentIndex] : null;
+            if (cur && cur.id === song.id && result) {
+              renderLyricsContent(song, result);
+            }
+          })
+          .catch(() => {
+            lrcCache.set(song.id, null);
+          });
+      }
+
+      function openLyricsModal() {
+        if (currentCategory === 'poems' && currentIndex >= 0) {
+          openPoemModal(currentIndex);
+          return;
+        }
+        loadLyricsForCurrentSong();
+        lyricsModal.classList.add('open');
+      }
+
+      function closeLyricsModal() {
+        lyricsModal.classList.remove('open');
+      }
+
+      nowPlayingBox.addEventListener('click', openLyricsModal);
+      lyricsBtn.addEventListener('click', openLyricsModal);
+      document.getElementById('closeLyricsX').addEventListener('click', closeLyricsModal);
+      lyricsModal.addEventListener('click', (e) => {
+        if (e.target === lyricsModal) closeLyricsModal();
+      });
+
+      function speakEnglishTTS(item, isSentence, normalSpeed) {
         if (!('speechSynthesis' in window) || !item) return;
         const token = ++speechToken;
+        clearTimeout(speechTimer);
         window.speechSynthesis.cancel();
-        if (!audio.paused) {
-          audio.pause();
-          isPlaying = false;
-          playBtn.innerHTML = SVG_PLAY;
-        }
-        const pitch = Number(config.speechPitch) || 1.08;
-        const rateZh = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
-        const rateEn = slowMode ? 0.62 : (isSentence ? 0.8 : 0.84);
 
-        if (slowMode) {
+        const zhVoice = pickBestVoice('zh', prefs.zhVoiceName);
+        const enVoice = pickBestVoice('en', '');
+        const pitch = Number(config.speechPitch) || 1.06;
+        const rateZh = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
+        const rateEn = normalSpeed ? 0.92 : 0.65;
+
+        const makeZh = () => {
+          const uz = new SpeechSynthesisUtterance(item.zh);
+          uz.lang = 'zh-CN';
+          if (zhVoice) uz.voice = zhVoice;
+          uz.rate = rateZh;
+          uz.pitch = pitch;
+          return uz;
+        };
+        const makeEn = () => {
           const ue = new SpeechSynthesisUtterance(item.en);
           ue.lang = 'en-US';
+          if (enVoice) ue.voice = enVoice;
           ue.rate = rateEn;
           ue.pitch = pitch;
-          window.speechSynthesis.speak(ue);
+          return ue;
+        };
+
+        if (normalSpeed || wordLangMode === 'en') {
+          window.speechSynthesis.speak(makeEn());
           return;
         }
         if (wordLangMode === 'zh') {
-          const uz = new SpeechSynthesisUtterance(item.zh);
-          uz.lang = 'zh-CN';
-          uz.rate = rateZh;
-          uz.pitch = pitch;
-          window.speechSynthesis.speak(uz);
-          return;
-        }
-        if (wordLangMode === 'en') {
-          const ue = new SpeechSynthesisUtterance(item.en);
-          ue.lang = 'en-US';
-          ue.rate = rateEn;
-          ue.pitch = pitch;
-          window.speechSynthesis.speak(ue);
+          window.speechSynthesis.speak(makeZh());
           return;
         }
         if (isSentence) {
-          const ue = new SpeechSynthesisUtterance(item.en);
-          ue.lang = 'en-US';
-          ue.rate = rateEn;
-          ue.pitch = pitch;
+          const ue = makeEn();
           ue.onend = () => {
             if (token !== speechToken) return;
-            setTimeout(() => {
-              if (token !== speechToken) return;
-              const uz = new SpeechSynthesisUtterance(item.zh);
-              uz.lang = 'zh-CN';
-              uz.rate = rateZh;
-              uz.pitch = pitch;
-              window.speechSynthesis.speak(uz);
+            speechTimer = setTimeout(() => {
+              if (token === speechToken) window.speechSynthesis.speak(makeZh());
             }, 260);
           };
           window.speechSynthesis.speak(ue);
           return;
         }
-        const uz = new SpeechSynthesisUtterance(item.zh);
-        uz.lang = 'zh-CN';
-        uz.rate = rateZh;
-        uz.pitch = pitch;
+        const uz = makeZh();
         uz.onend = () => {
           if (token !== speechToken) return;
-          setTimeout(() => {
-            if (token !== speechToken) return;
-            const ue = new SpeechSynthesisUtterance(item.en);
-            ue.lang = 'en-US';
-            ue.rate = rateEn;
-            ue.pitch = pitch;
-            window.speechSynthesis.speak(ue);
+          speechTimer = setTimeout(() => {
+            if (token === speechToken) window.speechSynthesis.speak(makeEn());
           }, 240);
         };
         window.speechSynthesis.speak(uz);
+      }
+
+      function getEnglishR2Url(item, isSentence) {
+        if (item.src) return item.src;
+        if (!prefs.preferR2English) return '';
+        const folder = isSentence ? 'sentences' : 'words';
+        return `${getR2Base()}/english/${folder}/${encodeURIComponent(item.id)}.mp3`;
+      }
+
+      function speakCardItem(item, isSentence, normalSpeed) {
+        if (!item) return;
+        stopAllSpeech();
+        if (!audio.paused) {
+          audio.pause();
+          isPlaying = false;
+          syncPlayButtons();
+        }
+        const r2Url = getEnglishR2Url(item, isSentence);
+        if (r2Url && !missingAudioUrls.has(r2Url) && wordLangMode !== 'zh') {
+          const reqId = ++fxRequestId;
+          const playFxEn = () => {
+            fxAudio.pause();
+            fxAudio.src = encodeURI(r2Url);
+            fxAudio.playbackRate = normalSpeed ? 1.0 : 0.78;
+            fxAudio.load();
+            const p = fxAudio.play();
+            if (p && typeof p.then === 'function') {
+              p.catch(() => {
+                if (reqId !== fxRequestId) return;
+                missingAudioUrls.add(r2Url);
+                speakEnglishTTS(item, isSentence, normalSpeed);
+              });
+            }
+          };
+          if (wordLangMode === 'both' && !isSentence && !normalSpeed && 'speechSynthesis' in window) {
+            const token = ++speechToken;
+            const uz = new SpeechSynthesisUtterance(item.zh);
+            uz.lang = 'zh-CN';
+            const zv = pickBestVoice('zh', prefs.zhVoiceName);
+            if (zv) uz.voice = zv;
+            uz.rate = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
+            uz.pitch = Number(config.speechPitch) || 1.06;
+            uz.onend = () => {
+              if (token !== speechToken || reqId !== fxRequestId) return;
+              speechTimer = setTimeout(playFxEn, 200);
+            };
+            window.speechSynthesis.speak(uz);
+            return;
+          }
+          playFxEn();
+          return;
+        }
+        speakEnglishTTS(item, isSentence, normalSpeed);
       }
 
       function bounceWordVisual() {
@@ -2194,7 +3159,7 @@
         bounceWordVisual();
         speakCardItem(item, spotIsSentence, false);
       });
-      document.getElementById('wordSlowBtn').addEventListener('click', () => {
+      document.getElementById('wordNormalBtn').addEventListener('click', () => {
         const item = spotList[spotIndex];
         if (!item) return;
         bounceWordVisual();
@@ -2217,6 +3182,18 @@
 
       function getCategory(id) {
         return (config.categories || []).find((c) => c.id === id) || { items: [] };
+      }
+
+      function getActiveSongIndices() {
+        const items = getCategory('songs').items;
+        if (songFilter === 'fav') {
+          const indices = [];
+          for (let i = 0; i < items.length; i++) {
+            if (isFavSong(items[i].id)) indices.push(i);
+          }
+          if (indices.length) return indices;
+        }
+        return items.map((_, i) => i);
       }
 
       function formatMMSS(sec) {
@@ -2256,7 +3233,7 @@
         return 0;
       }
 
-      function attemptAudioPlay(url, reqId, retried) {
+      function attemptAudioPlay(url, reqId, retried, onSilentFallback) {
         audio.muted = false;
         audio.pause();
         audio.src = url;
@@ -2266,35 +3243,45 @@
           p.then(() => {
             if (reqId !== playRequestId) return;
             isPlaying = true;
-            playBtn.innerHTML = SVG_PAUSE;
+            syncPlayButtons();
             if (activeTab === 'songs' || activeTab === 'poems') renderContent();
           }).catch((err) => {
             if (reqId !== playRequestId) return;
             if (err && err.name === 'AbortError') return;
             if (err && err.name === 'NotAllowedError') {
               isPlaying = false;
-              playBtn.innerHTML = SVG_PLAY;
+              syncPlayButtons();
               if (activeTab === 'songs' || activeTab === 'poems') renderContent();
               showToast('请点一下底部播放键开始');
+              return;
+            }
+            if (onSilentFallback) {
+              missingAudioUrls.add(url);
+              isPlaying = false;
+              audio.removeAttribute('src');
+              curTimeEl.textContent = '00:00';
+              durTimeEl.textContent = '00:00';
+              progressFill.style.width = '0%';
+              onSilentFallback();
               return;
             }
             if (!retried) {
               setTimeout(() => {
                 if (reqId === playRequestId) {
-                  attemptAudioPlay(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), reqId, true);
+                  attemptAudioPlay(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), reqId, true, null);
                 }
               }, 350);
               return;
             }
             isPlaying = false;
-            playBtn.innerHTML = SVG_PLAY;
+            syncPlayButtons();
             if (activeTab === 'songs' || activeTab === 'poems') renderContent();
             showToast('音频加载失败，请检查网络');
           });
         }
       }
 
-      function playItem(catId, index) {
+      function playItem(catId, index, openPoemCard) {
         const cat = getCategory(catId);
         const item = cat.items[index];
         if (!item) return;
@@ -2303,49 +3290,107 @@
         currentIndex = index;
         npEmojiEl.textContent = item.emoji || '🎵';
         npTitleEl.textContent = item.title;
+        syncFavButtons();
+
+        if (catId === 'poems') {
+          activePoemIdx = index;
+          activePoemLineIdx = -1;
+          stopAllSpeech();
+          if (openPoemCard !== false) {
+            renderPoemModal(item);
+            poemModal.classList.add('open');
+          }
+          const poemUrl = item.src ? encodeURI(item.src) : '';
+          if (prefs.preferR2Poems && poemUrl && !missingAudioUrls.has(poemUrl)) {
+            primeTTS();
+            attemptAudioPlay(poemUrl, reqId, false, () => {
+              if (reqId === playRequestId) speakPoemSegmented(item);
+            });
+          } else {
+            audio.pause();
+            isPlaying = false;
+            curTimeEl.textContent = '00:00';
+            durTimeEl.textContent = '00:00';
+            progressFill.style.width = '0%';
+            speakPoemSegmented(item);
+          }
+          renderContent();
+          return;
+        }
+
         if (item.src) {
-          speechToken++;
-          window.speechSynthesis && window.speechSynthesis.cancel();
-          attemptAudioPlay(encodeURI(item.src), reqId, false);
+          stopAllSpeech();
+          attemptAudioPlay(encodeURI(item.src), reqId, false, null);
+          if (lyricsModal.classList.contains('open')) {
+            loadLyricsForCurrentSong();
+          }
         } else if (item.text) {
           audio.pause();
           isPlaying = false;
-          playBtn.innerHTML = SVG_PLAY;
+          syncPlayButtons();
           speak(item.text);
         }
         renderContent();
       }
 
       function playNext() {
+        if (currentCategory === 'songs') {
+          const pool = getActiveSongIndices();
+          if (!pool.length) return;
+          if (isRandom) {
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            playItem('songs', pick);
+            return;
+          }
+          const pos = pool.indexOf(currentIndex);
+          const nextIdx = pool[(pos + 1 + pool.length) % pool.length];
+          playItem('songs', nextIdx);
+          return;
+        }
         const cat = getCategory(currentCategory);
         if (!cat.items.length) return;
         const nextIdx = isRandom
           ? Math.floor(Math.random() * cat.items.length)
           : (currentIndex + 1) % cat.items.length;
-        playItem(currentCategory, nextIdx);
+        playItem(currentCategory, nextIdx, poemModal.classList.contains('open'));
       }
 
       function playPrev() {
+        if (currentCategory === 'songs') {
+          const pool = getActiveSongIndices();
+          if (!pool.length) return;
+          const pos = pool.indexOf(currentIndex);
+          const prevIdx = pool[(pos - 1 + pool.length) % pool.length];
+          playItem('songs', prevIdx);
+          return;
+        }
         const cat = getCategory(currentCategory);
         if (!cat.items.length) return;
         const prevIdx = (currentIndex - 1 + cat.items.length) % cat.items.length;
-        playItem(currentCategory, prevIdx);
+        playItem(currentCategory, prevIdx, poemModal.classList.contains('open'));
       }
 
       audio.addEventListener('ended', () => {
         if (primingAudio || audio.src === SILENT_WAV) return;
+        if (currentCategory === 'poems') {
+          isPlaying = false;
+          highlightPoemLine(-1);
+          syncPlayButtons();
+          if (activeTab === 'poems') renderContent();
+          return;
+        }
         playNext();
       });
       audio.addEventListener('playing', () => {
         if (primingAudio || audio.src === SILENT_WAV) return;
         isPlaying = true;
-        playBtn.innerHTML = SVG_PAUSE;
+        syncPlayButtons();
         if (activeTab === 'songs' || activeTab === 'poems') renderContent();
       });
       audio.addEventListener('pause', () => {
         if (primingAudio || audio.src === SILENT_WAV) return;
         isPlaying = false;
-        playBtn.innerHTML = SVG_PLAY;
+        syncPlayButtons();
         if (activeTab === 'songs' || activeTab === 'poems') renderContent();
       });
       audio.addEventListener('timeupdate', () => {
@@ -2353,7 +3398,20 @@
         curTimeEl.textContent = formatMMSS(audio.currentTime);
         durTimeEl.textContent = formatMMSS(audio.duration);
         if (audio.duration > 0) {
-          progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+          const ratio = audio.currentTime / audio.duration;
+          progressFill.style.width = `${ratio * 100}%`;
+          if (currentCategory === 'songs') {
+            syncTimedLyrics(audio.currentTime, false);
+          } else if (currentCategory === 'poems' && poemModal.classList.contains('open')) {
+            const poem = getCategory('poems').items[currentIndex];
+            const lines = getPoemLines(poem);
+            if (lines.length && ratio >= 0.12) {
+              const idx = Math.min(lines.length - 1, Math.floor(((ratio - 0.12) / 0.84) * lines.length));
+              if (idx !== activePoemLineIdx) highlightPoemLine(idx);
+            } else if (ratio < 0.12 && activePoemLineIdx !== -1) {
+              highlightPoemLine(-1);
+            }
+          }
         }
       });
 
@@ -2364,28 +3422,45 @@
         audio.currentTime = ratio * audio.duration;
       });
 
-      playBtn.addEventListener('click', () => {
+      function togglePlayPause() {
+        if (currentCategory === 'poems' && currentIndex >= 0 && (!audio.src || audio.src === SILENT_WAV)) {
+          if (isPoemSpeaking) {
+            stopAllSpeech();
+            syncPlayButtons();
+            if (activeTab === 'poems') renderContent();
+          } else {
+            const poem = getCategory('poems').items[currentIndex];
+            if (poem) speakPoemSegmented(poem);
+          }
+          return;
+        }
         if (!audio.src || audio.src === SILENT_WAV) {
-          playItem('songs', currentIndex >= 0 ? currentIndex : 0);
+          const pool = getActiveSongIndices();
+          playItem('songs', pool.length ? pool[0] : 0);
           return;
         }
         if (audio.paused) {
           audio.muted = false;
           audio.play().then(() => {
             isPlaying = true;
-            playBtn.innerHTML = SVG_PAUSE;
+            syncPlayButtons();
             if (activeTab === 'songs' || activeTab === 'poems') renderContent();
           }).catch(() => {});
         } else {
           audio.pause();
           isPlaying = false;
-          playBtn.innerHTML = SVG_PLAY;
+          syncPlayButtons();
           if (activeTab === 'songs' || activeTab === 'poems') renderContent();
         }
-      });
+      }
 
+      playBtn.addEventListener('click', togglePlayPause);
+      lyricsPlayBtn.addEventListener('click', togglePlayPause);
       document.getElementById('nextBtn').addEventListener('click', playNext);
       document.getElementById('prevBtn').addEventListener('click', playPrev);
+      document.getElementById('lyricsNextBtn').addEventListener('click', playNext);
+      document.getElementById('lyricsPrevBtn').addEventListener('click', playPrev);
+
       modeBtn.addEventListener('click', () => {
         isRandom = !isRandom;
         modeBtn.innerHTML = isRandom ? SVG_SHUFFLE : SVG_LOOP;
@@ -2477,8 +3552,9 @@
           countdownTotalMs = 0;
           cancelAnimationFrame(countdownRaf);
           audio.pause();
+          stopAllSpeech();
           isPlaying = false;
-          playBtn.innerHTML = SVG_PLAY;
+          syncPlayButtons();
           if (activeTab === 'countdown') updateStandbyDOM();
           playChime().then(() => speak(`${config.childName}，倒计时结束啦`));
           showToast('⏱️ 倒计时结束啦');
@@ -2601,6 +3677,27 @@
       function handleVoiceCommand(raw) {
         const text = raw.toLowerCase().trim();
         voiceStatus.textContent = `听到：${raw}`;
+        if (/打开歌词|看歌词|歌词/.test(text)) {
+          openLyricsModal();
+          return;
+        }
+        if (/宝宝最爱|最爱儿歌|收藏的歌|收藏儿歌/.test(text)) {
+          closeWordSpotlight();
+          closePoemModal();
+          countdownFullscreen = false;
+          activeTab = 'songs';
+          songFilter = 'fav';
+          updateNav();
+          renderContent();
+          const pool = getActiveSongIndices();
+          if (favoriteIds.length && pool.length) {
+            playItem('songs', pool[0]);
+            showToast('播放宝宝最爱儿歌');
+          } else {
+            showToast('还没有收藏最爱儿歌哦');
+          }
+          return;
+        }
         if (/取消倒计时|停止倒计时|关闭倒计时/.test(text)) {
           stopCountdown();
           countdownFullscreen = false;
@@ -2621,15 +3718,16 @@
         const secs = parseSecondsFromText(text);
         if (secs > 0 && /倒计时|定时|计时/.test(text)) {
           closeWordSpotlight();
+          closePoemModal();
+          closeLyricsModal();
           startCountdownSeconds(secs);
           return;
         }
         if (/暂停|停止|别唱|安静/.test(text)) {
           audio.pause();
-          speechToken++;
-          window.speechSynthesis && window.speechSynthesis.cancel();
+          stopAllSpeech();
           isPlaying = false;
-          playBtn.innerHTML = SVG_PLAY;
+          syncPlayButtons();
           showToast('已暂停');
           return;
         }
@@ -2647,6 +3745,8 @@
         const sentHit = findSentenceMatch(text);
 
         if (sentHit && (!mediaHit || sentHit.matchLen > mediaHit.matchLen) && (!wordHit || sentHit.matchLen > wordHit.matchLen)) {
+          closePoemModal();
+          closeLyricsModal();
           countdownFullscreen = false;
           activeTab = 'words';
           wordSubTab = 'sentences';
@@ -2670,15 +3770,18 @@
 
         if (mediaHit && (!wordHit || mediaHit.matchLen >= wordHit.matchLen || /歌|唱|诗/.test(text))) {
           closeWordSpotlight();
+          if (mediaHit.cat.id !== 'poems') closePoemModal();
           countdownFullscreen = false;
           activeTab = mediaHit.cat.showInUI ? mediaHit.cat.id : activeTab;
           updateNav();
-          playItem(mediaHit.cat.id, mediaHit.index);
+          playItem(mediaHit.cat.id, mediaHit.index, mediaHit.cat.id === 'poems');
           showToast(`播放：${mediaHit.item.title}`);
           return;
         }
 
         if (wordHit) {
+          closePoemModal();
+          closeLyricsModal();
           countdownFullscreen = false;
           activeTab = 'words';
           wordSubTab = 'words';
@@ -2695,6 +3798,8 @@
 
         for (const sg of SENTENCE_GROUPS) {
           if (sg.triggers.some((t) => text.includes(t))) {
+            closePoemModal();
+            closeLyricsModal();
             countdownFullscreen = false;
             activeTab = 'words';
             wordSubTab = 'sentences';
@@ -2709,6 +3814,8 @@
 
         for (const g of WORD_GROUPS) {
           if (g.triggers.some((t) => text.includes(t))) {
+            closePoemModal();
+            closeLyricsModal();
             countdownFullscreen = false;
             activeTab = 'words';
             wordSubTab = 'words';
@@ -2725,11 +3832,12 @@
           if ((cat.triggers || []).some((t) => text.includes(t))) {
             if (cat.items.length) {
               closeWordSpotlight();
+              if (cat.id !== 'poems') closePoemModal();
               const idx = Math.floor(Math.random() * cat.items.length);
               countdownFullscreen = false;
               activeTab = cat.showInUI ? cat.id : activeTab;
               updateNav();
-              playItem(cat.id, idx);
+              playItem(cat.id, idx, cat.id === 'poems');
               showToast(`随机播放${cat.name}：${cat.items[idx].title}`);
               return;
             }
@@ -2817,6 +3925,8 @@
           activeTab = btn.dataset.tab;
           countdownFullscreen = false;
           closeWordSpotlight();
+          closePoemModal();
+          closeLyricsModal();
           updateNav();
           renderContent();
         });
@@ -2824,26 +3934,81 @@
 
       function renderContent() {
         brandTitleEl.textContent = `${config.childName || '宝宝'}的小助手`;
-        if (activeTab === 'songs' || activeTab === 'poems') {
-          const cat = getCategory(activeTab);
+        if (activeTab === 'songs') {
+          const cat = getCategory('songs');
+          const allSongs = cat.items || [];
+          const favCount = allSongs.filter((s) => isFavSong(s.id)).length;
+          const visibleList = allSongs
+            .map((item, idx) => ({ item, idx }))
+            .filter((x) => songFilter !== 'fav' || isFavSong(x.item.id));
+
+          contentEl.innerHTML = `
+            <div class="section-head">
+              <div class="subtab-group">
+                <button class="subtab-btn ${songFilter === 'all' ? 'active' : ''}" data-sfilter="all">🎵 全部儿歌 (${allSongs.length})</button>
+                <button class="subtab-btn fav-tab ${songFilter === 'fav' ? 'active' : ''}" data-sfilter="fav">❤️ 宝宝最爱 (${favCount})</button>
+              </div>
+              <span class="section-badge">${songFilter === 'fav' ? '仅在最爱内循环' : '共 ' + allSongs.length + ' 首'}</span>
+            </div>
+            ${visibleList.length ? `
+              <div class="grid">${visibleList.map(({ item, idx }) => {
+                const active = currentCategory === 'songs' && currentIndex === idx;
+                return `
+                  <div class="card ${active ? 'playing' : ''}" data-idx="${idx}">
+                    ${active && isPlaying ? '<div class="playing-bars"><span></span><span></span><span></span></div>' : ''}
+                    <div class="card-emoji">${item.emoji || '🎵'}</div>
+                    <div class="card-title">${item.title}</div>
+                  </div>
+                `;
+              }).join('')}</div>
+            ` : `
+              <div class="empty-state">
+                <div class="empty-ico">❤️</div>
+                <div class="empty-title">还没有收藏宝宝最爱的儿歌</div>
+                <div class="empty-desc">先切回「全部儿歌」播放喜欢的歌，大人点击底部播放栏的小爱心就能加入常听列表，卡片区不放收藏键防止宝宝误触。</div>
+                <button class="pill-btn primary" id="goAllSongsBtn">去看看全部儿歌</button>
+              </div>
+            `}
+          `;
+          contentEl.querySelectorAll('[data-sfilter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              songFilter = btn.dataset.sfilter;
+              renderContent();
+            });
+          });
+          const goAllBtn = document.getElementById('goAllSongsBtn');
+          if (goAllBtn) {
+            goAllBtn.addEventListener('click', () => {
+              songFilter = 'all';
+              renderContent();
+            });
+          }
+          contentEl.querySelectorAll('.card').forEach((el) => {
+            el.addEventListener('click', () => playItem('songs', Number(el.dataset.idx)));
+          });
+        } else if (activeTab === 'poems') {
+          const cat = getCategory('poems');
           contentEl.innerHTML = `
             <div class="section-head">
               <h2 class="section-title">${cat.tabLabel || cat.name}</h2>
               <span class="section-badge">共 ${cat.items.length} 首</span>
             </div>
             <div class="grid">${cat.items.map((item, idx) => {
-              const active = currentCategory === activeTab && currentIndex === idx;
+              const active = currentCategory === 'poems' && currentIndex === idx;
+              const speaking = active && (isPlaying || isPoemSpeaking);
+              const meta = [item.dynasty, item.author].filter(Boolean).join(' · ');
               return `
                 <div class="card ${active ? 'playing' : ''}" data-idx="${idx}">
-                  ${active && isPlaying ? '<div class="playing-bars"><span></span><span></span><span></span></div>' : ''}
-                  <div class="card-emoji">${item.emoji || '🎵'}</div>
+                  ${speaking ? '<div class="playing-bars"><span></span><span></span><span></span></div>' : ''}
+                  <div class="card-emoji">${item.emoji || '📜'}</div>
                   <div class="card-title">${item.title}</div>
+                  ${meta ? `<div class="card-sub">${meta}</div>` : ''}
                 </div>
               `;
             }).join('')}</div>
           `;
           contentEl.querySelectorAll('.card').forEach((el) => {
-            el.addEventListener('click', () => playItem(activeTab, Number(el.dataset.idx)));
+            el.addEventListener('click', () => playItem('poems', Number(el.dataset.idx), true));
           });
         } else if (activeTab === 'words') {
           const isSent = wordSubTab === 'sentences';
@@ -3090,6 +4255,18 @@
         }
       });
 
+      function populateVoiceSelect() {
+        refreshVoices();
+        const sel = document.getElementById('cfgVoiceSelect');
+        const zhVoices = (availableVoices || []).filter((v) => (v.lang || '').toLowerCase().startsWith('zh'));
+        const opts = ['<option value="">自动优选自然中文人声</option>'];
+        zhVoices.forEach((v) => {
+          const selected = v.name === prefs.zhVoiceName ? ' selected' : '';
+          opts.push(`<option value="${v.name.replace(/"/g, '&quot;')}"${selected}>${v.name} (${v.lang})</option>`);
+        });
+        sel.innerHTML = opts.join('');
+      }
+
       function renderParentReminders() {
         const el = document.getElementById('cfgRemList');
         el.innerHTML = (config.reminders || []).map((r, i) => `
@@ -3119,11 +4296,32 @@
         document.getElementById('cfgChildName').value = config.childName || '';
         document.getElementById('cfgRate').value = config.speechRate || 0.95;
         document.getElementById('cfgPitch').value = config.speechPitch || 1.1;
+        document.getElementById('cfgR2Poems').checked = !!prefs.preferR2Poems;
+        document.getElementById('cfgR2English').checked = !!prefs.preferR2English;
+        populateVoiceSelect();
         renderParentReminders();
         parentModal.classList.add('open');
       }
 
       document.getElementById('testChimeBtn').addEventListener('click', () => playChime());
+      document.getElementById('testPoemVoiceBtn').addEventListener('click', () => {
+        const prevVoice = prefs.zhVoiceName;
+        const prevRate = config.speechRate;
+        const prevPitch = config.speechPitch;
+        prefs.zhVoiceName = document.getElementById('cfgVoiceSelect').value;
+        config.speechRate = Number(document.getElementById('cfgRate').value) || 0.92;
+        config.speechPitch = Number(document.getElementById('cfgPitch').value) || 1.06;
+        const sample = getCategory('poems').items[0] || {
+          title: '静夜思',
+          dynasty: '唐',
+          author: '李白',
+          lines: [{ text: '床前明月光，' }, { text: '疑是地上霜。' }]
+        };
+        speakPoemSegmented(sample);
+        prefs.zhVoiceName = prevVoice;
+        config.speechRate = prevRate;
+        config.speechPitch = prevPitch;
+      });
 
       document.getElementById('addRemBtn').addEventListener('click', () => {
         const t = document.getElementById('newRemTime').value;
@@ -3138,7 +4336,12 @@
         config.childName = document.getElementById('cfgChildName').value.trim() || '啾啾';
         config.speechRate = Number(document.getElementById('cfgRate').value) || 0.95;
         config.speechPitch = Number(document.getElementById('cfgPitch').value) || 1.1;
+        prefs.zhVoiceName = document.getElementById('cfgVoiceSelect').value;
+        prefs.preferR2Poems = document.getElementById('cfgR2Poems').checked;
+        prefs.preferR2English = document.getElementById('cfgR2English').checked;
+        missingAudioUrls.clear();
         saveUserOverrides();
+        savePrefs();
         parentModal.classList.remove('open');
         renderContent();
         showToast('设置已保存');
@@ -3148,10 +4351,28 @@
       document.getElementById('closeParentX').addEventListener('click', () => parentModal.classList.remove('open'));
 
       document.getElementById('exportBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+        const payload = {
+          childName: config.childName,
+          speechRate: config.speechRate,
+          speechPitch: config.speechPitch,
+          reminders: config.reminders,
+          favorites: favoriteIds,
+          prefs: {
+            countdownStyle,
+            countdownTheme,
+            wordLangMode,
+            wordSubTab,
+            poemViewMode: prefs.poemViewMode,
+            showPinyin: prefs.showPinyin,
+            zhVoiceName: prefs.zhVoiceName,
+            preferR2Poems: prefs.preferR2Poems,
+            preferR2English: prefs.preferR2English
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'kid-hub-config.json';
+        a.download = 'kid-hub-backup.json';
         a.click();
       });
 
@@ -3164,9 +4385,24 @@
           try {
             const imported = JSON.parse(reader.result);
             if (imported.childName) config.childName = imported.childName;
+            if (imported.speechRate) config.speechRate = imported.speechRate;
+            if (imported.speechPitch) config.speechPitch = imported.speechPitch;
             if (Array.isArray(imported.reminders)) config.reminders = imported.reminders;
+            if (Array.isArray(imported.favorites)) {
+              favoriteIds = imported.favorites;
+              saveFavorites();
+            }
+            if (imported.prefs && typeof imported.prefs === 'object') {
+              Object.assign(prefs, imported.prefs);
+              countdownStyle = prefs.countdownStyle || 'bar';
+              countdownTheme = prefs.countdownTheme || 'day';
+              wordLangMode = prefs.wordLangMode || 'both';
+              wordSubTab = prefs.wordSubTab || 'words';
+              savePrefs();
+            }
             saveUserOverrides();
             openParentModal();
+            syncFavButtons();
             renderContent();
             showToast('导入成功');
           } catch (err) {
@@ -3178,8 +4414,17 @@
 
       document.getElementById('resetBtn').addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PREF_KEY);
+        localStorage.removeItem(FAV_KEY);
         config = loadConfig();
+        prefs = loadPrefs();
+        favoriteIds = [];
+        countdownStyle = prefs.countdownStyle;
+        countdownTheme = prefs.countdownTheme;
+        wordLangMode = prefs.wordLangMode;
+        wordSubTab = prefs.wordSubTab;
         openParentModal();
+        syncFavButtons();
         renderContent();
         showToast('已恢复默认配置');
       });
@@ -3195,8 +4440,9 @@
           if (hit) {
             lastTriggeredMinute = hm;
             audio.pause();
+            stopAllSpeech();
             isPlaying = false;
-            playBtn.innerHTML = SVG_PLAY;
+            syncPlayButtons();
             playChime().then(() => speak(`${config.childName}，${hit.speak}`));
             showToast(`⏰ ${hit.speak}`);
           }
@@ -3205,6 +4451,7 @@
 
       setInterval(tick, 1000);
       tick();
+      syncFavButtons();
       renderContent();
 
       if ('serviceWorker' in navigator) {
