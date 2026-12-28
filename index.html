@@ -35,6 +35,9 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
+    input, textarea, select {
+      user-select: text;
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -102,8 +105,9 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
       transition: transform 0.12s, background 0.15s;
     }
@@ -112,6 +116,11 @@
       background: var(--success);
       color: #FFFFFF;
       border-color: var(--success);
+    }
+    .icon-btn.danger-outline {
+      color: var(--danger);
+      border-color: rgba(204, 86, 75, 0.35);
+      background: #FFF6F5;
     }
     .main {
       flex: 1;
@@ -390,6 +399,30 @@
       border-color: var(--primary);
       background: var(--primary-soft);
       box-shadow: 0 8px 20px rgba(214, 115, 48, 0.16);
+    }
+    .card-fav-btn {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      opacity: 0.36;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, opacity 0.15s, color 0.15s, background 0.15s;
+    }
+    .card-fav-btn:active { transform: scale(0.86); }
+    .card-fav-btn.is-fav {
+      color: var(--heart);
+      opacity: 1;
+      background: rgba(226, 91, 103, 0.1);
     }
     .card-emoji { font-size: 40px; line-height: 1; }
     .card-title {
@@ -1052,7 +1085,7 @@
     .timer-top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-left: auto;
       flex-wrap: wrap;
     }
@@ -1100,6 +1133,26 @@
       color: #F5EFE6;
     }
     .glass-chip:active { transform: scale(0.95); }
+    .timer-stage.fullscreen .fs-exit-btn {
+      padding: 13px 26px;
+      font-size: 18px;
+      border-radius: 18px;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(54, 48, 41, 0.16);
+    }
+    .timer-stage.fullscreen.theme-day .fs-exit-btn {
+      background: rgba(255, 253, 248, 0.94);
+      border: 2px solid rgba(54, 48, 41, 0.22);
+      color: #363029;
+    }
+    .timer-stage.fullscreen.theme-night .fs-exit-btn {
+      background: rgba(245, 239, 230, 0.22);
+      border: 2px solid rgba(245, 239, 230, 0.36);
+      color: #FFFFFF;
+    }
     .bar-presets {
       display: flex;
       align-items: center;
@@ -1372,8 +1425,55 @@
       padding: 20px;
       box-shadow: var(--shadow);
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
+    }
+    .rem-add-card {
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(214, 115, 48, 0.25);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rem-add-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .rem-add-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rem-time-input {
+      min-width: 118px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    .rem-text-input {
+      flex: 1;
+      min-width: 180px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
     }
     .reminder-list {
       display: flex;
@@ -1384,35 +1484,102 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
+      padding: 15px 18px;
       background: var(--surface-soft);
-      border-radius: 16px;
-      gap: 14px;
+      border-radius: 18px;
+      gap: 12px;
       border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .reminder-item.disabled {
+      opacity: 0.62;
     }
     .reminder-time {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--primary-dark);
       font-variant-numeric: tabular-nums;
+      min-width: 78px;
     }
     .reminder-text {
       flex: 1;
+      min-width: 150px;
       font-size: 17px;
       font-weight: 700;
     }
+    .rem-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #D5CBB9;
+      transition: background 0.2s;
+    }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(54, 48, 41, 0.2);
+      transition: transform 0.2s;
+    }
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--success);
+    }
+    .toggle-switch input:checked + .toggle-track::after {
+      transform: translateX(20px);
+    }
     .pill-btn {
-      border: none;
+      border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
       border-radius: 14px;
-      padding: 11px 18px;
+      padding: 10px 18px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s;
     }
-    .pill-btn.primary { background: linear-gradient(135deg, #E28543, #C66628); color: #FFFFFF; }
-    .pill-btn.danger { background: var(--danger); color: #FFFFFF; }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, #E28543, #C66628);
+      color: #FFFFFF;
+    }
+    .pill-btn.success {
+      border-color: transparent;
+      background: var(--success);
+      color: #FFFFFF;
+    }
+    .pill-btn.danger {
+      border-color: transparent;
+      background: var(--danger);
+      color: #FFFFFF;
+    }
     .player-bar {
       background: rgba(255, 253, 248, 0.96);
       backdrop-filter: blur(16px);
@@ -1536,6 +1703,11 @@
     .ctrl-btn.text-btn.has-item {
       color: var(--text);
     }
+    .ctrl-btn.mode-single {
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-color: rgba(214, 115, 48, 0.32);
+    }
     .modal-mask {
       position: fixed;
       inset: 0;
@@ -1545,25 +1717,42 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       z-index: 999;
     }
     .modal-mask.open { display: flex; }
     .modal {
       background: var(--surface);
-      border-radius: 24px;
+      border-radius: 26px;
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       max-height: 86vh;
       overflow-y: auto;
       padding: 22px;
       box-shadow: var(--shadow-lg);
     }
+    .modal.modal-tabbed {
+      max-width: 640px;
+      max-height: 88vh;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-fixed-top {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+    .modal-fixed-top .modal-header {
+      margin-bottom: 12px;
     }
     .modal-header h2 {
       margin: 0;
@@ -1571,27 +1760,89 @@
       font-weight: 800;
     }
     .modal-close {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
       background: var(--surface-soft);
       color: var(--text);
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    .modal-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .modal-tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(54, 48, 41, 0.08);
+    }
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 22px;
+    }
+    .modal-pane {
+      display: none;
+    }
+    .modal-pane.active {
+      display: block;
+    }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .field label { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .field input, .field select {
+    .field label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .field-val {
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="url"],
+    .field select {
       padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -1599,6 +1850,45 @@
       font-family: inherit;
       background: var(--surface-soft);
       color: var(--text);
+    }
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .seg-row.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .seg-opt {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .seg-opt.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
     }
     .switch-row {
       display: flex;
@@ -1624,13 +1914,6 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-    }
-    .switch-row input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-      cursor: pointer;
     }
     .row {
       display: flex;
@@ -1718,6 +2001,7 @@
       .ctrl-btn { width: 38px; height: 38px; }
       .ctrl-btn.play { width: 46px; height: 46px; }
       .np-hint { display: none; }
+      .timer-stage.fullscreen .fs-exit-btn { padding: 10px 18px; font-size: 16px; min-height: 44px; }
     }
   </style>
 </head>
@@ -1731,7 +2015,7 @@
       <div class="clock" id="clock">00:00</div>
       <div class="top-actions">
         <button class="icon-btn" id="wakeBtn">☀️ 常亮</button>
-        <button class="icon-btn" id="parentBtn">⚙️ 家长</button>
+        <button class="icon-btn" id="parentBtn">⚙️ 设置</button>
       </div>
     </header>
 
@@ -1800,7 +2084,7 @@
           <button class="ctrl-btn" id="nextBtn" aria-label="下一首">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.00 7.40 Q5.00 5.60 6.51 6.58 L13.29 11.02 Q14.80 12.00 13.29 12.98 L6.51 17.42 Q5.00 18.40 5.00 16.60 L5.00 7.40 Z"/><rect x="16.4" y="5.6" width="2.6" height="12.8" rx="1.3"/></svg>
           </button>
-          <button class="ctrl-btn" id="modeBtn" aria-label="切换模式"></button>
+          <button class="ctrl-btn" id="modeBtn" aria-label="切换循环模式" title="单曲循环 / 随机 / 顺序"></button>
         </div>
       </div>
     </footer>
@@ -1868,7 +2152,7 @@
           <div class="lyrics-emoji" id="lyricsEmoji">🎵</div>
           <div class="lyrics-title-wrap">
             <div class="lyrics-title" id="lyricsTitle">未在播放儿歌</div>
-            <div class="lyrics-sub" id="lyricsSub">陪唱歌词面板（给大人看）</div>
+            <div class="lyrics-sub" id="lyricsSub">陪唱歌词面板</div>
           </div>
         </div>
         <div class="row">
@@ -1907,79 +2191,170 @@
   </div>
 
   <div class="modal-mask" id="parentModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>⚙️ 家长设置</h2>
-        <button class="modal-close" id="closeParentX">✕</button>
-      </div>
-      <div class="field">
-        <label>宝宝昵称</label>
-        <input type="text" id="cfgChildName" />
-      </div>
-      <div class="field">
-        <label>中文朗读音色（用于古诗与提醒）</label>
-        <div class="row">
-          <select id="cfgVoiceSelect" style="flex:1;min-width:200px"></select>
-          <button class="pill-btn" id="testPoemVoiceBtn">📜 试听古诗</button>
+    <div class="modal modal-tabbed">
+      <div class="modal-fixed-top">
+        <div class="modal-header">
+          <h2>⚙️ 应用设置</h2>
+          <button class="modal-close" id="closeParentX" aria-label="退出设置">✕</button>
+        </div>
+        <div class="modal-tabs" id="parentTabs">
+          <button class="modal-tab-btn active" data-ptab="general">🔊 常规与语音</button>
+          <button class="modal-tab-btn" data-ptab="study">🎨 界面与学习</button>
+          <button class="modal-tab-btn" data-ptab="cloud">☁️ 云端与备份</button>
         </div>
       </div>
-      <div class="row">
-        <div class="field" style="flex:1">
-          <label>语速 (0.6 - 1.4)</label>
-          <input type="number" step="0.05" min="0.6" max="1.4" id="cfgRate" />
-        </div>
-        <div class="field" style="flex:1">
-          <label>音调 (0.6 - 1.5)</label>
-          <input type="number" step="0.05" min="0.6" max="1.5" id="cfgPitch" />
-        </div>
-      </div>
-      <div class="field">
-        <label>云端 R2 真人音频优先（传好 MP3 即可无缝替换系统语音）</label>
-        <div class="switch-row">
-          <div class="switch-meta">
-            <span class="switch-title">古诗优先播 R2 音频</span>
-            <span class="switch-desc">路径：kid.thker.com/poems/诗名.mp3（未传自动改用朗读）</span>
+
+      <div class="modal-body">
+        <div class="modal-pane active" data-ppane="general">
+          <div class="field">
+            <label>宝宝昵称</label>
+            <input type="text" id="cfgChildName" placeholder="如：啾啾" />
           </div>
-          <input type="checkbox" id="cfgR2Poems" />
-        </div>
-        <div class="switch-row" style="margin-top:8px">
-          <div class="switch-meta">
-            <span class="switch-title">英语优先播 R2 音频</span>
-            <span class="switch-desc">路径：english/words/编号.mp3 与 english/sentences/编号.mp3</span>
+          <div class="field">
+            <label>中文朗读音色（已隐藏粤语，默认美嘉）</label>
+            <div class="row">
+              <select id="cfgVoiceSelect" style="flex:1;min-width:200px"></select>
+              <button class="pill-btn" id="testPoemVoiceBtn">📜 试听古诗</button>
+            </div>
           </div>
-          <input type="checkbox" id="cfgR2English" />
+          <div class="field">
+            <label><span>中文语速</span><span class="field-val" id="cfgRateVal">0.95x</span></label>
+            <div class="range-row">
+              <input type="range" min="0.6" max="1.4" step="0.05" id="cfgRate" />
+              <button class="icon-btn" id="resetRateBtn" type="button">默认</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span>中文音调</span><span class="field-val" id="cfgPitchVal">1.10</span></label>
+            <div class="range-row">
+              <input type="range" min="0.6" max="1.5" step="0.05" id="cfgPitch" />
+              <button class="icon-btn" id="resetPitchBtn" type="button">默认</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>提醒与倒计时音效</label>
+            <div class="row">
+              <button class="pill-btn" id="testChimeBtn">🔔 试听柔和木琴提示音</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="switch-row">
+              <div class="switch-meta">
+                <span class="switch-title">开启设置算术验证锁</span>
+                <span class="switch-desc">当前大人操作为主，默认关闭；需要防误触时再开</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgRequireLock" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-pane" data-ppane="study">
+          <div class="field">
+            <label>倒计时默认样式</label>
+            <div class="seg-row" id="cfgTimerStyleSeg">
+              <button type="button" class="seg-opt" data-val="bar">渐变横条</button>
+              <button type="button" class="seg-opt" data-val="ring">护眼圆环</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>倒计时默认配色</label>
+            <div class="seg-row" id="cfgTimerThemeSeg">
+              <button type="button" class="seg-opt" data-val="day">☀️ 柔光白天</button>
+              <button type="button" class="seg-opt" data-val="night">🌙 暖夜模式</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>倒计时快捷分钟数（逗号分隔）</label>
+            <input type="text" id="cfgCountdownMins" placeholder="如：1, 3, 5, 10, 15" />
+          </div>
+          <div class="field">
+            <label>古诗打开默认视图</label>
+            <div class="seg-row" id="cfgPoemViewSeg">
+              <button type="button" class="seg-opt" data-val="text">📜 看诗文</button>
+              <button type="button" class="seg-opt" data-val="visual">🖼️ 纯图模式</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="switch-row">
+              <div class="switch-meta">
+                <span class="switch-title">古诗默认显示拼音</span>
+                <span class="switch-desc">适合大人陪读或大一点识字时开启</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgPoemPinyin" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label>学英语默认语言模式</label>
+            <div class="seg-row cols-3" id="cfgWordLangSeg">
+              <button type="button" class="seg-opt" data-val="both">中+英</button>
+              <button type="button" class="seg-opt" data-val="zh">中文</button>
+              <button type="button" class="seg-opt" data-val="en">English</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span>英语慢速点读语速</span><span class="field-val" id="cfgEnSlowVal">0.65x</span></label>
+            <div class="range-row">
+              <input type="range" min="0.5" max="0.95" step="0.05" id="cfgEnSlowRate" />
+              <button class="icon-btn" id="resetEnRateBtn" type="button">默认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-pane" data-ppane="cloud">
+          <div class="field">
+            <label>Cloudflare R2 音频域名</label>
+            <input type="url" id="cfgR2Base" placeholder="https://kid.thker.com" />
+          </div>
+          <div class="field">
+            <label>云端 R2 真人音频优先</label>
+            <div class="switch-row">
+              <div class="switch-meta">
+                <span class="switch-title">古诗优先播 R2 音频</span>
+                <span class="switch-desc">路径：poems/诗名.mp3（未传自动回退美嘉朗读）</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgR2Poems" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="switch-row" style="margin-top:8px">
+              <div class="switch-meta">
+                <span class="switch-title">英语优先播 R2 音频</span>
+                <span class="switch-desc">路径：english/words/编号.mp3 与 sentences/编号.mp3</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgR2English" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label>云端资源缓存</label>
+            <div class="row">
+              <button class="pill-btn" id="refreshR2Btn" type="button">🔄 刷新云端音频与歌词缓存</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>配置备份与恢复（含提醒、宝宝最爱与偏好）</label>
+            <div class="row">
+              <button class="pill-btn" id="exportBtn" type="button">导出配置</button>
+              <button class="pill-btn" id="importBtn" type="button">导入配置</button>
+              <button class="pill-btn danger" id="resetBtn" type="button">恢复默认</button>
+              <input type="file" id="importFile" accept=".json" style="display:none" />
+            </div>
+          </div>
         </div>
       </div>
-      <div class="field">
-        <label>提醒提示音试听</label>
-        <div class="row">
-          <button class="pill-btn" id="testChimeBtn">🔔 试听柔和木琴提示音</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>新增定点提醒</label>
-        <div class="row">
-          <input type="time" id="newRemTime" />
-          <input type="text" id="newRemSpeak" placeholder="提醒内容，如：准备刷牙啦" style="flex:1" />
-          <button class="pill-btn primary" id="addRemBtn">添加</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>已有提醒管理</label>
-        <div id="cfgRemList" class="reminder-list"></div>
-      </div>
-      <div class="field">
-        <label>配置备份与恢复（含宝宝最爱歌单）</label>
-        <div class="row">
-          <button class="pill-btn" id="exportBtn">导出配置</button>
-          <button class="pill-btn" id="importBtn">导入配置</button>
-          <button class="pill-btn danger" id="resetBtn">恢复默认</button>
-          <input type="file" id="importFile" accept=".json" style="display:none" />
-        </div>
-      </div>
-      <div class="row" style="margin-top:16px">
-        <button class="pill-btn primary" id="saveParentBtn">保存并关闭</button>
-        <button class="pill-btn" id="closeParentBtn">退出</button>
+
+      <div class="modal-footer">
+        <button class="pill-btn" id="closeParentBtn" type="button">取消</button>
+        <button class="pill-btn primary" id="saveParentBtn" type="button">保存并关闭</button>
       </div>
     </div>
   </div>
@@ -1997,11 +2372,14 @@
       const SVG_PAUSE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="2.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="2.2"/></svg>';
       const SVG_PLAY_LG = `<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="${PLAY_PATH}"/></svg>`;
       const SVG_PAUSE_LG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="2.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="2.2"/></svg>';
+      const SVG_REPEAT_ONE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11.2 10.2 12.5 9.2V15" stroke-width="2.2"/></svg>';
       const SVG_LOOP = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
       const SVG_SHUFFLE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>';
       const SVG_RESET = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
       const SVG_HEART_OUTLINE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
       const SVG_HEART_FILLED = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+      const SVG_HEART_SM_OUTLINE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+      const SVG_HEART_SM_FILLED = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
 
       const WORD_GROUPS = [
         { id: 'all', name: '全部场景', emoji: '✨', triggers: ['单词', '学单词', '读单词', '英语', '学英语', '英文'] },
@@ -2230,9 +2608,11 @@
 
       let activeTab = 'songs';
       let songFilter = 'all';
+      let editingReminders = false;
+      let parentTab = 'general';
       let currentCategory = 'songs';
       let currentIndex = -1;
-      let isRandom = false;
+      let playMode = prefs.playMode || 'single';
       let isPlaying = false;
       let isPoemSpeaking = false;
       let isListening = false;
@@ -2243,6 +2623,11 @@
       let speechToken = 0;
       let speechTimer = null;
       let fxRequestId = 0;
+
+      let voiceSessionId = 0;
+      let voiceSessionHandled = false;
+      let voiceLatestTranscript = '';
+      let voiceInterimTimer = null;
 
       const missingAudioUrls = new Set();
       const lrcCache = new Map();
@@ -2272,6 +2657,11 @@
 
       let lastTriggeredMinute = '';
       let expectedMathAnswer = 0;
+
+      let draftTimerStyle = countdownStyle;
+      let draftTimerTheme = countdownTheme;
+      let draftPoemView = prefs.poemViewMode;
+      let draftWordLang = wordLangMode;
 
       const audio = document.getElementById('audio');
       const fxAudio = document.getElementById('fxAudio');
@@ -2325,12 +2715,23 @@
 
       playBtn.innerHTML = SVG_PLAY;
       lyricsPlayBtn.innerHTML = SVG_PLAY;
-      modeBtn.innerHTML = SVG_LOOP;
       favBtn.innerHTML = SVG_HEART_OUTLINE;
       lyricsFavBtn.innerHTML = SVG_HEART_OUTLINE;
 
+      function escapeAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
       function getR2Base() {
         return (config.r2BaseUrl || 'https://kid.thker.com').replace(/\/+$/, '');
+      }
+
+      function rewriteR2Url(url) {
+        if (!url) return '';
+        const base = getR2Base();
+        const m = url.match(/\/(songs|poems|lyrics|english)\/(.+)$/);
+        if (m) return `${base}/${m[1]}/${m[2]}`;
+        return url;
       }
 
       function loadPrefs() {
@@ -2345,7 +2746,10 @@
             showPinyin: !!p.showPinyin,
             zhVoiceName: typeof p.zhVoiceName === 'string' ? p.zhVoiceName : '',
             preferR2Poems: p.preferR2Poems !== false,
-            preferR2English: !!p.preferR2English
+            preferR2English: !!p.preferR2English,
+            playMode: ['single', 'random', 'order'].includes(p.playMode) ? p.playMode : 'single',
+            requireParentLock: !!p.requireParentLock,
+            enSlowRate: (typeof p.enSlowRate === 'number' && p.enSlowRate >= 0.5 && p.enSlowRate <= 0.95) ? p.enSlowRate : 0.65
           };
         } catch (e) {
           return {
@@ -2357,7 +2761,10 @@
             showPinyin: false,
             zhVoiceName: '',
             preferR2Poems: true,
-            preferR2English: false
+            preferR2English: false,
+            playMode: 'single',
+            requireParentLock: false,
+            enSlowRate: 0.65
           };
         }
       }
@@ -2372,7 +2779,10 @@
           showPinyin: prefs.showPinyin,
           zhVoiceName: prefs.zhVoiceName,
           preferR2Poems: prefs.preferR2Poems,
-          preferR2English: prefs.preferR2English
+          preferR2English: prefs.preferR2English,
+          playMode,
+          requireParentLock: prefs.requireParentLock,
+          enSlowRate: prefs.enSlowRate
         }));
       }
 
@@ -2393,6 +2803,22 @@
         return !!songId && favoriteIds.includes(songId);
       }
 
+      function isCantoneseVoice(v) {
+        const l = (v.lang || '').toLowerCase();
+        const n = (v.name || '').toLowerCase();
+        if (l.includes('hk') || l.startsWith('yue')) return true;
+        if (/cantonese|hong kong|sinji|sin-ji|hiugaai|hiumaan|wanlung|粤|白话|香港|广东/.test(n)) return true;
+        return false;
+      }
+
+      function getMandarinVoices() {
+        refreshVoices();
+        return (availableVoices || []).filter((v) => {
+          const l = (v.lang || '').toLowerCase();
+          return l.startsWith('zh') && !isCantoneseVoice(v);
+        });
+      }
+
       function refreshVoices() {
         if (!('speechSynthesis' in window)) return;
         const list = window.speechSynthesis.getVoices() || [];
@@ -2410,9 +2836,11 @@
         if (!voices.length) return null;
         if (preferredName) {
           const exact = voices.find((v) => v.name === preferredName);
-          if (exact) return exact;
+          if (exact && (langPrefix.toLowerCase() !== 'zh' || !isCantoneseVoice(exact))) return exact;
         }
-        const matched = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(langPrefix.toLowerCase()));
+        const matched = langPrefix.toLowerCase() === 'zh'
+          ? getMandarinVoices()
+          : voices.filter((v) => (v.lang || '').toLowerCase().startsWith(langPrefix.toLowerCase()));
         if (!matched.length) return null;
 
         const scoreVoice = (v) => {
@@ -2420,9 +2848,11 @@
           const l = (v.lang || '').toLowerCase();
           let s = 0;
           if (langPrefix.toLowerCase() === 'zh') {
-            if (l === 'zh-cn' || l === 'zh_cn') s += 40;
+            if (/美嘉|meijia|mei-jia/.test(n)) s += 140;
             if (/premium|enhanced|natural|neural|online/.test(n)) s += 55;
-            if (/tingting|ting-ting|xiaoxiao|xiaoyi|yunxi|yunjian|meijia|mei-jia|siri|google/.test(n)) s += 35;
+            if (/tingting|ting-ting|婷婷|xiaoxiao|xiaoyi|yunxi|yunjian|siri|google/.test(n)) s += 40;
+            if (l === 'zh-tw' || l === 'zh_tw') s += 30;
+            if (l === 'zh-cn' || l === 'zh_cn') s += 28;
             if (/compact|espeak/.test(n)) s -= 30;
           } else {
             if (l === 'en-us' || l === 'en_us') s += 35;
@@ -2557,6 +2987,10 @@
             base.childName = saved.childName || base.childName;
             base.speechRate = saved.speechRate || base.speechRate || 0.95;
             base.speechPitch = saved.speechPitch || base.speechPitch || 1.1;
+            if (saved.r2BaseUrl) base.r2BaseUrl = saved.r2BaseUrl;
+            if (Array.isArray(saved.countdownMinutes) && saved.countdownMinutes.length) {
+              base.countdownMinutes = saved.countdownMinutes;
+            }
             if (Array.isArray(saved.reminders)) base.reminders = saved.reminders;
           }
         } catch (e) {}
@@ -2568,6 +3002,8 @@
           childName: config.childName,
           speechRate: config.speechRate,
           speechPitch: config.speechPitch,
+          r2BaseUrl: config.r2BaseUrl,
+          countdownMinutes: config.countdownMinutes,
           reminders: config.reminders
         }));
       }
@@ -2590,6 +3026,20 @@
           fxAudio.pause();
         } catch (e) {}
         poemCardBox.classList.remove('is-speaking');
+      }
+
+      function syncModeButton() {
+        modeBtn.classList.toggle('mode-single', playMode === 'single');
+        if (playMode === 'single') {
+          modeBtn.innerHTML = SVG_REPEAT_ONE;
+          modeBtn.title = '当前：单曲循环（点此切随机）';
+        } else if (playMode === 'random') {
+          modeBtn.innerHTML = SVG_SHUFFLE;
+          modeBtn.title = '当前：随机播放（点此切顺序）';
+        } else {
+          modeBtn.innerHTML = SVG_LOOP;
+          modeBtn.title = '当前：顺序循环（点此切单曲循环）';
+        }
       }
 
       function syncPlayButtons() {
@@ -2620,21 +3070,26 @@
         }
       }
 
-      function toggleCurrentFavorite() {
-        if (currentCategory !== 'songs' || currentIndex < 0) return;
-        const item = getCategory('songs').items[currentIndex];
-        if (!item) return;
-        const idx = favoriteIds.indexOf(item.id);
+      function toggleSongFavoriteById(songId) {
+        const song = (getCategory('songs').items || []).find((s) => s.id === songId);
+        if (!song) return;
+        const idx = favoriteIds.indexOf(song.id);
         if (idx >= 0) {
           favoriteIds.splice(idx, 1);
-          showToast(`已移出宝宝最爱：${item.title}`);
+          showToast(`已移出宝宝最爱：${song.title}`);
         } else {
-          favoriteIds.push(item.id);
-          showToast(`❤️ 已收藏：${item.title}`);
+          favoriteIds.push(song.id);
+          showToast(`❤️ 已收藏：${song.title}`);
         }
         saveFavorites();
         syncFavButtons();
         if (activeTab === 'songs') renderContent();
+      }
+
+      function toggleCurrentFavorite() {
+        if (currentCategory !== 'songs' || currentIndex < 0) return;
+        const item = getCategory('songs').items[currentIndex];
+        if (item) toggleSongFavoriteById(item.id);
       }
 
       favBtn.addEventListener('click', toggleCurrentFavorite);
@@ -2701,12 +3156,23 @@
         if (!('speechSynthesis' in window)) return;
         stopAllSpeech();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'zh-CN';
         const v = pickBestVoice('zh', prefs.zhVoiceName);
+        u.lang = (v && v.lang) ? v.lang : 'zh-CN';
         if (v) u.voice = v;
-        u.rate = Number(config.speechRate) || 0.92;
-        u.pitch = Number(config.speechPitch) || 1.06;
+        u.rate = Number(config.speechRate) || 0.95;
+        u.pitch = Number(config.speechPitch) || 1.1;
         window.speechSynthesis.speak(u);
+      }
+
+      function previewReminder(rem) {
+        if (!rem || !rem.speak) return;
+        audio.pause();
+        stopAllSpeech();
+        isPlaying = false;
+        syncPlayButtons();
+        const msg = `${config.childName || '啾啾'}，${rem.speak}`;
+        showToast(`🔊 试听：${msg}`);
+        playChime().then(() => speak(msg));
       }
 
       function highlightPoemLine(lineIdx) {
@@ -2757,7 +3223,7 @@
           const seg = queue[stepIdx];
           highlightPoemLine(seg.lineIdx);
           const u = new SpeechSynthesisUtterance(seg.text);
-          u.lang = 'zh-CN';
+          u.lang = (voice && voice.lang) ? voice.lang : 'zh-CN';
           if (voice) u.voice = voice;
           u.rate = seg.rate;
           u.pitch = basePitch;
@@ -2920,7 +3386,7 @@
 
         currentParsedLrc = null;
         if (song.lyrics && song.lyrics.trim()) {
-          lyricsSubEl.textContent = '陪唱歌词（给大人看）';
+          lyricsSubEl.textContent = '陪唱歌词';
           const rawRows = song.lyrics.split(/\r?\n/);
           lyricsBodyEl.innerHTML = rawRows.map((line) => (
             line.trim() ? `<div class="lyric-line">${line.trim()}</div>` : '<div class="lyric-gap"></div>'
@@ -3006,11 +3472,11 @@
         const enVoice = pickBestVoice('en', '');
         const pitch = Number(config.speechPitch) || 1.06;
         const rateZh = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
-        const rateEn = normalSpeed ? 0.92 : 0.65;
+        const rateEn = normalSpeed ? 0.92 : (Number(prefs.enSlowRate) || 0.65);
 
         const makeZh = () => {
           const uz = new SpeechSynthesisUtterance(item.zh);
-          uz.lang = 'zh-CN';
+          uz.lang = (zhVoice && zhVoice.lang) ? zhVoice.lang : 'zh-CN';
           if (zhVoice) uz.voice = zhVoice;
           uz.rate = rateZh;
           uz.pitch = pitch;
@@ -3055,7 +3521,7 @@
       }
 
       function getEnglishR2Url(item, isSentence) {
-        if (item.src) return item.src;
+        if (item.src) return rewriteR2Url(item.src);
         if (!prefs.preferR2English) return '';
         const folder = isSentence ? 'sentences' : 'words';
         return `${getR2Base()}/english/${folder}/${encodeURIComponent(item.id)}.mp3`;
@@ -3075,7 +3541,7 @@
           const playFxEn = () => {
             fxAudio.pause();
             fxAudio.src = encodeURI(r2Url);
-            fxAudio.playbackRate = normalSpeed ? 1.0 : 0.78;
+            fxAudio.playbackRate = normalSpeed ? 1.0 : Math.max(0.65, Number(prefs.enSlowRate) || 0.75);
             fxAudio.load();
             const p = fxAudio.play();
             if (p && typeof p.then === 'function') {
@@ -3089,8 +3555,8 @@
           if (wordLangMode === 'both' && !isSentence && !normalSpeed && 'speechSynthesis' in window) {
             const token = ++speechToken;
             const uz = new SpeechSynthesisUtterance(item.zh);
-            uz.lang = 'zh-CN';
             const zv = pickBestVoice('zh', prefs.zhVoiceName);
+            uz.lang = (zv && zv.lang) ? zv.lang : 'zh-CN';
             if (zv) uz.voice = zv;
             uz.rate = Math.max(0.75, Math.min(1.05, Number(config.speechRate) || 0.9));
             uz.pitch = Number(config.speechPitch) || 1.06;
@@ -3300,7 +3766,7 @@
             renderPoemModal(item);
             poemModal.classList.add('open');
           }
-          const poemUrl = item.src ? encodeURI(item.src) : '';
+          const poemUrl = item.src ? encodeURI(rewriteR2Url(item.src)) : '';
           if (prefs.preferR2Poems && poemUrl && !missingAudioUrls.has(poemUrl)) {
             primeTTS();
             attemptAudioPlay(poemUrl, reqId, false, () => {
@@ -3320,7 +3786,7 @@
 
         if (item.src) {
           stopAllSpeech();
-          attemptAudioPlay(encodeURI(item.src), reqId, false, null);
+          attemptAudioPlay(encodeURI(rewriteR2Url(item.src)), reqId, false, null);
           if (lyricsModal.classList.contains('open')) {
             loadLyricsForCurrentSong();
           }
@@ -3333,13 +3799,23 @@
         renderContent();
       }
 
+      function pickRandomIndex(pool, excludeIdx) {
+        if (!pool.length) return 0;
+        if (pool.length === 1) return pool[0];
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick === excludeIdx) {
+          const pos = pool.indexOf(pick);
+          pick = pool[(pos + 1) % pool.length];
+        }
+        return pick;
+      }
+
       function playNext() {
         if (currentCategory === 'songs') {
           const pool = getActiveSongIndices();
           if (!pool.length) return;
-          if (isRandom) {
-            const pick = pool[Math.floor(Math.random() * pool.length)];
-            playItem('songs', pick);
+          if (playMode === 'random') {
+            playItem('songs', pickRandomIndex(pool, currentIndex));
             return;
           }
           const pos = pool.indexOf(currentIndex);
@@ -3349,8 +3825,9 @@
         }
         const cat = getCategory(currentCategory);
         if (!cat.items.length) return;
-        const nextIdx = isRandom
-          ? Math.floor(Math.random() * cat.items.length)
+        const pool = cat.items.map((_, i) => i);
+        const nextIdx = playMode === 'random'
+          ? pickRandomIndex(pool, currentIndex)
           : (currentIndex + 1) % cat.items.length;
         playItem(currentCategory, nextIdx, poemModal.classList.contains('open'));
       }
@@ -3372,11 +3849,10 @@
 
       audio.addEventListener('ended', () => {
         if (primingAudio || audio.src === SILENT_WAV) return;
-        if (currentCategory === 'poems') {
-          isPlaying = false;
-          highlightPoemLine(-1);
-          syncPlayButtons();
-          if (activeTab === 'poems') renderContent();
+        if (playMode === 'single') {
+          if (currentCategory === 'poems') highlightPoemLine(-1);
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
           return;
         }
         playNext();
@@ -3462,9 +3938,13 @@
       document.getElementById('lyricsPrevBtn').addEventListener('click', playPrev);
 
       modeBtn.addEventListener('click', () => {
-        isRandom = !isRandom;
-        modeBtn.innerHTML = isRandom ? SVG_SHUFFLE : SVG_LOOP;
-        showToast(isRandom ? '随机播放' : '顺序循环');
+        if (playMode === 'single') playMode = 'random';
+        else if (playMode === 'random') playMode = 'order';
+        else playMode = 'single';
+        savePrefs();
+        syncModeButton();
+        const labels = { single: '🔂 单曲循环', random: '🔀 随机播放', order: '🔁 顺序循环' };
+        showToast(labels[playMode]);
       });
 
       function updateStandbyDOM() {
@@ -3612,7 +4092,7 @@
         isListening = listening;
         voiceBtn.classList.toggle('listening', listening);
         voiceBtnText.textContent = listening ? '正在听 (点此停止)' : '语音点播';
-        voiceBtnSub.textContent = listening ? '说完自动停止识别' : '儿歌 · 古诗 · 英语 · 计时';
+        voiceBtnSub.textContent = listening ? '说完自动秒停执行' : '儿歌 · 古诗 · 英语 · 计时';
         if (listening) voiceStatus.textContent = '请说话...';
       }
 
@@ -3674,8 +4154,25 @@
         return best;
       }
 
+      function isStrongVoiceMatch(raw) {
+        const text = (raw || '').toLowerCase().trim();
+        if (!text) return false;
+        if (/暂停|停止|别唱|安静|下一首|换一首|打开歌词|看歌词|宝宝最爱|取消倒计时|停止倒计时|暂停倒计时|继续倒计时/.test(text)) {
+          return true;
+        }
+        if (parseSecondsFromText(text) > 0 && /倒计时|定时|计时/.test(text)) return true;
+        const m = findMediaMatch(text);
+        if (m && m.matchLen >= 2) return true;
+        const s = findSentenceMatch(text);
+        if (s && s.matchLen >= 3) return true;
+        const w = findWordMatch(text);
+        if (w && w.matchLen >= 2) return true;
+        return false;
+      }
+
       function handleVoiceCommand(raw) {
-        const text = raw.toLowerCase().trim();
+        const text = (raw || '').toLowerCase().trim();
+        if (!text) return;
         voiceStatus.textContent = `听到：${raw}`;
         if (/打开歌词|看歌词|歌词/.test(text)) {
           openLyricsModal();
@@ -3846,26 +4343,67 @@
         showToast(`没找到“${raw}”`);
       }
 
+      function finalizeVoiceSession(sid, transcript) {
+        if (sid !== voiceSessionId || voiceSessionHandled) return;
+        const cleaned = (transcript || '').trim();
+        if (!cleaned) return;
+        voiceSessionHandled = true;
+        clearTimeout(voiceInterimTimer);
+        try {
+          recognition && recognition.stop();
+        } catch (err) {}
+        setVoiceUI(false);
+        setTimeout(() => handleVoiceCommand(cleaned), 220);
+      }
+
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       let recognition = null;
       if (SpeechRec) {
         recognition = new SpeechRec();
         recognition.lang = 'zh-CN';
         recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.onstart = () => setVoiceUI(true);
-        recognition.onend = () => setVoiceUI(false);
+        recognition.interimResults = true;
+        recognition.onstart = () => {
+          voiceSessionHandled = false;
+          voiceLatestTranscript = '';
+          clearTimeout(voiceInterimTimer);
+          setVoiceUI(true);
+        };
         recognition.onresult = (e) => {
-          const transcript = e.results[0][0].transcript;
-          try {
-            recognition.stop();
-          } catch (err) {}
+          const sid = voiceSessionId;
+          let combined = '';
+          let hasFinal = false;
+          for (let i = 0; i < e.results.length; i++) {
+            combined += e.results[i][0].transcript;
+            if (e.results[i].isFinal) hasFinal = true;
+          }
+          combined = combined.trim();
+          if (!combined) return;
+          voiceLatestTranscript = combined;
+          voiceStatus.textContent = `听到：${combined}`;
+          clearTimeout(voiceInterimTimer);
+          if (hasFinal) {
+            finalizeVoiceSession(sid, combined);
+            return;
+          }
+          const delay = isStrongVoiceMatch(combined) ? 420 : 950;
+          voiceInterimTimer = setTimeout(() => {
+            finalizeVoiceSession(sid, voiceLatestTranscript);
+          }, delay);
+        };
+        recognition.onend = () => {
+          const sid = voiceSessionId;
+          clearTimeout(voiceInterimTimer);
+          if (voiceLatestTranscript && !voiceSessionHandled) {
+            finalizeVoiceSession(sid, voiceLatestTranscript);
+            return;
+          }
           setVoiceUI(false);
-          setTimeout(() => handleVoiceCommand(transcript), 260);
         };
         recognition.onerror = (e) => {
+          clearTimeout(voiceInterimTimer);
           setVoiceUI(false);
-          if (e.error !== 'aborted') {
+          if (e.error !== 'aborted' && !voiceSessionHandled) {
             voiceStatus.textContent = '没听清，再点一次';
           }
         };
@@ -3877,6 +4415,12 @@
           return;
         }
         if (isListening) {
+          clearTimeout(voiceInterimTimer);
+          if (voiceLatestTranscript && !voiceSessionHandled) {
+            finalizeVoiceSession(voiceSessionId, voiceLatestTranscript);
+            return;
+          }
+          voiceSessionHandled = true;
           try {
             recognition.stop();
           } catch (e) {}
@@ -3884,6 +4428,9 @@
           voiceStatus.textContent = '已停止聆听';
           return;
         }
+        voiceSessionId++;
+        voiceSessionHandled = false;
+        voiceLatestTranscript = '';
         primeAudioForVoice();
         try {
           recognition.start();
@@ -3924,6 +4471,7 @@
         btn.addEventListener('click', () => {
           activeTab = btn.dataset.tab;
           countdownFullscreen = false;
+          editingReminders = false;
           closeWordSpotlight();
           closePoemModal();
           closeLyricsModal();
@@ -3953,8 +4501,10 @@
             ${visibleList.length ? `
               <div class="grid">${visibleList.map(({ item, idx }) => {
                 const active = currentCategory === 'songs' && currentIndex === idx;
+                const fav = isFavSong(item.id);
                 return `
                   <div class="card ${active ? 'playing' : ''}" data-idx="${idx}">
+                    <button class="card-fav-btn ${fav ? 'is-fav' : ''}" data-cfav="${item.id}" aria-label="收藏">${fav ? SVG_HEART_SM_FILLED : SVG_HEART_SM_OUTLINE}</button>
                     ${active && isPlaying ? '<div class="playing-bars"><span></span><span></span><span></span></div>' : ''}
                     <div class="card-emoji">${item.emoji || '🎵'}</div>
                     <div class="card-title">${item.title}</div>
@@ -3965,7 +4515,7 @@
               <div class="empty-state">
                 <div class="empty-ico">❤️</div>
                 <div class="empty-title">还没有收藏宝宝最爱的儿歌</div>
-                <div class="empty-desc">先切回「全部儿歌」播放喜欢的歌，大人点击底部播放栏的小爱心就能加入常听列表，卡片区不放收藏键防止宝宝误触。</div>
+                <div class="empty-desc">在「全部儿歌」里点击任意卡片左上角的小爱心，或者播放时点击底部小爱心即可加入常听列表。</div>
                 <button class="pill-btn primary" id="goAllSongsBtn">去看看全部儿歌</button>
               </div>
             `}
@@ -3983,6 +4533,12 @@
               renderContent();
             });
           }
+          contentEl.querySelectorAll('[data-cfav]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleSongFavoriteById(btn.dataset.cfav);
+            });
+          });
           contentEl.querySelectorAll('.card').forEach((el) => {
             el.addEventListener('click', () => playItem('songs', Number(el.dataset.idx)));
           });
@@ -4101,11 +4657,12 @@
             });
           }
         } else if (activeTab === 'countdown') {
-          const presets = config.countdownMinutes || [1, 3, 5, 10, 15];
+          const presets = (Array.isArray(config.countdownMinutes) && config.countdownMinutes.length) ? config.countdownMinutes : [1, 3, 5, 10, 15];
           const themeClass = countdownTheme === 'night' ? 'theme-night' : 'theme-day';
           const themeLabel = countdownTheme === 'night' ? '☀️ 柔光白天' : '🌙 暖夜模式';
           const ringGradId = countdownTheme === 'night' ? 'ringGradNight' : 'ringGradDay';
           const knobFill = countdownTheme === 'night' ? '#F2DFBD' : '#E28543';
+          const fsBtnHtml = `<button class="glass-chip ${countdownFullscreen ? 'fs-exit-btn' : ''}" id="sbFsBtn">${countdownFullscreen ? '✕ 退出全屏' : '⛶ 全屏'}</button>`;
           if (countdownStyle === 'bar') {
             contentEl.innerHTML = `
               <div class="timer-stage mode-bar ${themeClass} ${countdownFullscreen ? 'fullscreen' : ''} ${countdownRunning ? 'running' : ''} ${countdownFinished ? 'finished' : ''}" id="sbWrap">
@@ -4117,7 +4674,7 @@
                   <div class="timer-top-actions">
                     <button class="glass-chip" id="sbThemeBtn">${themeLabel}</button>
                     <button class="glass-chip" id="sbStyleBtn">🔄 圆环样式</button>
-                    <button class="glass-chip" id="sbFsBtn">${countdownFullscreen ? '退出全屏' : '⛶ 全屏'}</button>
+                    ${fsBtnHtml}
                   </div>
                 </div>
                 <div class="bar-center">
@@ -4149,7 +4706,7 @@
                   <div class="timer-top-actions">
                     <button class="glass-chip" id="sbThemeBtn">${themeLabel}</button>
                     <button class="glass-chip" id="sbStyleBtn">🔄 渐变横条</button>
-                    <button class="glass-chip" id="sbFsBtn">${countdownFullscreen ? '退出全屏' : '⛶ 全屏'}</button>
+                    ${fsBtnHtml}
                   </div>
                 </div>
                 <div class="ring-body">
@@ -4212,30 +4769,178 @@
           updateStandbyDOM();
         } else if (activeTab === 'reminders') {
           const list = config.reminders || [];
+          const enabledCount = list.filter((r) => r.enabled).length;
           contentEl.innerHTML = `
             <div class="section-head">
-              <h2 class="section-title">⏰ 按时提醒</h2>
-              <span class="section-badge">${list.filter((r) => r.enabled).length} 项开启</span>
+              <div class="row">
+                <h2 class="section-title">⏰ 按时提醒</h2>
+                <span class="section-badge">${enabledCount} 项开启</span>
+              </div>
+              <button class="pill-btn ${editingReminders ? 'success' : 'primary'}" id="toggleRemEditBtn">${editingReminders ? '✓ 完成编辑' : '✏️ 编辑'}</button>
             </div>
             <div class="panel">
-              <div class="reminder-list">
-                ${list.map((r) => `
-                  <div class="reminder-item">
-                    <div class="reminder-time">${r.time}</div>
-                    <div class="reminder-text">${r.speak}</div>
-                    <div>${r.enabled ? '🟢 开启' : '⚪ 关闭'}</div>
+              ${editingReminders ? `
+                <div class="rem-add-card">
+                  <div class="rem-add-title">+ 新增定点提醒</div>
+                  <div class="rem-add-row">
+                    <input type="time" class="rem-time-input" id="remNewTime" value="08:00" />
+                    <input type="text" class="rem-text-input" id="remNewSpeak" placeholder="提醒内容，如：准备刷牙啦" />
+                    <button class="pill-btn primary" id="remAddBtn">添加</button>
                   </div>
-                `).join('')}
+                </div>
+              ` : ''}
+              <div class="reminder-list">
+                ${list.length ? list.map((r, i) => (
+                  editingReminders ? `
+                    <div class="reminder-item ${r.enabled ? '' : 'disabled'}">
+                      <input type="time" class="rem-time-input" data-rtime="${i}" value="${escapeAttr(r.time || '08:00')}" />
+                      <input type="text" class="rem-text-input" data-rspeak="${i}" value="${escapeAttr(r.speak)}" />
+                      <div class="rem-actions">
+                        <button class="icon-btn" data-rtest="${i}">🔊 试听</button>
+                        <label class="toggle-switch" title="开启/关闭">
+                          <input type="checkbox" data-rtoggle="${i}" ${r.enabled ? 'checked' : ''} />
+                          <span class="toggle-track"></span>
+                        </label>
+                        <button class="icon-btn danger-outline" data-rdel="${i}">删除</button>
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="reminder-item ${r.enabled ? '' : 'disabled'}">
+                      <div class="reminder-time">${r.time}</div>
+                      <div class="reminder-text">${r.speak}</div>
+                      <div class="rem-actions">
+                        <button class="icon-btn" data-rtest="${i}">🔊 试听</button>
+                        <label class="toggle-switch" title="开启/关闭">
+                          <input type="checkbox" data-rtoggle="${i}" ${r.enabled ? 'checked' : ''} />
+                          <span class="toggle-track"></span>
+                        </label>
+                      </div>
+                    </div>
+                  `
+                )).join('') : '<div class="empty-desc" style="text-align:center;padding:24px 0">暂无提醒，点击右上角「✏️ 编辑」即可新增。</div>'}
               </div>
             </div>
           `;
+
+          document.getElementById('toggleRemEditBtn').addEventListener('click', () => {
+            editingReminders = !editingReminders;
+            if (!editingReminders) {
+              saveUserOverrides();
+              showToast('提醒已保存');
+            }
+            renderContent();
+          });
+
+          contentEl.querySelectorAll('[data-rtest]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.dataset.rtest);
+              previewReminder(config.reminders[i]);
+            });
+          });
+
+          contentEl.querySelectorAll('[data-rtoggle]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+              const i = Number(cb.dataset.rtoggle);
+              config.reminders[i].enabled = cb.checked;
+              saveUserOverrides();
+              renderContent();
+            });
+          });
+
+          if (editingReminders) {
+            const addBtn = document.getElementById('remAddBtn');
+            if (addBtn) {
+              addBtn.addEventListener('click', () => {
+                const t = document.getElementById('remNewTime').value || '08:00';
+                const s = document.getElementById('remNewSpeak').value.trim();
+                if (!s) {
+                  showToast('请先输入提醒文案');
+                  return;
+                }
+                config.reminders.push({ id: 'r_' + Date.now(), time: t, speak: s, repeat: 'daily', enabled: true, src: '' });
+                config.reminders.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+                saveUserOverrides();
+                showToast('已新增提醒');
+                renderContent();
+              });
+            }
+            contentEl.querySelectorAll('[data-rtime]').forEach((inp) => {
+              inp.addEventListener('change', () => {
+                const i = Number(inp.dataset.rtime);
+                if (inp.value) {
+                  config.reminders[i].time = inp.value;
+                  saveUserOverrides();
+                }
+              });
+            });
+            contentEl.querySelectorAll('[data-rspeak]').forEach((inp) => {
+              inp.addEventListener('change', () => {
+                const i = Number(inp.dataset.rspeak);
+                const val = inp.value.trim();
+                if (val) {
+                  config.reminders[i].speak = val;
+                  saveUserOverrides();
+                }
+              });
+            });
+            contentEl.querySelectorAll('[data-rdel]').forEach((b) => {
+              b.addEventListener('click', () => {
+                const i = Number(b.dataset.rdel);
+                config.reminders.splice(i, 1);
+                saveUserOverrides();
+                showToast('已删除提醒');
+                renderContent();
+              });
+            });
+          }
         }
       }
 
       const lockModal = document.getElementById('lockModal');
       const parentModal = document.getElementById('parentModal');
 
+      function setParentTab(tabId) {
+        parentTab = tabId;
+        document.querySelectorAll('#parentTabs .modal-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.ptab === tabId);
+        });
+        document.querySelectorAll('#parentModal .modal-pane').forEach((p) => {
+          p.classList.toggle('active', p.dataset.ppane === tabId);
+        });
+      }
+
+      document.querySelectorAll('#parentTabs .modal-tab-btn').forEach((b) => {
+        b.addEventListener('click', () => setParentTab(b.dataset.ptab));
+      });
+
+      function bindSegGroup(containerId, getter, setter) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const sync = () => {
+          const cur = getter();
+          box.querySelectorAll('.seg-opt').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.val === cur);
+          });
+        };
+        box.querySelectorAll('.seg-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setter(btn.dataset.val);
+            sync();
+          });
+        });
+        return sync;
+      }
+
+      const syncTimerStyleSeg = bindSegGroup('cfgTimerStyleSeg', () => draftTimerStyle, (v) => { draftTimerStyle = v; });
+      const syncTimerThemeSeg = bindSegGroup('cfgTimerThemeSeg', () => draftTimerTheme, (v) => { draftTimerTheme = v; });
+      const syncPoemViewSeg = bindSegGroup('cfgPoemViewSeg', () => draftPoemView, (v) => { draftPoemView = v; });
+      const syncWordLangSeg = bindSegGroup('cfgWordLangSeg', () => draftWordLang, (v) => { draftWordLang = v; });
+
       document.getElementById('parentBtn').addEventListener('click', () => {
+        if (!prefs.requireParentLock) {
+          openParentModal();
+          return;
+        }
         const a = Math.floor(Math.random() * 6) + 3;
         const b = Math.floor(Math.random() * 6) + 3;
         expectedMathAnswer = a * b;
@@ -4256,50 +4961,73 @@
       });
 
       function populateVoiceSelect() {
-        refreshVoices();
         const sel = document.getElementById('cfgVoiceSelect');
-        const zhVoices = (availableVoices || []).filter((v) => (v.lang || '').toLowerCase().startsWith('zh'));
-        const opts = ['<option value="">自动优选自然中文人声</option>'];
+        const zhVoices = getMandarinVoices();
+        const bestAuto = pickBestVoice('zh', '');
+        const autoLabel = bestAuto ? `默认推荐（${bestAuto.name}）` : '默认推荐（优先美嘉）';
+        const opts = [`<option value="">${escapeAttr(autoLabel)}</option>`];
         zhVoices.forEach((v) => {
           const selected = v.name === prefs.zhVoiceName ? ' selected' : '';
-          opts.push(`<option value="${v.name.replace(/"/g, '&quot;')}"${selected}>${v.name} (${v.lang})</option>`);
+          opts.push(`<option value="${escapeAttr(v.name)}"${selected}>${escapeAttr(v.name)} (${escapeAttr(v.lang)})</option>`);
         });
         sel.innerHTML = opts.join('');
       }
 
-      function renderParentReminders() {
-        const el = document.getElementById('cfgRemList');
-        el.innerHTML = (config.reminders || []).map((r, i) => `
-          <div class="reminder-item">
-            <div class="reminder-time">${r.time}</div>
-            <div class="reminder-text">${r.speak}</div>
-            <button class="icon-btn" data-toggle="${i}">${r.enabled ? '关闭' : '开启'}</button>
-            <button class="icon-btn" data-del="${i}">删除</button>
-          </div>
-        `).join('');
-        el.querySelectorAll('[data-toggle]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const i = Number(b.dataset.toggle);
-            config.reminders[i].enabled = !config.reminders[i].enabled;
-            renderParentReminders();
-          });
-        });
-        el.querySelectorAll('[data-del]').forEach((b) => {
-          b.addEventListener('click', () => {
-            config.reminders.splice(Number(b.dataset.del), 1);
-            renderParentReminders();
-          });
-        });
+      const cfgRateInp = document.getElementById('cfgRate');
+      const cfgPitchInp = document.getElementById('cfgPitch');
+      const cfgEnSlowInp = document.getElementById('cfgEnSlowRate');
+      const cfgRateVal = document.getElementById('cfgRateVal');
+      const cfgPitchVal = document.getElementById('cfgPitchVal');
+      const cfgEnSlowVal = document.getElementById('cfgEnSlowVal');
+
+      function updateRangeLabels() {
+        cfgRateVal.textContent = `${Number(cfgRateInp.value).toFixed(2)}x`;
+        cfgPitchVal.textContent = Number(cfgPitchInp.value).toFixed(2);
+        cfgEnSlowVal.textContent = `${Number(cfgEnSlowInp.value).toFixed(2)}x`;
       }
+
+      cfgRateInp.addEventListener('input', updateRangeLabels);
+      cfgPitchInp.addEventListener('input', updateRangeLabels);
+      cfgEnSlowInp.addEventListener('input', updateRangeLabels);
+
+      document.getElementById('resetRateBtn').addEventListener('click', () => {
+        cfgRateInp.value = 0.95;
+        updateRangeLabels();
+      });
+      document.getElementById('resetPitchBtn').addEventListener('click', () => {
+        cfgPitchInp.value = 1.1;
+        updateRangeLabels();
+      });
+      document.getElementById('resetEnRateBtn').addEventListener('click', () => {
+        cfgEnSlowInp.value = 0.65;
+        updateRangeLabels();
+      });
 
       function openParentModal() {
         document.getElementById('cfgChildName').value = config.childName || '';
-        document.getElementById('cfgRate').value = config.speechRate || 0.95;
-        document.getElementById('cfgPitch').value = config.speechPitch || 1.1;
+        cfgRateInp.value = config.speechRate || 0.95;
+        cfgPitchInp.value = config.speechPitch || 1.1;
+        cfgEnSlowInp.value = prefs.enSlowRate || 0.65;
+        updateRangeLabels();
+
+        document.getElementById('cfgRequireLock').checked = !!prefs.requireParentLock;
+        document.getElementById('cfgPoemPinyin').checked = !!prefs.showPinyin;
+        document.getElementById('cfgR2Base').value = getR2Base();
         document.getElementById('cfgR2Poems').checked = !!prefs.preferR2Poems;
         document.getElementById('cfgR2English').checked = !!prefs.preferR2English;
+        document.getElementById('cfgCountdownMins').value = (config.countdownMinutes || [1, 3, 5, 10, 15]).join(', ');
+
+        draftTimerStyle = countdownStyle;
+        draftTimerTheme = countdownTheme;
+        draftPoemView = prefs.poemViewMode;
+        draftWordLang = wordLangMode;
+        syncTimerStyleSeg();
+        syncTimerThemeSeg();
+        syncPoemViewSeg();
+        syncWordLangSeg();
+
         populateVoiceSelect();
-        renderParentReminders();
+        setParentTab('general');
         parentModal.classList.add('open');
       }
 
@@ -4309,8 +5037,8 @@
         const prevRate = config.speechRate;
         const prevPitch = config.speechPitch;
         prefs.zhVoiceName = document.getElementById('cfgVoiceSelect').value;
-        config.speechRate = Number(document.getElementById('cfgRate').value) || 0.92;
-        config.speechPitch = Number(document.getElementById('cfgPitch').value) || 1.06;
+        config.speechRate = Number(cfgRateInp.value) || 0.95;
+        config.speechPitch = Number(cfgPitchInp.value) || 1.1;
         const sample = getCategory('poems').items[0] || {
           title: '静夜思',
           dynasty: '唐',
@@ -4323,22 +5051,36 @@
         config.speechPitch = prevPitch;
       });
 
-      document.getElementById('addRemBtn').addEventListener('click', () => {
-        const t = document.getElementById('newRemTime').value;
-        const s = document.getElementById('newRemSpeak').value.trim();
-        if (!t || !s) return;
-        config.reminders.push({ id: 'r_' + Date.now(), time: t, speak: s, repeat: 'daily', enabled: true, src: '' });
-        document.getElementById('newRemSpeak').value = '';
-        renderParentReminders();
+      document.getElementById('refreshR2Btn').addEventListener('click', () => {
+        missingAudioUrls.clear();
+        lrcCache.clear();
+        showToast('已刷新云端音频与歌词缓存');
       });
 
       document.getElementById('saveParentBtn').addEventListener('click', () => {
         config.childName = document.getElementById('cfgChildName').value.trim() || '啾啾';
-        config.speechRate = Number(document.getElementById('cfgRate').value) || 0.95;
-        config.speechPitch = Number(document.getElementById('cfgPitch').value) || 1.1;
+        config.speechRate = Number(cfgRateInp.value) || 0.95;
+        config.speechPitch = Number(cfgPitchInp.value) || 1.1;
+
+        const r2Raw = document.getElementById('cfgR2Base').value.trim();
+        if (r2Raw) config.r2BaseUrl = r2Raw.replace(/\/+$/, '');
+
+        const minsRaw = document.getElementById('cfgCountdownMins').value;
+        const parsedMins = minsRaw.split(/[,，\s]+/).map((n) => Number(n)).filter((n) => isFinite(n) && n > 0 && n <= 180);
+        if (parsedMins.length) config.countdownMinutes = [...new Set(parsedMins)];
+
         prefs.zhVoiceName = document.getElementById('cfgVoiceSelect').value;
+        prefs.requireParentLock = document.getElementById('cfgRequireLock').checked;
+        prefs.showPinyin = document.getElementById('cfgPoemPinyin').checked;
         prefs.preferR2Poems = document.getElementById('cfgR2Poems').checked;
         prefs.preferR2English = document.getElementById('cfgR2English').checked;
+        prefs.enSlowRate = Number(cfgEnSlowInp.value) || 0.65;
+        prefs.poemViewMode = draftPoemView;
+
+        countdownStyle = draftTimerStyle;
+        countdownTheme = draftTimerTheme;
+        wordLangMode = draftWordLang;
+
         missingAudioUrls.clear();
         saveUserOverrides();
         savePrefs();
@@ -4355,6 +5097,8 @@
           childName: config.childName,
           speechRate: config.speechRate,
           speechPitch: config.speechPitch,
+          r2BaseUrl: config.r2BaseUrl,
+          countdownMinutes: config.countdownMinutes,
           reminders: config.reminders,
           favorites: favoriteIds,
           prefs: {
@@ -4366,7 +5110,10 @@
             showPinyin: prefs.showPinyin,
             zhVoiceName: prefs.zhVoiceName,
             preferR2Poems: prefs.preferR2Poems,
-            preferR2English: prefs.preferR2English
+            preferR2English: prefs.preferR2English,
+            playMode,
+            requireParentLock: prefs.requireParentLock,
+            enSlowRate: prefs.enSlowRate
           }
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -4387,6 +5134,10 @@
             if (imported.childName) config.childName = imported.childName;
             if (imported.speechRate) config.speechRate = imported.speechRate;
             if (imported.speechPitch) config.speechPitch = imported.speechPitch;
+            if (imported.r2BaseUrl) config.r2BaseUrl = imported.r2BaseUrl;
+            if (Array.isArray(imported.countdownMinutes) && imported.countdownMinutes.length) {
+              config.countdownMinutes = imported.countdownMinutes;
+            }
             if (Array.isArray(imported.reminders)) config.reminders = imported.reminders;
             if (Array.isArray(imported.favorites)) {
               favoriteIds = imported.favorites;
@@ -4398,10 +5149,12 @@
               countdownTheme = prefs.countdownTheme || 'day';
               wordLangMode = prefs.wordLangMode || 'both';
               wordSubTab = prefs.wordSubTab || 'words';
+              playMode = ['single', 'random', 'order'].includes(prefs.playMode) ? prefs.playMode : 'single';
               savePrefs();
             }
             saveUserOverrides();
             openParentModal();
+            syncModeButton();
             syncFavButtons();
             renderContent();
             showToast('导入成功');
@@ -4423,7 +5176,9 @@
         countdownTheme = prefs.countdownTheme;
         wordLangMode = prefs.wordLangMode;
         wordSubTab = prefs.wordSubTab;
+        playMode = prefs.playMode;
         openParentModal();
+        syncModeButton();
         syncFavButtons();
         renderContent();
         showToast('已恢复默认配置');
@@ -4451,6 +5206,7 @@
 
       setInterval(tick, 1000);
       tick();
+      syncModeButton();
       syncFavButtons();
       renderContent();
 
