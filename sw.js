@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kid-hub-v3';
+const CACHE_NAME = 'kid-hub-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -33,6 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (
     url.origin !== self.location.origin ||
     url.hostname === 'kid.thker.com' ||
+    url.hostname === 'ai.thker.com' ||
     url.pathname.endsWith('.mp3') ||
     event.request.headers.has('range')
   ) {
