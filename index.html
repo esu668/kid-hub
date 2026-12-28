@@ -1938,36 +1938,24 @@
       z-index: 1000;
     }
     .toast.show { opacity: 1; }
-    .voice-mode-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      background: var(--surface-soft);
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .voice-mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 9px;
-      padding: 6px 4px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-      white-space: nowrap;
-    }
-    .voice-mode-btn.active {
-      background: var(--surface);
-      color: var(--accent-dark);
-      box-shadow: 0 2px 6px rgba(54, 48, 41, 0.08);
-    }
     .voice-btn.thinking {
       background: linear-gradient(135deg, #E2A343, #C67328);
       box-shadow: 0 6px 20px rgba(198, 115, 40, 0.34);
     }
+    .ai-test-result {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+    .ai-test-result.show { display: block; }
     .ai-card-box {
       width: 100%;
       max-width: 580px;
@@ -2074,13 +2062,6 @@
       }
       .voice-btn .v-icon { width: 22px; height: 22px; }
       .voice-btn .v-sub { display: none; }
-      .voice-box {
-        gap: 6px;
-      }
-      .voice-mode-btn {
-        padding: 5px 4px;
-        font-size: 12px;
-      }
       .voice-status { display: block; font-size: 11px; }
       .ai-card-box { padding: 20px 18px 22px; border-radius: 26px; }
       .ai-card-a { font-size: 20px; padding: 14px 16px; }
@@ -2153,10 +2134,6 @@
           </button>
         </div>
         <div class="voice-box">
-          <div class="voice-mode-row" id="voiceModeRow">
-            <button type="button" class="voice-mode-btn active" data-vmode="fast">⚡ 极速</button>
-            <button type="button" class="voice-mode-btn" data-vmode="baby">👶 奶音</button>
-          </div>
           <button class="voice-btn" id="voiceBtn">
             <span class="v-icon">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
@@ -2464,11 +2441,11 @@
             </div>
           </div>
           <div class="field">
-            <label>AI 语音大脑与奶音识别</label>
+            <label>AI 语音大脑与识别引擎</label>
             <div class="switch-row">
               <div class="switch-meta">
                 <span class="switch-title">开启 AI 语义兜底与百科问答</span>
-                <span class="switch-desc">本地未命中指令时，自动交由国内免费模型理解或回答</span>
+                <span class="switch-desc">本地未命中指令或宝宝提问时，自动交由国内免费模型理解回答</span>
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="cfgAiEnabled" />
@@ -2477,18 +2454,19 @@
             </div>
           </div>
           <div class="field">
-            <label>默认语音模式</label>
+            <label>统一语音按钮底层识别方式（主界面仅保留单个按钮）</label>
             <div class="seg-row" id="cfgVoiceModeSeg">
-              <button type="button" class="seg-opt" data-val="fast">⚡ 极速模式</button>
-              <button type="button" class="seg-opt" data-val="baby">👶 奶音增强</button>
+              <button type="button" class="seg-opt" data-val="fast">⚡ 系统听写 + AI大脑</button>
+              <button type="button" class="seg-opt" data-val="baby">☁️ 云端奶音 + AI大脑</button>
             </div>
           </div>
           <div class="field">
             <label>AI 中转域名（Cloudflare Worker）</label>
             <div class="row">
               <input type="url" id="cfgAiBase" placeholder="https://ai.thker.com" style="flex:1;min-width:180px" />
-              <button class="pill-btn" id="testAiBtn" type="button">🔌 测试连接</button>
+              <button class="pill-btn" id="testAiBtn" type="button">🔌 全面自检</button>
             </div>
+            <div class="ai-test-result" id="aiTestResult"></div>
           </div>
           <div class="field">
             <label>AI 访问口令（ACCESS_TOKEN，未设置请留空）</label>
@@ -2802,6 +2780,7 @@
       let babyRecChunks = [];
       let babyRecSampleRate = 48000;
       let babyRecHasSpeech = false;
+      let babyRecMaxPeak = 0;
       let babyRecLastVoiceAt = 0;
       let babyRecStartAt = 0;
 
@@ -2889,12 +2868,12 @@
       const lyricsBodyEl = document.getElementById('lyricsBody');
       const lyricsFavBtn = document.getElementById('lyricsFavBtn');
       const lyricsPlayBtn = document.getElementById('lyricsPlayBtn');
-      const voiceModeRow = document.getElementById('voiceModeRow');
       const aiModal = document.getElementById('aiModal');
       const aiCardBox = document.getElementById('aiCardBox');
       const aiAvatarEl = document.getElementById('aiAvatar');
       const aiQuestionEl = document.getElementById('aiQuestionText');
       const aiAnswerEl = document.getElementById('aiAnswerText');
+      const aiTestResultEl = document.getElementById('aiTestResult');
 
       playBtn.innerHTML = SVG_PLAY;
       lyricsPlayBtn.innerHTML = SVG_PLAY;
@@ -4294,29 +4273,11 @@
       }
 
       function syncVoiceModeUI() {
-        if (voiceModeRow) {
-          voiceModeRow.querySelectorAll('[data-vmode]').forEach((btn) => {
-            btn.classList.toggle('active', btn.dataset.vmode === voiceMode);
-          });
-        }
         if (!isListening && !isAiThinking) {
-          voiceBtnSub.textContent = voiceMode === 'baby'
-            ? '奶音增强 · 精准听懂宝宝'
-            : '儿歌 · 古诗 · 英语 · AI问答';
+          voiceBtnSub.textContent = prefs.aiEnabled !== false
+            ? '儿歌 · 古诗 · 英语 · AI问答'
+            : '儿歌 · 古诗 · 英语 · 计时';
         }
-      }
-
-      if (voiceModeRow) {
-        voiceModeRow.querySelectorAll('[data-vmode]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (isListening || babyRecActive) return;
-            voiceMode = btn.dataset.vmode === 'baby' ? 'baby' : 'fast';
-            prefs.voiceMode = voiceMode;
-            savePrefs();
-            syncVoiceModeUI();
-            voiceStatus.textContent = voiceMode === 'baby' ? '已切到奶音增强' : '已切到极速模式';
-          });
-        });
       }
 
       function setVoiceUI(listening, thinkingLabel) {
@@ -4325,9 +4286,9 @@
         voiceBtn.classList.toggle('listening', isListening);
         voiceBtn.classList.toggle('thinking', !isListening && isAiThinking);
         if (isListening) {
-          voiceBtnText.textContent = voiceMode === 'baby' ? '听宝宝说 (点此说完)' : '正在听 (点此停止)';
-          voiceBtnSub.textContent = voiceMode === 'baby' ? '说完停1秒自动识别' : '说完自动秒停执行';
-          voiceStatus.textContent = voiceMode === 'baby' ? '请让宝宝说话…' : '请说话...';
+          voiceBtnText.textContent = voiceMode === 'baby' ? '正在听 (点此说完)' : '正在听 (点此停止)';
+          voiceBtnSub.textContent = voiceMode === 'baby' ? '说完停1秒自动识别' : '说完自动执行';
+          voiceStatus.textContent = '请说话...';
         } else if (isAiThinking) {
           voiceBtnText.textContent = thinkingLabel;
           voiceBtnSub.textContent = '请稍等一下哦';
@@ -4467,7 +4428,8 @@
       function isStrongVoiceMatch(raw) {
         const text = (raw || '').toLowerCase().replace(/[。！？，,.!?]+$/g, '').trim();
         if (!text) return false;
-        if (/暂停|停止|别唱|安静|下一首|换一首|打开歌词|看歌词|宝宝最爱|取消倒计时|停止倒计时|暂停倒计时|继续倒计时/.test(text)) {
+        if (/为什么|怎么|什么是|是谁|哪里|吗$|呢$|啥|干嘛|讲个|讲一个/.test(text)) return false;
+        if (/暂停|停止|别唱|安静|下一首|换一首|上一首|打开歌词|看歌词|宝宝最爱|取消倒计时|停止倒计时|暂停倒计时|继续倒计时/.test(text)) {
           return true;
         }
         if (parseSecondsFromText(text) > 0 && /倒计时|定时|计时/.test(text)) return true;
@@ -4668,8 +4630,9 @@
           }
           const data = await res.json();
           if (!res.ok || !data || !data.ok) {
-            voiceStatus.textContent = 'AI 暂时开小差了';
-            showToast('AI 暂时连不上，请稍后再试');
+            const errMsg = (data && (data.detail || data.error)) ? String(data.detail || data.error).slice(0, 48) : `HTTP ${res.status}`;
+            voiceStatus.textContent = `AI 报错：${errMsg}`;
+            showToast(`AI 回答失败：${errMsg}`);
             return;
           }
           voiceStatus.textContent = `已回答：${rawText}`;
@@ -4943,6 +4906,16 @@
         return new Blob([buffer], { type: 'audio/wav' });
       }
 
+      function makeTestWavBlob() {
+        const sr = 16000;
+        const len = Math.floor(sr * 0.5);
+        const arr = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          arr[i] = Math.sin(2 * Math.PI * 440 * (i / sr)) * 0.08;
+        }
+        return encodeWavBlob([arr], sr, sr);
+      }
+
       function cleanupBabyRecorder() {
         babyRecActive = false;
         try { if (babyRecProcessor) babyRecProcessor.disconnect(); } catch (e) {}
@@ -4968,13 +4941,14 @@
         const chunks = babyRecChunks.slice();
         const sr = babyRecSampleRate;
         const hadSpeech = babyRecHasSpeech;
+        const maxPeak = babyRecMaxPeak;
         const duration = Date.now() - babyRecStartAt;
         cleanupBabyRecorder();
 
-        if (emptyCancel || !chunks.length || duration < 300) {
+        if (emptyCancel || !chunks.length || duration < 300 || maxPeak < 0.002) {
           setVoiceUI(false, '');
-          voiceStatus.textContent = '没听到声音，再试一次哦';
-          showToast('没听清，再说一次哦');
+          voiceStatus.textContent = '没收到声音，请靠近麦克风再试';
+          showToast('没收到声音，请再说一次');
           return;
         }
 
@@ -5012,8 +4986,9 @@
           }
           const data = await res.json();
           if (!res.ok || !data || !data.ok) {
-            voiceStatus.textContent = '语音识别暂时不可用';
-            showToast('奶音识别失败，可先切回极速模式');
+            const errMsg = (data && (data.detail || data.error)) ? String(data.detail || data.error).slice(0, 60) : `HTTP ${res.status}`;
+            voiceStatus.textContent = `识别报错：${errMsg}`;
+            showToast(`识别失败：${errMsg}`);
             return;
           }
           const text = String(data.text || '').trim();
@@ -5031,13 +5006,13 @@
           if (sid !== voiceSessionId) return;
           setVoiceUI(false, '');
           voiceStatus.textContent = '识别超时，请再说一次';
-          showToast('奶音识别超时，请检查网络');
+          showToast('识别超时，请检查网络');
         }
       }
 
       async function startBabyRecording(sid) {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('当前环境不支持录音，请切回极速模式');
+          showToast('当前环境不支持云端录音，请在设置切回系统听写');
           return;
         }
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -5048,7 +5023,7 @@
         try {
           babyRecCtx = new Ctx();
           if (babyRecCtx.state === 'suspended') {
-            babyRecCtx.resume().catch(() => {});
+            await babyRecCtx.resume().catch(() => {});
           }
           const stream = await navigator.mediaDevices.getUserMedia({
             audio: {
@@ -5067,6 +5042,7 @@
           babyRecSampleRate = babyRecCtx.sampleRate || 48000;
           babyRecChunks = [];
           babyRecHasSpeech = false;
+          babyRecMaxPeak = 0;
           babyRecStartAt = Date.now();
           babyRecLastVoiceAt = babyRecStartAt;
           babyRecActive = true;
@@ -5084,12 +5060,14 @@
             for (let i = 0; i < input.length; i++) {
               const v = input[i];
               copy[i] = v;
+              const av = Math.abs(v);
+              if (av > babyRecMaxPeak) babyRecMaxPeak = av;
               sumSq += v * v;
             }
             babyRecChunks.push(copy);
             const rms = Math.sqrt(sumSq / input.length);
             const now = Date.now();
-            if (rms > 0.018) {
+            if (rms > 0.015) {
               if (!babyRecHasSpeech) {
                 babyRecHasSpeech = true;
                 voiceStatus.textContent = '听到声音啦，说完自动停…';
@@ -5160,7 +5138,7 @@
             finalizeVoiceSession(sid, combined);
             return;
           }
-          const delay = isStrongVoiceMatch(combined) ? 420 : 950;
+          const delay = isStrongVoiceMatch(combined) ? 420 : 880;
           voiceInterimTimer = setTimeout(() => {
             finalizeVoiceSession(sid, voiceLatestTranscript);
           }, delay);
@@ -5175,7 +5153,12 @@
           setVoiceUI(false, '');
         };
         recognition.onerror = (e) => {
+          const sid = voiceSessionId;
           clearTimeout(voiceInterimTimer);
+          if (voiceLatestTranscript && !voiceSessionHandled) {
+            finalizeVoiceSession(sid, voiceLatestTranscript);
+            return;
+          }
           setVoiceUI(false, '');
           if (e.error !== 'aborted' && !voiceSessionHandled) {
             voiceStatus.textContent = '没听清，再点一次';
@@ -5209,21 +5192,24 @@
           voiceStatus.textContent = '已停止聆听';
           return;
         }
-        stopAllSpeech();
         voiceSessionId++;
         voiceSessionHandled = false;
         voiceLatestTranscript = '';
-        primeAudioForVoice();
 
         const useBaby = voiceMode === 'baby' || !recognition;
         if (useBaby) {
-          if (voiceMode !== 'baby' && !recognition) {
-            voiceMode = 'baby';
-            syncVoiceModeUI();
+          if (!audio.paused) {
+            audio.pause();
+            isPlaying = false;
+            syncPlayButtons();
           }
+          stopAllSpeech();
+          unlockAudio();
+          primeTTS();
           startBabyRecording(voiceSessionId);
           return;
         }
+        primeAudioForVoice();
         try {
           recognition.start();
         } catch (e) {
@@ -5811,6 +5797,10 @@
         document.getElementById('cfgAiEnabled').checked = prefs.aiEnabled !== false;
         document.getElementById('cfgAiBase').value = getAiBase();
         document.getElementById('cfgAiToken').value = prefs.aiToken || '';
+        if (aiTestResultEl) {
+          aiTestResultEl.textContent = '';
+          aiTestResultEl.classList.remove('show');
+        }
         document.getElementById('cfgCountdownMins').value = (config.countdownMinutes || [1, 3, 5, 10, 15]).join(', ');
 
         draftTimerStyle = countdownStyle;
@@ -5857,20 +5847,59 @@
 
       document.getElementById('testAiBtn').addEventListener('click', async () => {
         const base = (document.getElementById('cfgAiBase').value.trim() || DEFAULT_AI_BASE).replace(/\/+$/, '');
-        showToast('正在测试 AI 中转连接…');
+        const token = document.getElementById('cfgAiToken').value.trim();
+        const hdrs = (extra) => {
+          const h = Object.assign({}, extra || {});
+          if (token) h['X-Kid-Token'] = token;
+          return h;
+        };
+        const lines = [];
+        aiTestResultEl.classList.add('show');
+        aiTestResultEl.textContent = '正在依次测试 中转 / AI大脑 / 云端奶音识别…';
+
         try {
-          const res = await fetch(`${base}/health`);
-          const data = await res.json();
-          if (res.ok && data && data.ok) {
-            const authTxt = data.authEnabled ? '已启用口令' : '未设口令';
-            const readyTxt = (data.asrReady && data.llmReady) ? '奶音+大脑就绪' : '密钥未完全配置';
-            showToast(`✅ 连接成功（${readyTxt}，${authTxt}）`);
-          } else {
-            showToast('连接返回异常，请检查 Worker');
-          }
-        } catch (err) {
-          showToast('无法连上 AI 中转，请检查域名和网络');
+          const r1 = await fetch(`${base}/health`);
+          const d1 = await r1.json();
+          lines.push(r1.ok && d1 && d1.ok
+            ? `1. 中转服务：正常（${d1.authEnabled ? '已设口令' : '无口令'}）`
+            : `1. 中转服务：异常 (${r1.status})`);
+        } catch (e) {
+          lines.push('1. 中转服务：无法连接，请检查域名或网络');
+          aiTestResultEl.textContent = lines.join('\n');
+          return;
         }
+
+        try {
+          const r2 = await fetch(`${base}/chat`, {
+            method: 'POST',
+            headers: hdrs({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ text: '为什么天是蓝的', babyName: config.childName || '啾啾', catalog: {} })
+          });
+          const d2 = await r2.json();
+          lines.push(r2.ok && d2 && d2.ok
+            ? '2. AI 大脑：正常'
+            : `2. AI 大脑：失败 (${r2.status}) ${(d2 && (d2.detail || d2.error)) || ''}`);
+        } catch (e) {
+          lines.push('2. AI 大脑：请求超时或失败');
+        }
+
+        try {
+          const f = new FormData();
+          f.append('file', makeTestWavBlob(), 'test.wav');
+          const r3 = await fetch(`${base}/asr`, {
+            method: 'POST',
+            headers: hdrs({}),
+            body: f
+          });
+          const d3 = await r3.json();
+          lines.push(r3.ok && d3 && d3.ok
+            ? '3. 云端奶音识别：正常'
+            : `3. 云端奶音识别：失败 (${r3.status}) ${(d3 && (d3.detail || d3.error)) || ''}`);
+        } catch (e) {
+          lines.push('3. 云端奶音识别：请求超时或失败');
+        }
+
+        aiTestResultEl.textContent = lines.join('\n');
       });
 
       document.getElementById('saveParentBtn').addEventListener('click', () => {
